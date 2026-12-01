@@ -3,8 +3,15 @@
    --------------------------------------------------------------------------
    5 ambiances x 6 couleurs d'accent = 30 combinaisons.
    Le choix est posé sur <html> puis gardé en mémoire par le visiteur :
-     <html data-theme="clair" data-accent="orange">
+     <html data-theme="sombre" data-accent="orange">
    Ce fichier est chargé par CHAQUE page.
+
+   THEME PAR DEFAUT : sombre.
+   Avant, le defaut etait « clair » : un visiteur qui decouvrait le site pour
+   la premiere fois n'avait aucun reglage en memoire, et tombait donc sur le
+   theme clair, alors que l'identite du site est sombre. Le defaut est
+   desormais « sombre » pour tout nouveau visiteur. Un visiteur qui avait deja
+   choisi une ambiance la garde : son choix est lu avant le defaut.
    ========================================================================== */
 
 (function () {
@@ -29,7 +36,9 @@
 
   var CLE_THEME = 'st-theme';
   var CLE_ACCENT = 'st-accent';
-  var DEFAUT = { theme: 'clair', accent: 'orange' };
+
+  /* Le defaut a change : sombre au lieu de clair. */
+  var DEFAUT = { theme: 'sombre', accent: 'orange' };
 
   var racine = document.documentElement;
 
