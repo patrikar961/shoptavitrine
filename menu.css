@@ -1,0 +1,57 @@
+/* ==========================================================================
+   ShopTavitrine — menu plein ecran (mobile) et correctifs d'en-tete
+   --------------------------------------------------------------------------
+   Ce fichier se charge APRES style.css. Il apporte deux choses :
+
+     1. Le panneau du menu. Sans lui, les liens s'affichent en clair dans la
+        page au lieu de rester caches derriere le bouton hamburger.
+     2. La marge du haut sur mobile, pour que l'en-tete ne passe pas sous la
+        barre d'adresse de Safari.
+
+   IMPORTANT : un selecteur combine doit tenir sur UNE seule ligne.
+   ========================================================================== */
+
+.menu{
+  position:fixed;
+  inset:0;
+  z-index:890;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1.6rem;
+  clip-path:circle(0% at 100% 0);
+  visibility:hidden;
+  transition:clip-path .6s var(--ease),visibility .6s var(--ease);
+}
+.menu.is-open{
+  clip-path:circle(150% at 100% 0);
+  visibility:visible;
+}
+.menu a{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.9rem;
+  color:var(--text);
+}
+.menu a:hover{color:var(--accent);}
+
+/* L'en-tete degage de la barre d'adresse des navigateurs mobiles */
+@media (max-width:960px){
+  .header{padding-top:calc(env(safe-area-inset-top, 0px) + 3.4rem);}
+  .header.is-stuck{padding-top:calc(env(safe-area-inset-top, 0px) + 1.2rem);}
+}
+
+/* Le bouton menu : zone tactile large et ecartee du bord droit */
+.burger{
+  width:48px;
+  height:48px;
+  padding:0;
+  margin-right:-.4rem;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+}
+.burger span{width:26px;}
+.burger:hover,.burger:active{background:var(--tint);}
