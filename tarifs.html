@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tarifs — Montage vidéo dès 29,90 €, site vitrine dès 300 € | ShopTavitrine</title>
-<meta name="description" content="Grille tarifaire : vidéos dès 29,90 €, pack mensuel dès 250 €, site vitrine dès 300 € plus 80 € par page, logo dès 120 €. Options et modalités.">
+<title>Tarifs — Montage vidéo à partir de 29,90 €, site vitrine à partir de 300 € | ShopTavitrine</title>
+<meta name="description" content="Grille tarifaire : vidéos à partir de 29,90 €, pack mensuel à partir de 250 €, site vitrine à partir de 300 € plus 80 € par page, logo à partir de 120 €. Options et modalités.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,9 +34,6 @@
     <a href="methode.html#commander" class="nav__cta">Commander</a>
   </nav>
   <div class="header__tools">
-    <button class="themebtn" data-open-panel type="button" aria-label="Changer le thème">
-      <span class="themebtn__dot" id="themeDot"></span> Thème
-    </button>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -79,7 +76,7 @@
   <div class="prices prices--quatre">
     <div class="price tilt reveal">
       <h3>Vidéo</h3>
-      <p class="price__amount">Dès <span>29,90</span> €<small> / vidéo</small></p>
+      <p class="price__amount"><em class="price__des">à partir de</em> <span>29,90</span> <span class="price__euro">€</span><small> / vidéo</small></p>
       <p class="price__from">Une vidéo jusqu'à 1 minute. Au-delà, devis immédiat selon la durée.</p>
       <ul>
         <li>Montage complet, rythmé</li>
@@ -94,7 +91,7 @@
     <div class="price price--featured tilt reveal">
       <span class="price__badge">Le plus demandé</span>
       <h3>Pack mensuel</h3>
-      <p class="price__amount">Dès <span>250</span> €<small> / mois</small></p>
+      <p class="price__amount"><em class="price__des">à partir de</em> <span>250</span> <span class="price__euro">€</span><small> / mois</small></p>
       <p class="price__from">10 vidéos par mois — chaque vidéo jusqu'à 1 minute.</p>
       <ul>
         <li>10 vidéos par mois</li>
@@ -108,7 +105,7 @@
 
     <div class="price tilt reveal">
       <h3>Site vitrine</h3>
-      <p class="price__amount">Dès <span>300</span> €<small> / projet</small></p>
+      <p class="price__amount"><em class="price__des">à partir de</em> <span>300</span> <span class="price__euro">€</span><small> / projet</small></p>
       <p class="price__from">Une page incluse, puis 80 € par page supplémentaire.</p>
       <ul>
         <li>Design sur mesure</li>
@@ -122,7 +119,7 @@
 
     <div class="price tilt reveal">
       <h3>Logo &amp; identité</h3>
-      <p class="price__amount">Dès <span>120</span> €<small> / logo</small></p>
+      <p class="price__amount"><em class="price__des">à partir de</em> <span>120</span> <span class="price__euro">€</span><small> / logo</small></p>
       <p class="price__from">Carte de visite 40 € · flyer 60 € · kit des trois à 190 €.</p>
       <ul>
         <li>Trois propositions de logotype</li>
@@ -242,17 +239,9 @@
   </div>
 </footer>
 
-<div class="floaters">
-  <button class="themebtn themebtn--float" data-open-panel type="button" aria-label="Changer le thème">
-    <span class="themebtn__dot"></span>
-  </button>
-  <button class="sound" id="soundToggle" aria-label="Activer ou couper le son">
-    <span id="soundLabel">Son</span>
-  </button>
-</div>
-
 <script src="theme.js"></script>
 <script src="son.js"></script>
 <script src="site.js"></script>
+<script src="mode-client.js"></script>
 </body>
 </html>
