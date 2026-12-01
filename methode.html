@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Méthode &amp; commande — Comment ça se passe | ShopTavitrine</title>
-<meta name="description" content="Du premier message à la livraison : déroulé d'une commande, délais, paiement et corrections. Contact par WhatsApp, Telegram ou email.">
+<meta name="description" content="Du premier message à la livraison : déroulé d'une commande, délais, paiement et corrections. Contact par WhatsApp ou email.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,9 +34,6 @@
     <a href="methode.html#commander" class="nav__cta">Commander</a>
   </nav>
   <div class="header__tools">
-    <button class="themebtn" data-open-panel type="button" aria-label="Changer le thème">
-      <span class="themebtn__dot" id="themeDot"></span> Thème
-    </button>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -133,18 +130,6 @@
   </ol>
 </section>
 
-<!--
-  =====================================================================
-  CONTACT — À REMPLIR PLUS TARD
-  =====================================================================
-  Tout se règle dans site.js, bloc CONTACT. Trois valeurs :
-    WHATSAPP : numéro au format international, sans « + » ni espace  (ex. 33612345678)
-    TELEGRAM : identifiant Telegram, sans « @ »                      (ex. shoptavitrine)
-    EMAIL    : adresse de contact                                    (ex. contact@shoptavitrine.fr)
-  Tant que les valeurs sont laissées telles quelles, les boutons s'affichent
-  en grisé et expliquent quoi remplir au clic. Rien ne casse.
-  =====================================================================
--->
 <section class="section section--alt" id="commander">
   <div class="section__head reveal">
     <span class="eyebrow">Commander</span>
@@ -152,7 +137,7 @@
     <p class="section__lead">Réponse sous 24 h, souvent bien plus vite. Prestations 100 % en ligne, partout en France.</p>
   </div>
 
-  <div class="order order--trois">
+  <div class="order order--deux">
     <a href="#" class="order__btn reveal" id="orderWhatsapp">
       <span class="order__icon">◉</span>
       <span class="order__txt">
@@ -160,7 +145,7 @@
         <small>Le plus direct</small>
       </span>
     </a>
-    <a href="#" class="order__btn reveal" id="orderTelegram">
+    <a href="#" class="order__btn reveal" id="orderTelegram" hidden>
       <span class="order__icon">✈</span>
       <span class="order__txt">
         <strong>Telegram</strong>
@@ -249,17 +234,9 @@
   </div>
 </footer>
 
-<div class="floaters">
-  <button class="themebtn themebtn--float" data-open-panel type="button" aria-label="Changer le thème">
-    <span class="themebtn__dot"></span>
-  </button>
-  <button class="sound" id="soundToggle" aria-label="Activer ou couper le son">
-    <span id="soundLabel">Son</span>
-  </button>
-</div>
-
 <script src="theme.js"></script>
 <script src="son.js"></script>
 <script src="site.js"></script>
+<script src="mode-client.js"></script>
 </body>
 </html>
