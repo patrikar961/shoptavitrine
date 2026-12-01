@@ -2,23 +2,24 @@
    ShopTavitrine — habillage de la page Services
    --------------------------------------------------------------------------
    Se charge APRES style.css, uniquement sur services.html. Apporte :
-     1. L'encart prix en haut de chaque fiche.
-     2. Le titre de fiche reduit sur mobile (ne casse plus sur 3 lignes).
-     3. Le tableau comparatif en blocs empiles sous 700 px.
-     4. Le symbole euro sorti de la police de titre : Syne n'a pas de glyphe
-        euro correct a cette graisse, il s'affiche ecrase.
+     1. L'encart prix : montant, unite et note sur des lignes distinctes, pour
+        qu'aucun element ne deborde plus sur la droite.
+     2. Le symbole euro sorti de la police de titre (Syne n'a pas de glyphe
+        euro correct a cette graisse, il s'affiche ecrase).
+     3. Les numeros de fiche (01, 02...) elargis et passes en Inter : en Syne
+        gras les chiffres se touchent.
+     4. Le tableau comparatif en blocs empiles sous 700 px.
      5. Une marge en bas de page pour que les boutons flottants (Theme, Son)
         ne recouvrent plus la fin du contenu sur mobile.
    ========================================================================== */
 
-/* ======================= ENCART PRIX D'UNE FICHE ======================= */
+/* ============ ENCART PRIX : UNE LIGNE PAR INFORMATION ============
+   Avant : tout etait en flex-wrap, donc "/ mois" partait hors du cadre.
+   Maintenant : colonne verticale, chaque bloc prend toute la largeur. */
 .fiche__prix{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:.9rem 1.6rem;
+  display:block;
   margin:0 0 2rem;
-  padding:1.2rem 1.5rem;
+  padding:1.2rem 1.4rem;
   background:color-mix(in srgb, var(--bg-alt) 70%, transparent);
   border:1px solid var(--line);
   border-left:3px solid var(--accent);
@@ -28,50 +29,72 @@
   display:flex;
   align-items:baseline;
   flex-wrap:wrap;
-  gap:.5rem;
-  flex:0 0 auto;
+  gap:.4rem .55rem;
+  width:100%;
 }
-/* « a partir de » : sur sa propre ligne, dans la couleur du theme */
+/* « a partir de » : petite ligne au-dessus du montant */
 .fiche__prix-des{
-  font-size:.76rem;
-  letter-spacing:.12em;
+  display:block;
+  flex:0 0 100%;
+  margin:0 0 .15rem;
+  font-size:.74rem;
+  letter-spacing:.14em;
   text-transform:uppercase;
   font-weight:700;
   color:var(--accent);
-  flex:0 0 100%;
-  margin:0 0 -.2rem;
 }
 .fiche__prix-montant{
   font-family:'Syne',sans-serif;
   font-weight:800;
-  font-size:clamp(2rem,5vw,2.5rem);
-  line-height:1;
+  font-size:clamp(1.7rem,7vw,2.3rem);
+  line-height:1.05;
   color:var(--text);
   letter-spacing:-.02em;
+  white-space:nowrap;
 }
 /* Le symbole euro reprend la police du texte : net, jamais deforme */
 .fiche__prix-euro{
   font-family:'Inter',system-ui,-apple-system,sans-serif;
-  font-size:.62em;
-  font-weight:600;
+  font-size:.58em;
+  font-weight:700;
   letter-spacing:0;
-  vertical-align:.08em;
-  margin-left:.08em;
+  vertical-align:.1em;
+  margin-left:.1em;
 }
 .fiche__prix-unite{
-  font-size:.9rem;
+  font-size:.88rem;
   color:var(--muted);
+  white-space:nowrap;
 }
+/* La note passe sous le montant, pleine largeur : plus de debordement */
 .fiche__prix-note{
-  flex:1 1 220px;
-  margin:0;
-  font-size:.86rem;
+  display:block;
+  width:100%;
+  margin:.85rem 0 0;
+  padding-top:.85rem;
+  border-top:1px solid var(--line);
+  font-size:.85rem;
   color:var(--muted);
   line-height:1.5;
 }
 
-/* ======================= TITRE DE FICHE ======================= */
-.fiche__head{align-items:center;}
+/* ======================= NUMEROS DE FICHE =======================
+   En Syne 800 les chiffres se collent dans une pastille ronde. On elargit
+   la pastille, on passe les chiffres en Inter et on espace legerement. */
+.fiche__num{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-weight:700;
+  font-size:.95rem;
+  letter-spacing:.06em;
+  flex:0 0 auto;
+  min-width:3.1rem;
+  height:3.1rem;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 .2rem;
+}
+.fiche__head{align-items:center;gap:1.1rem;}
 .fiche__head h2{font-size:clamp(1.35rem,4.6vw,2.1rem);line-height:1.15;}
 .fiche__cols{gap:1.6rem 2rem;}
 
