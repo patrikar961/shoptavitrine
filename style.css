@@ -438,6 +438,7 @@ p{margin:0 0 1em;color:var(--muted);}
 
 /* ============================ TARIFS ============================ */
 .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;align-items:stretch;}
+.prices--quatre{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
 .price{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:2.2rem 1.9rem;display:flex;flex-direction:column;
@@ -500,15 +501,24 @@ p{margin:0 0 1em;color:var(--muted);}
   color:var(--accent);font-weight:700;margin:0 0 .9rem;
 }
 .fiche__note{font-size:.88rem;margin:0 0 .9rem;}
-.fiche__foot{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line);}
+.fiche__foot{
+  display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem;padding-top:1.8rem;
+  border-top:1px solid var(--line);
+}
 
-/* ============================ METHODE ============================ */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.6rem;}
-.steps--three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
-.step{border-top:1px solid var(--line);padding-top:1.6rem;}
-.step__num{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--accent);display:block;margin-bottom:.7rem;}
-.step p{font-size:.92rem;margin:0;}
+/* Encadré explicatif dans une fiche prestation */
+.fiche__encart{
+  background:var(--tint);
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  border-radius:var(--radius);
+  padding:1.6rem 1.6rem .6rem;
+  margin:0 0 2rem;
+}
+.fiche__encart .fiche__sub{margin-bottom:.7rem;}
+.fiche__encart p{font-size:.92rem;max-width:80ch;}
 
+/* ======================= FRISE DE LA MÉTHODE ======================= */
 .timeline{list-style:none;padding:0;margin:0;}
 .timeline__step{display:flex;gap:1.6rem;padding:1.8rem 0;border-bottom:1px solid var(--line);}
 .timeline__step:first-child{border-top:1px solid var(--line);}
@@ -523,6 +533,13 @@ p{margin:0 0 1em;color:var(--muted);}
   color:var(--accent)!important;font-weight:600;margin:0!important;
 }
 @media (max-width:600px){.timeline__step{gap:1rem;flex-direction:column;}}
+
+/* ======================= METHODE / ETAPES ======================= */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.6rem;}
+.steps--three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.step{border-top:1px solid var(--line);padding-top:1.6rem;}
+.step__num{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--accent);display:block;margin-bottom:.7rem;}
+.step p{font-size:.92rem;margin:0;}
 
 /* ======================= QUESTIONS FREQUENTES ======================= */
 .faq{display:grid;gap:.7rem;max-width:880px;}
