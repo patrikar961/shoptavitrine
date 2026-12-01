@@ -5,6 +5,10 @@
      1. L'encart prix en haut de chaque fiche.
      2. Le titre de fiche reduit sur mobile (ne casse plus sur 3 lignes).
      3. Le tableau comparatif en blocs empiles sous 700 px.
+     4. Le symbole euro sorti de la police de titre : Syne n'a pas de glyphe
+        euro correct a cette graisse, il s'affiche ecrase.
+     5. Une marge en bas de page pour que les boutons flottants (Theme, Son)
+        ne recouvrent plus la fin du contenu sur mobile.
    ========================================================================== */
 
 /* ======================= ENCART PRIX D'UNE FICHE ======================= */
@@ -12,7 +16,7 @@
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:1rem 1.6rem;
+  gap:.9rem 1.6rem;
   margin:0 0 2rem;
   padding:1.2rem 1.5rem;
   background:color-mix(in srgb, var(--bg-alt) 70%, transparent);
@@ -23,25 +27,36 @@
 .fiche__prix-bloc{
   display:flex;
   align-items:baseline;
-  gap:.45rem;
+  flex-wrap:wrap;
+  gap:.5rem;
   flex:0 0 auto;
 }
+/* « a partir de » : sur sa propre ligne, dans la couleur du theme */
 .fiche__prix-des{
-  font-size:.72rem;
-  letter-spacing:.14em;
+  font-size:.76rem;
+  letter-spacing:.12em;
   text-transform:uppercase;
   font-weight:700;
-  color:var(--muted);
-  align-self:flex-start;
-  margin-top:.5rem;
+  color:var(--accent);
+  flex:0 0 100%;
+  margin:0 0 -.2rem;
 }
 .fiche__prix-montant{
   font-family:'Syne',sans-serif;
   font-weight:800;
-  font-size:clamp(2rem,5vw,2.6rem);
+  font-size:clamp(2rem,5vw,2.5rem);
   line-height:1;
   color:var(--text);
   letter-spacing:-.02em;
+}
+/* Le symbole euro reprend la police du texte : net, jamais deforme */
+.fiche__prix-euro{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:.62em;
+  font-weight:600;
+  letter-spacing:0;
+  vertical-align:.08em;
+  margin-left:.08em;
 }
 .fiche__prix-unite{
   font-size:.9rem;
@@ -112,4 +127,12 @@
     margin-top:.35rem;
     border-top:1px solid var(--line);
   }
+}
+
+/* ============ MARGE EN BAS DE PAGE POUR LES BOUTONS FLOTTANTS ============
+   Theme et Son sont fixes en bas a droite. Sans cette marge, ils recouvrent
+   la fin de la derniere liste sur mobile. */
+@media (max-width:960px){
+  main{padding-bottom:5.5rem;}
+  .footer{padding-bottom:6rem;}
 }
