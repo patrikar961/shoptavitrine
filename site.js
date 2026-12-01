@@ -282,22 +282,18 @@
   })();
 
   /* ==========================================================================
-     CONTACT — À REMPLIR PLUS TARD
+     CONTACT
      --------------------------------------------------------------------------
-     Remplacez les trois valeurs ci-dessous, entre les guillemets :
+     Coordonnées renseignées. Les boutons « Commander » ouvrent directement
+     WhatsApp ou l'email avec le message déjà écrit : il ne reste qu'à envoyer.
        WHATSAPP : numéro au format international, SANS « + » ni espace
-                  exemple : '33612345678'
        TELEGRAM : identifiant Telegram, SANS « @ »
-                  exemple : 'shoptavitrine'
        EMAIL    : adresse de contact
-                  exemple : 'contact@shoptavitrine.fr'
-     Tant que les valeurs commencent par VOTRE_ ou WA_, les boutons s'affichent
-     en grisé et expliquent quoi remplir. Rien ne casse.
      ========================================================================== */
   var CONTACT = {
-    WHATSAPP: 'WA_VOTRE_NUMERO',
-    TELEGRAM: 'VOTRE_TELEGRAM',
-    EMAIL:    'VOTRE_EMAIL',
+    WHATSAPP: '33637107719',
+    TELEGRAM: '',
+    EMAIL:    'contact@shoptavitrine.fr',
     MESSAGE:  "Bonjour, je souhaite commander une prestation (montage vidéo ou site vitrine). Voici mon besoin : "
   };
 
@@ -322,6 +318,13 @@
         pret = valeur.indexOf('@') > -1 && valeur.indexOf('VOTRE_') === -1;
       }
 
+      /* Telegram n'est pas renseigne : on masque simplement le bouton au lieu
+         d'afficher une alerte. WhatsApp et email restent les deux canaux. */
+      if (type === 'tg' && !pret) {
+        el.style.display = 'none';
+        return;
+      }
+
       if (!pret) {
         el.classList.add('is-disabled');
         el.setAttribute('aria-disabled', 'true');
@@ -329,11 +332,11 @@
           e.preventDefault();
           var txt;
           if (type === 'wa') {
-            txt = "Le numéro WhatsApp n'est pas encore configuré.\n\nOuvrez site.js et remplacez WA_VOTRE_NUMERO par votre numéro au format international, sans + (exemple : 33612345678).";
+            txt = "Le numéro WhatsApp n'est pas encore configuré.";
           } else if (type === 'tg') {
-            txt = "L'identifiant Telegram n'est pas encore configuré.\n\nOuvrez site.js et remplacez VOTRE_TELEGRAM par votre nom d'utilisateur Telegram, sans @ (exemple : shoptavitrine).";
+            txt = "L'identifiant Telegram n'est pas encore configuré.";
           } else {
-            txt = "L'adresse email n'est pas encore configurée.\n\nOuvrez site.js et remplacez VOTRE_EMAIL par votre adresse de contact.";
+            txt = "L'adresse email n'est pas encore configurée.";
           }
           alert(txt);
         });

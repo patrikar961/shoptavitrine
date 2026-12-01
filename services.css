@@ -8,8 +8,9 @@
         euro correct a cette graisse, il s'affiche ecrase).
      3. Les numeros de fiche (01, 02...) elargis et passes en Inter : en Syne
         gras les chiffres se touchent.
-     4. Le tableau comparatif en blocs empiles sous 700 px.
-     5. Une marge en bas de page pour que les boutons flottants (Theme, Son)
+     4. Le titre du pack mensuel : 2e ligne plus discrete, bloc plus compact.
+     5. Le tableau comparatif en blocs empiles sous 700 px.
+     6. Une marge en bas de page pour que les boutons flottants (Theme, Son)
         ne recouvrent plus la fin du contenu sur mobile.
    ========================================================================== */
 
@@ -96,6 +97,9 @@
 }
 .fiche__head{align-items:center;gap:1.1rem;}
 .fiche__head h2{font-size:clamp(1.35rem,4.6vw,2.1rem);line-height:1.15;}
+.fiche__titre{flex:1 1 auto;min-width:0;}
+/* Titre du pack mensuel : la 2e ligne est plus discrete, le bloc reste compact */
+.fiche__h2-ligne2{font-size:.78em;opacity:.72;}
 .fiche__cols{gap:1.6rem 2rem;}
 
 /* ======================= TABLEAU COMPARATIF ======================= */
