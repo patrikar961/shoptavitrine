@@ -1,0 +1,30 @@
+/* ==========================================================================
+   ShopTavitrine — logos des reseaux sociaux
+   --------------------------------------------------------------------------
+   Les logos sont dessines en SVG directement dans la page, pas charges comme
+   images. Trois raisons :
+     · ils restent nets a n'importe quelle taille, y compris sur ecran dense ;
+     · la couleur suit le theme (fill:currentColor) — ils prennent la teinte
+       d'accent choisie automatiquement ;
+     · aucune requete vers un serveur externe, donc rien qui touche au RGPD,
+       et aucune image a charger : c'est plus rapide.
+   ========================================================================== */
+
+.reseau__logo{
+  display:block;
+  width:34px;
+  height:34px;
+  margin:0 auto .85rem;
+  fill:currentColor;
+  color:var(--accent);
+  transition:transform .3s var(--ease);
+}
+.reseau__item:hover .reseau__logo{transform:translateY(-2px) scale(1.06);}
+
+/* Les traces occupent tout le cadre : on retire la mise a l'echelle par defaut */
+.reseau__logo path{fill:currentColor;}
+
+/* Sur petit ecran, un logo un peu plus petit evite de charger la carte */
+@media (max-width:520px){
+  .reseau__logo{width:30px;height:30px;}
+}
