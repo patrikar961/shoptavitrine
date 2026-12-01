@@ -1,22 +1,22 @@
 /* ==========================================================================
-   ShopTavitrine — habillage de la page Services
+   ShopTavitrine — habillage de la page Services + mise en forme des tarifs
    --------------------------------------------------------------------------
-   Se charge APRES style.css, uniquement sur services.html. Apporte :
-     1. L'encart prix : montant, unite et note sur des lignes distinctes, pour
-        qu'aucun element ne deborde plus sur la droite.
+   Se charge APRES style.css, sur services.html ET tarifs.html. Apporte :
+     1. L'encart prix des fiches services : montant, unite et note sur des
+        lignes distinctes, pour qu'aucun element ne deborde sur la droite.
      2. Le symbole euro sorti de la police de titre (Syne n'a pas de glyphe
         euro correct a cette graisse, il s'affiche ecrase).
      3. Les numeros de fiche (01, 02...) elargis et passes en Inter : en Syne
         gras les chiffres se touchent.
      4. Le titre du pack mensuel : 2e ligne plus discrete, bloc plus compact.
      5. Le tableau comparatif en blocs empiles sous 700 px.
-     6. Une marge en bas de page pour que les boutons flottants (Theme, Son)
-        ne recouvrent plus la fin du contenu sur mobile.
+     6. Les 4 cartes de tarifs : « a partir de » remonte au-dessus du montant
+        et symbole euro corrige.
+     7. Une marge en bas de page pour que les boutons flottants ne recouvrent
+        plus la fin du contenu sur mobile.
    ========================================================================== */
 
-/* ============ ENCART PRIX : UNE LIGNE PAR INFORMATION ============
-   Avant : tout etait en flex-wrap, donc "/ mois" partait hors du cadre.
-   Maintenant : colonne verticale, chaque bloc prend toute la largeur. */
+/* ============ ENCART PRIX : UNE LIGNE PAR INFORMATION ============ */
 .fiche__prix{
   display:block;
   margin:0 0 2rem;
@@ -154,6 +154,36 @@
     margin-top:.35rem;
     border-top:1px solid var(--line);
   }
+}
+
+/* ==========================================================================
+   TARIFS — les 4 cartes de prix
+   --------------------------------------------------------------------------
+   Deux corrections :
+     1. Le symbole euro est ecrase sur les 4 cartes (meme cause que ci-dessus).
+     2. « Des » etait colle au montant en tout petit. On remonte l'information
+        au-dessus du prix, comme sur la page Services : on lit d'abord
+        « A PARTIR DE », puis le montant.
+   ========================================================================== */
+.price__des{
+  display:block;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-style:normal;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin:0 0 .4rem;
+}
+.price__amount{display:block;line-height:1.2;}
+.price__euro{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:.55em;
+  font-weight:700;
+  letter-spacing:0;
+  vertical-align:.12em;
+  margin-left:.04em;
 }
 
 /* ============ MARGE EN BAS DE PAGE POUR LES BOUTONS FLOTTANTS ============
