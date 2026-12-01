@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair" data-accent="orange">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentions légales &amp; confidentialité | ShopTavitrine</title>
+<meta name="description" content="Mentions légales, données personnelles et droits RGPD du site ShopTavitrine.">
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="services.css">
+<style>
+  .legal{max-width:820px;}
+  .legal h2{font-size:clamp(1.3rem,2.6vw,1.7rem);margin-top:3rem;padding-top:1.8rem;border-top:1px solid var(--line);}
+  .legal h2:first-of-type{margin-top:0;padding-top:0;border-top:0;}
+  .legal h3{font-size:1.02rem;margin:1.8rem 0 .6rem;color:var(--text);font-family:'Inter',sans-serif;font-weight:600;}
+  .legal p,.legal li{font-size:.95rem;color:var(--muted);line-height:1.7;}
+  .legal ul{padding-left:1.2rem;margin:0 0 1rem;}
+  .legal li{margin-bottom:.45rem;}
+  .legal strong{color:var(--text);}
+  .legal a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
+  .legal__todo{
+    background:var(--tint);border:1px solid var(--accent);
+    border-left:3px solid var(--accent);border-radius:var(--radius);
+    padding:1.2rem 1.4rem;margin:0 0 2.4rem;
+  }
+  .legal__todo p{margin:0;font-size:.9rem;color:var(--text);}
+  .legal__todo strong{color:var(--accent);}
+  .legal__tbl{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0 1.4rem;}
+  .legal__tbl th,.legal__tbl td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--line);vertical-align:top;}
+  .legal__tbl th{font-family:'Inter',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .legal__tbl td{color:var(--muted);}
+  .legal__tbl td:first-child{color:var(--text);white-space:nowrap;}
+  .legal__maj{font-size:.82rem;color:var(--muted);margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader__inner">
+    <span class="preloader__logo">ShopTavitrine</span>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+    <span class="preloader__pct" id="preloaderPct">0%</span>
+  </div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="progress" id="progress"></div>
+
+<header class="header" id="header">
+  <a href="index.html" class="brand">Shop<span>Ta</span>vitrine</a>
+  <nav class="nav" id="nav">
+    <a href="index.html">Accueil</a>
+    <a href="services.html">Services</a>
+    <a href="tarifs.html">Tarifs</a>
+    <a href="methode.html">Méthode</a>
+    <a href="methode.html#commander" class="nav__cta">Commander</a>
+  </nav>
+  <div class="header__tools">
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <a href="index.html">Accueil</a>
+  <a href="services.html">Services</a>
+  <a href="tarifs.html">Tarifs</a>
+  <a href="methode.html">Méthode</a>
+  <a href="methode.html#commander">Commander</a>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="panel" id="panel" aria-label="Réglages d'apparence">
+  <div class="panel__head">
+    <h3>Apparence</h3>
+    <button class="panel__close" id="panelClose" type="button" aria-label="Fermer">×</button>
+  </div>
+  <p class="panel__intro">Choisissez l'ambiance et la couleur. Votre choix est conservé pour votre prochaine visite, sur toutes les pages.</p>
+  <span class="panel__label">Ambiance</span>
+  <div class="opts" id="optThemes"></div>
+  <span class="panel__label">Couleur</span>
+  <div class="opts opts--colors" id="optCouleurs"></div>
+  <p class="panel__note">5 ambiances × 6 couleurs = 30 combinaisons.</p>
+</aside>
+
+<main>
+
+<section class="pageHead">
+  <div class="breadcrumb"><a href="index.html">Accueil</a> <span>/</span> Mentions légales</div>
+  <span class="eyebrow reveal">Informations légales</span>
+  <h1 class="reveal">Mentions légales &amp; <em>confidentialité</em></h1>
+  <p class="pageHead__lead reveal">
+    Qui édite ce site, comment il est hébergé, et ce qu'il advient des données
+    que vous nous transmettez. En clair et sans jargon.
+  </p>
+</section>
+
+<section class="section">
+  <div class="legal">
+
+    <!-- ============================================================
+         A SUPPRIMER des que le SIRET est renseigne ci-dessous.
+         ============================================================ -->
+    <div class="legal__todo" id="legalTodo">
+      <p><strong>À compléter :</strong> le numéro SIRET de l'éditeur n'est pas encore renseigné.
+      Cette page ne sera conforme qu'une fois les trois champs marqués <em>à compléter</em> remplis,
+      et cet encadré supprimé.</p>
+    </div>
+
+    <h2>1. Éditeur du site</h2>
+
+    <p>
+      Le site <strong>shoptavitrine.fr</strong> est édité par une personne physique
+      exerçant à titre indépendant.
+    </p>
+
+    <table class="legal__tbl">
+      <tbody>
+        <tr>
+          <td>Dénomination</td>
+          <td>ShopTavitrine</td>
+        </tr>
+        <tr>
+          <td>Statut</td>
+          <td><em>à compléter</em> — micro-entrepreneur (à confirmer selon votre inscription)</td>
+        </tr>
+        <tr>
+          <td>Nom et prénom</td>
+          <td><em>à compléter</em></td>
+        </tr>
+        <tr>
+          <td>SIRET</td>
+          <td><em>à compléter</em> — en cours d'immatriculation</td>
+        </tr>
+        <tr>
+          <td>TVA</td>
+          <td>TVA non applicable, article 293 B du Code général des impôts</td>
+        </tr>
+        <tr>
+          <td>Adresse</td>
+          <td><em>à compléter</em> — ville uniquement (adresse complète non communiquée)</td>
+        </tr>
+        <tr>
+          <td>Contact</td>
+          <td><a href="mailto:contact@shoptavitrine.fr">contact@shoptavitrine.fr</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Responsable de la publication</h3>
+    <p>Le responsable de la publication est l'éditeur du site, joignable à l'adresse indiquée ci-dessus.</p>
+
+    <h2>2. Hébergeur</h2>
+
+    <p>
+      Ce site est hébergé par <strong>GitHub, Inc.</strong>, dans le cadre de son service
+      GitHub Pages.
+    </p>
+    <ul>
+      <li>GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</li>
+      <li>Site : <a href="https://github.com" target="_blank" rel="noopener">github.com</a></li>
+      <li>Assistance : <a href="https://support.github.com" target="_blank" rel="noopener">support.github.com</a></li>
+    </ul>
+    <p>
+      Les serveurs utilisés pour la diffusion du site sont situés aux États-Unis et en Europe.
+      Le transfert des données techniques liées à la consultation est encadré par les
+      clauses contractuelles types de la Commission européenne, auxquelles GitHub déclare
+      se conformer.
+    </p>
+
+    <h2>3. Propriété intellectuelle</h2>
+
+    <p>
+      L'ensemble des éléments de ce site — textes, mise en page, code source, éléments
+      graphiques et identité visuelle — est la propriété de l'éditeur, sauf mention contraire.
+      Toute reproduction ou représentation, totale ou partielle, sans autorisation écrite,
+      est interdite.
+    </p>
+    <p>
+      Les travaux réalisés pour les clients (vidéos, sites, logotypes) ne sont pas publiés
+      sur ce site. Les fichiers livrés à un client lui appartiennent, dans les conditions
+      prévues au devis accepté.
+    </p>
+
+    <h2>4. Données personnelles</h2>
+
+    <p>
+      Cette section explique quelles données sont traitées lorsque vous utilisez ce site,
+      pourquoi, combien de temps elles sont conservées, et comment exercer vos droits.
+    </p>
+
+    <h3>Ce que ce site collecte — et ce qu'il ne collecte pas</h3>
+
+    <p>
+      Ce site <strong>ne comporte aucun formulaire d'inscription, aucun espace client,
+      aucune base de données et aucun outil de mesure d'audience</strong>. Aucun profil
+      n'est constitué à votre sujet et aucune donnée n'est revendue.
+    </p>
+
+    <p>Les seules données traitées sont les suivantes :</p>
+
+    <table class="legal__tbl">
+      <thead>
+        <tr>
+          <th>Situation</th>
+          <th>Données traitées</th>
+          <th>Finalité et base légale</th>
+          <th>Durée</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vous nous écrivez</td>
+          <td>Votre nom, votre numéro de téléphone ou votre adresse email, le contenu de votre message, et les fichiers que vous nous transmettez</td>
+          <td>Répondre à votre demande et exécuter la prestation commandée — exécution du contrat et intérêt légitime à répondre</td>
+          <td>3 ans après le dernier contact pour une demande non aboutie ; 10 ans pour les pièces comptables d'une prestation facturée</td>
+        </tr>
+        <tr>
+          <td>Vous consultez le site</td>
+          <td>Adresse IP et données techniques de connexion, transmises à l'hébergeur pour la diffusion de la page</td>
+          <td>Sécurité et bon fonctionnement du service — intérêt légitime</td>
+          <td>Quelques jours, selon la politique de l'hébergeur</td>
+        </tr>
+        <tr>
+          <td>Chargement des polices d'écriture</td>
+          <td>Adresse IP, transmise à Google lors de l'affichage de la page</td>
+          <td>Affichage correct du site — intérêt légitime</td>
+          <td>Selon la politique de Google</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Polices d'écriture et services externes</h3>
+
+    <p>
+      Ce site charge ses polices d'écriture depuis le service <strong>Google Fonts</strong>.
+      Lors de cet appel, votre adresse IP est transmise à Google en tant que prestataire
+      technique. Ce fonctionnement a fait l'objet de décisions de justice en Europe, et
+      l'éditeur du site est conscient de ce point. Une version du site servant les polices
+      depuis son propre hébergement est prévue.
+    </p>
+    <p>
+      Aucun autre service externe n'est appelé : pas de régie publicitaire, pas de bouton
+      de partage social intégré, pas d'outil d'analyse.
+    </p>
+
+    <h3>Destinataires des données</h3>
+
+    <p>
+      Vos données ne sont transmises à aucun tiers à des fins commerciales. Elles peuvent
+      être traitées techniquement par l'hébergeur du site et par les prestataires de
+      messagerie utilisés pour vous répondre (WhatsApp, Telegram, ou votre fournisseur
+      d'accès à internet). Ces services disposent de leurs propres politiques de
+      confidentialité, que nous vous invitons à consulter.
+    </p>
+
+    <h3>Vos droits</h3>
+
+    <p>
+      Conformément au Règlement général sur la protection des données, vous disposez des
+      droits suivants :
+    </p>
+    <ul>
+      <li><strong>Droit d'accès</strong> — savoir quelles données sont détenues à votre sujet ;</li>
+      <li><strong>Droit de rectification</strong> — faire corriger une information inexacte ;</li>
+      <li><strong>Droit à l'effacement</strong> — demander la suppression de vos données ;</li>
+      <li><strong>Droit à la limitation</strong> — demander que leur traitement soit suspendu ;</li>
+      <li><strong>Droit d'opposition</strong> — vous opposer à un traitement ;</li>
+      <li><strong>Droit à la portabilité</strong> — recevoir vos données dans un format lisible.</li>
+    </ul>
+
+    <p>
+      Pour exercer l'un de ces droits, écrivez à
+      <a href="mailto:contact@shoptavitrine.fr">contact@shoptavitrine.fr</a>. Une réponse
+      vous sera apportée dans un délai d'un mois. Une preuve d'identité peut être demandée
+      en cas de doute raisonnable sur votre identité.
+    </p>
+
+    <p>
+      Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une
+      réclamation à la <strong>Commission nationale de l'informatique et des libertés
+      (CNIL)</strong> — 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07 —
+      ou en ligne sur <a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>.
+    </p>
+
+    <h2>5. Cookies et stockage local</h2>
+
+    <p>
+      Ce site <strong>ne dépose aucun cookie publicitaire ni aucun cookie de mesure
+      d'audience</strong>. Aucune bannière de consentement n'est donc nécessaire, faute
+      de traceur soumis à consentement.
+    </p>
+
+    <p>
+      Le site utilise uniquement un <strong>stockage local du navigateur</strong>
+      (<em>localStorage</em>) pour mémoriser l'ambiance et la couleur d'affichage choisies.
+      Cette information reste sur votre appareil, n'est jamais transmise à un serveur, et
+      ne permet pas de vous identifier. Elle est effacée lorsque vous videz les données
+      de votre navigateur.
+    </p>
+
+    <h3>Gérer ces informations</h3>
+    <p>
+      Vous pouvez à tout moment supprimer ce stockage local depuis les réglages de votre
+      navigateur. Le site continuera de fonctionner normalement.
+    </p>
+
+    <h2>6. Sécurité</h2>
+
+    <p>
+      Le site est diffusé exclusivement en <strong>HTTPS</strong>, ce qui chiffre les
+      échanges entre votre navigateur et le serveur. Aucun paiement n'est effectué en ligne :
+      les modalités de règlement sont convenues directement avec le client.
+    </p>
+
+    <h2>7. Contact</h2>
+
+    <p>
+      Pour toute question relative à ce site, à une prestation ou à vos données :
+    </p>
+    <ul>
+      <li>Email : <a href="mailto:contact@shoptavitrine.fr">contact@shoptavitrine.fr</a></li>
+      <li>WhatsApp : accessible depuis la <a href="methode.html#commander">page Commander</a></li>
+    </ul>
+    <p>Réponse sous 24 h, du lundi au samedi.</p>
+
+    <p class="legal__maj">Dernière mise à jour : <span id="majDate">décembre 2026</span>.</p>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <a href="index.html" class="brand">Shop<span>Ta</span>vitrine</a>
+    <p>Montage vidéo vertical &amp; sites vitrine.<br>Prestations 100 % en ligne — toute la France.</p>
+    <nav class="footer__nav">
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="methode.html">Méthode</a>
+      <a href="mentions.html">Mentions légales</a>
+    </nav>
+    <small>© <span id="year"></span> ShopTavitrine — Tous droits réservés.</small>
+  </div>
+</footer>
+
+<script src="theme.js"></script>
+<script src="son.js"></script>
+<script src="site.js"></script>
+<script src="mode-client.js"></script>
+<script>
+  /* Date de mise a jour, ecrite automatiquement en francais. */
+  (function () {
+    var el = document.getElementById('majDate');
+    if (!el) return;
+    try {
+      el.textContent = new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+    } catch (e) {
+      el.textContent = 'decembre 2026';
+    }
+  })();
+</script>
+</body>
+</html>
