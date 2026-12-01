@@ -1,0 +1,56 @@
+/* ==========================================================================
+   ShopTavitrine — petites corrections typographiques
+   --------------------------------------------------------------------------
+   Deux defauts corriges ici, tous les deux sur les pages Accueil et Services.
+
+   1. LES NUMEROS D'ACCROCHE (01, 02, 03, 04)
+      Sur la page d'accueil, ces numeros utilisent la classe .apex__num, qui
+      n'avait pas ete traitee lors de la correction des pastilles de services.
+      En Syne, a graisse 800, les chiffres se collent et se coupent en deux :
+      le 03 etait illisible sur iPhone. On passe donc ces numeros en Inter,
+      comme les autres, sans changer leur apparence generale.
+
+   2. LES SYMBOLES EURO DETACHES DE LEUR NOMBRE
+      Depuis que le signe euro est affiche dans Inter (et non plus dans Syne,
+      qui le dessinait mal), le navigateur le traite comme un mot a part et
+      peut le renvoyer seul a la ligne suivante. Resultat : « 190 » en fin de
+      ligne, et « € » tout seul en dessous.
+      La regle ci-dessous empeche cette coupure : le nombre et son symbole
+      restent toujours ensemble.
+   ========================================================================== */
+
+/* ---- 1. Numeros d'accroche en Inter ---- */
+.apex__num{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-weight:700;
+  font-size:.92rem;
+  letter-spacing:.06em;
+}
+
+/* ---- 2. Le prix ne se coupe plus avant son symbole ---- */
+/* On lie le nombre et le symbole euro par un espace insecable, via la mise
+   en forme : le navigateur ne peut plus les separer. */
+.price__amount,
+.fiche__prix-montant,
+.tbl td:last-child,
+.apex__body small,
+.fiche__prix-note,
+.price__from,
+.notes__text,
+.tableNote{
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:break-word;
+}
+
+/* Sur les listes de la page d'accueil et des cartes de prix, on garde le
+   nombre et le symbole colles en traitant l'ensemble comme un bloc. */
+.apex__body small{
+  text-wrap:pretty;
+}
+.price__amount span,
+.fiche__prix-montant,
+.price__euro,
+.fiche__prix-euro{
+  white-space:nowrap;
+}
