@@ -6,9 +6,7 @@
 <title>Mentions légales &amp; confidentialité | ShopTavitrine</title>
 <meta name="description" content="Mentions légales, données personnelles et droits RGPD du site ShopTavitrine.">
 <meta name="robots" content="noindex, follow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="services.css">
 <style>
@@ -34,6 +32,7 @@
   .legal__tbl td{color:var(--muted);}
   .legal__tbl td:first-child{color:var(--text);white-space:nowrap;}
   .legal__maj{font-size:.82rem;color:var(--muted);margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);}
+  .legal__ok{display:inline-block;color:var(--accent);font-weight:700;}
 </style>
 </head>
 <body>
@@ -69,7 +68,11 @@
   <a href="services.html">Services</a>
   <a href="tarifs.html">Tarifs</a>
   <a href="methode.html">Méthode</a>
-  <a href="methode.html#commander">Commander</a>
+  <a href="methode.html#contact">Contact</a>
+  <a href="methode.html#commander" class="menu__cta">Commander</a>
+  <div class="menu__second">
+    <a href="mentions.html">Mentions légales</a>
+  </div>
 </div>
 
 <div class="backdrop" id="backdrop"></div>
@@ -185,6 +188,14 @@
       prévues au devis accepté.
     </p>
 
+    <h3>Polices d'écriture</h3>
+    <p>
+      Ce site utilise les polices <strong>Syne</strong> et <strong>Inter</strong>, distribuées
+      sous licence <strong>SIL Open Font License 1.1</strong>, qui autorise l'usage commercial
+      et l'hébergement. Les fichiers sont servis directement depuis ce site : aucune requête
+      n'est adressée à un service tiers pour l'affichage du texte.
+    </p>
+
     <h2>4. Données personnelles</h2>
 
     <p>
@@ -224,27 +235,17 @@
           <td>Sécurité et bon fonctionnement du service — intérêt légitime</td>
           <td>Quelques jours, selon la politique de l'hébergeur</td>
         </tr>
-        <tr>
-          <td>Chargement des polices d'écriture</td>
-          <td>Adresse IP, transmise à Google lors de l'affichage de la page</td>
-          <td>Affichage correct du site — intérêt légitime</td>
-          <td>Selon la politique de Google</td>
-        </tr>
       </tbody>
     </table>
 
-    <h3>Polices d'écriture et services externes</h3>
+    <h3>Aucun service externe n'est appelé</h3>
 
     <p>
-      Ce site charge ses polices d'écriture depuis le service <strong>Google Fonts</strong>.
-      Lors de cet appel, votre adresse IP est transmise à Google en tant que prestataire
-      technique. Ce fonctionnement a fait l'objet de décisions de justice en Europe, et
-      l'éditeur du site est conscient de ce point. Une version du site servant les polices
-      depuis son propre hébergement est prévue.
-    </p>
-    <p>
-      Aucun autre service externe n'est appelé : pas de régie publicitaire, pas de bouton
-      de partage social intégré, pas d'outil d'analyse.
+      Ce site ne charge <strong>aucune ressource depuis un serveur tiers</strong> : les polices
+      d'écriture sont hébergées ici, il n'y a ni régie publicitaire, ni bouton de partage
+      social intégré, ni outil d'analyse, ni carte interactive.
+      <span class="legal__ok">Votre adresse IP n'est transmise à personne d'autre qu'à l'hébergeur</span>
+      qui diffuse la page, ce qui est le fonctionnement normal de tout site web.
     </p>
 
     <h3>Destinataires des données</h3>
@@ -252,9 +253,9 @@
     <p>
       Vos données ne sont transmises à aucun tiers à des fins commerciales. Elles peuvent
       être traitées techniquement par l'hébergeur du site et par les prestataires de
-      messagerie utilisés pour vous répondre (WhatsApp, Telegram, ou votre fournisseur
-      d'accès à internet). Ces services disposent de leurs propres politiques de
-      confidentialité, que nous vous invitons à consulter.
+      messagerie utilisés pour vous répondre (WhatsApp, ou votre fournisseur d'accès à
+      internet). Ces services disposent de leurs propres politiques de confidentialité,
+      que nous vous invitons à consulter.
     </p>
 
     <h3>Vos droits</h3>
@@ -323,7 +324,7 @@
     </p>
     <ul>
       <li>Email : <a href="mailto:contact@shoptavitrine.fr">contact@shoptavitrine.fr</a></li>
-      <li>WhatsApp : accessible depuis la <a href="methode.html#commander">page Commander</a></li>
+      <li>WhatsApp : accessible depuis la <a href="methode.html#contact">section contact</a></li>
     </ul>
     <p>Réponse sous 24 h, du lundi au samedi.</p>
 
@@ -337,12 +338,13 @@
 <footer class="footer">
   <div class="footer__inner">
     <a href="index.html" class="brand">Shop<span>Ta</span>vitrine</a>
-    <p>Montage vidéo vertical &amp; sites vitrine.<br>Prestations 100 % en ligne — toute la France.</p>
+    <p>Logo, montage vidéo vertical &amp; sites vitrine.<br>Prestations 100 % en ligne — toute la France.</p>
     <nav class="footer__nav">
       <a href="index.html">Accueil</a>
       <a href="services.html">Services</a>
       <a href="tarifs.html">Tarifs</a>
       <a href="methode.html">Méthode</a>
+      <a href="methode.html#contact">Contact</a>
       <a href="mentions.html">Mentions légales</a>
     </nav>
     <small>© <span id="year"></span> ShopTavitrine — Tous droits réservés.</small>
