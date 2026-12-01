@@ -1,5 +1,5 @@
-/* ==========================================================================
-   ShopTavitrine — habillage de la page Services + mise en forme des tarifs
+/* ==========================================================================
+   ShopTavitrine — habillage des pages Services, Tarifs et Methode
    --------------------------------------------------------------------------
    Se charge APRES style.css, sur services.html ET tarifs.html. Apporte :
      1. L'encart prix des fiches services : montant, unite et note sur des
@@ -8,12 +8,12 @@
         euro correct a cette graisse, il s'affiche ecrase).
      3. Les numeros de fiche (01, 02...) elargis et passes en Inter : en Syne
         gras les chiffres se touchent.
-     4. Le titre du pack mensuel : 2e ligne plus discrete, bloc plus compact.
-     5. Le tableau comparatif en blocs empiles sous 700 px.
-     6. Les 4 cartes de tarifs : « a partir de » remonte au-dessus du montant
+     4. Les numeros de la timeline (page Methode) : meme defaut, meme remede.
+     5. Le titre du pack mensuel : 2e ligne plus discrete, bloc plus compact.
+     6. Le tableau comparatif en blocs empiles sous 700 px.
+     7. Les 4 cartes de tarifs : « a partir de » remonte au-dessus du montant
         et symbole euro corrige.
-     7. Une marge en bas de page pour que les boutons flottants ne recouvrent
-        plus la fin du contenu sur mobile.
+     8. Une marge en bas de page pour ne pas finir sous les elements fixes.
    ========================================================================== */
 
 /* ============ ENCART PRIX : UNE LIGNE PAR INFORMATION ============ */
@@ -186,7 +186,28 @@
   margin-left:.04em;
 }
 
-/* ============ MARGE EN BAS DE PAGE POUR LES BOUTONS FLOTTANTS ============
+/* ==========================================================================
+   TIMELINE (page Methode) — les numeros d'etape
+   --------------------------------------------------------------------------
+   Meme defaut que les pastilles de services : en Syne 800, les chiffres se
+   collent et se coupent en deux (le 2 et le 3 sont illisibles). On passe les
+   numeros en Inter, on les elargit et on les espace.
+   ========================================================================== */
+.timeline__num{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-weight:700;
+  font-size:1rem;
+  letter-spacing:.04em;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:2.4rem;
+  height:2.4rem;
+  padding:0 .15rem;
+}
+
+/* ============ MARGE EN BAS DE PAGE POUR LES ELEMENTS FIXES ============
    Theme et Son sont fixes en bas a droite. Sans cette marge, ils recouvrent
    la fin de la derniere liste sur mobile. */
 @media (max-width:960px){
