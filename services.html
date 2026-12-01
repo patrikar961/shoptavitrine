@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="services.css">
 </head>
 <body>
 
@@ -75,18 +76,65 @@
   </p>
 </section>
 
+<!-- ===================== COMPARATIF DES PRESTATIONS ===================== -->
+<section class="section section--slim">
+  <div class="section__head reveal">
+    <span class="eyebrow">Comparatif</span>
+    <h2>Quatre prestations, <em>d'un coup d'œil</em></h2>
+  </div>
+
+  <div class="tableWrap reveal">
+    <table class="tbl">
+      <thead>
+        <tr><th>Prestation</th><th>Ce que vous obtenez</th><th>Tarif</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Montage vidéo</td>
+          <td>Une vidéo verticale montée, sous-titrée et habillée, prête à publier</td>
+          <td>dès 29,90 €</td>
+        </tr>
+        <tr>
+          <td>Site vitrine</td>
+          <td>Un site rapide, d'une page ou plus, mis en ligne</td>
+          <td>dès 300 €</td>
+        </tr>
+        <tr>
+          <td>Pack mensuel</td>
+          <td>10 vidéos par mois et un calendrier de publication</td>
+          <td>dès 250 € / mois</td>
+        </tr>
+        <tr>
+          <td>Logo &amp; identité</td>
+          <td>Logotype en vectoriel, carte de visite et flyer prêts à imprimer</td>
+          <td>dès 120 €</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <section class="section" id="video">
   <article class="fiche reveal">
     <header class="fiche__head">
       <span class="fiche__num">01</span>
       <div>
         <h2>Montage vidéo vertical</h2>
-        <p class="fiche__tag">Dès 29,90 € la vidéo · Livraison 48 h</p>
+        <p class="fiche__tag">Livraison 48 h</p>
       </div>
     </header>
 
+    <div class="fiche__prix">
+      <div class="fiche__prix-bloc">
+        <span class="fiche__prix-des">dès</span>
+        <span class="fiche__prix-montant">29,90 €</span>
+        <span class="fiche__prix-unite">/ vidéo</span>
+      </div>
+      <p class="fiche__prix-note">Prix d'une vidéo jusqu'à 1 minute. Au-delà, devis immédiat selon la durée.</p>
+    </div>
+
     <p class="fiche__lead">
-      Vous filmez avec votre téléphone. Nous assemblons, nous rythmons, nous sous-titrons
+      Vous filmez avec votre téléphone. Nous assemblons, nous rythmens, nous sous-titrons
       et nous livrons un fichier prêt à publier sur TikTok, Reels, Shorts ou Snapchat.
     </p>
 
@@ -112,10 +160,6 @@
           <li>Envoi par WhatsApp, Telegram, Drive ou WeTransfer</li>
           <li>Vos fichiers restent confidentiels</li>
         </ul>
-        <p class="fiche__note">
-          Prix : <strong>dès 29,90 €</strong> pour une vidéo jusqu'à 1 minute. Au-delà,
-          le tarif est confirmé avant de commencer.
-        </p>
       </div>
     </div>
 
@@ -132,9 +176,18 @@
       <span class="fiche__num">02</span>
       <div>
         <h2>Site vitrine</h2>
-        <p class="fiche__tag">Dès 300 € · Livraison 3 à 5 jours</p>
+        <p class="fiche__tag">Livraison 3 à 5 jours</p>
       </div>
     </header>
+
+    <div class="fiche__prix">
+      <div class="fiche__prix-bloc">
+        <span class="fiche__prix-des">dès</span>
+        <span class="fiche__prix-montant">300 €</span>
+        <span class="fiche__prix-unite">/ projet</span>
+      </div>
+      <p class="fiche__prix-note">Une page incluse, puis 80 € par page supplémentaire.</p>
+    </div>
 
     <p class="fiche__lead">
       Un site rapide, qui présente votre activité et permet de vous joindre. Une seule
@@ -172,10 +225,6 @@
           <li>Menu de navigation clair</li>
           <li>Meilleur référencement : chaque page vise sa propre recherche</li>
         </ul>
-        <p class="fiche__note">
-          Prix : <strong>dès 300 €</strong> pour une page, puis
-          <strong>+ 80 € par page supplémentaire</strong>.
-        </p>
       </div>
     </div>
 
@@ -192,9 +241,18 @@
       <span class="fiche__num">03</span>
       <div>
         <h2>Pack contenu mensuel</h2>
-        <p class="fiche__tag">Dès 250 €/mois · Sans engagement</p>
+        <p class="fiche__tag">Sans engagement</p>
       </div>
     </header>
+
+    <div class="fiche__prix">
+      <div class="fiche__prix-bloc">
+        <span class="fiche__prix-des">dès</span>
+        <span class="fiche__prix-montant">250 €</span>
+        <span class="fiche__prix-unite">/ mois</span>
+      </div>
+      <p class="fiche__prix-note">10 vidéos par mois, chacune jusqu'à 1 minute. Volume supérieur sur devis.</p>
+    </div>
 
     <p class="fiche__lead">
       Pour ceux qui publient régulièrement : un volume fixe de vidéos chaque mois et
@@ -220,9 +278,6 @@
           <li>Agents immobiliers</li>
           <li>Créateurs qui publient chaque semaine</li>
         </ul>
-        <p class="fiche__note">
-          Prix : <strong>dès 250 €/mois</strong> pour 10 vidéos. Volume supérieur sur devis.
-        </p>
       </div>
     </div>
 
@@ -239,9 +294,18 @@
       <span class="fiche__num">04</span>
       <div>
         <h2>Logo &amp; identité</h2>
-        <p class="fiche__tag">Dès 120 € · Livraison 3 à 5 jours</p>
+        <p class="fiche__tag">Livraison 3 à 5 jours</p>
       </div>
     </header>
+
+    <div class="fiche__prix">
+      <div class="fiche__prix-bloc">
+        <span class="fiche__prix-des">dès</span>
+        <span class="fiche__prix-montant">120 €</span>
+        <span class="fiche__prix-unite">/ logo</span>
+      </div>
+      <p class="fiche__prix-note">Carte de visite 40 € · flyer 60 € · kit des trois à 190 €.</p>
+    </div>
 
     <p class="fiche__lead">
       Un logotype propre, lisible sur une enseigne comme sur une carte de visite,
@@ -252,20 +316,10 @@
     <div class="fiche__encart">
       <h4 class="fiche__sub">Pourquoi le vectoriel compte</h4>
       <p>
-        Votre logo est livré en <strong>SVG</strong> en plus du PNG classique. Concrètement,
-        cela veut dire qu'il reste net à <strong>n'importe quelle taille</strong> : sur une
-        enseigne, une vitrine, un flyer A4 ou une banderole.
-      </p>
-      <p>
-        C'est la différence avec un logo livré en image seule. Une image s'agrandit mal :
-        au-delà de sa taille d'origine, elle devient floue ou pixelisée — et le problème
-        n'apparaît qu'au moment de l'impression, quand c'est trop tard. Un fichier
-        vectoriel n'a pas de taille fixe : il se redimensionne sans jamais perdre en qualité.
-      </p>
-      <p>
-        Vous recevez donc de quoi faire imprimer n'importe quel support, aujourd'hui comme
-        dans cinq ans, sans repayer une seule fois. Si vous changez d'imprimeur ou de
-        signalétique, vous n'aurez rien à redemander : le fichier suffit.
+        Votre logo est livré en <strong>SVG</strong>, pas seulement en PNG : il reste net à
+        <strong>n'importe quelle taille</strong>, sur une enseigne comme sur un flyer A4.
+        Une image seule devient floue dès qu'on l'agrandit, et le défaut n'apparaît qu'à
+        l'impression. Un vectoriel se redimensionne sans jamais perdre en qualité.
       </p>
     </div>
 
@@ -290,10 +344,6 @@
           <li>Le même univers que votre site, si vous en prenez un</li>
           <li>Horaires, adresse et accroche intégrés</li>
         </ul>
-        <p class="fiche__note">
-          Prix : logo <strong>dès 120 €</strong> · carte de visite <strong>40 €</strong> ·
-          flyer <strong>60 €</strong> · <strong>kit des trois à 190 €</strong>.
-        </p>
       </div>
     </div>
 
