@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair" data-accent="orange">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Méthode &amp; commande — Comment se passe une prestation | ShopTavitrine</title>
+<meta name="description" content="Du premier message à la livraison : déroulé d'une commande, délais, paiement et corrections. Contact WhatsApp et email.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader__inner">
+    <span class="preloader__logo">ShopTavitrine</span>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+    <span class="preloader__pct" id="preloaderPct">0%</span>
+  </div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="progress" id="progress"></div>
+
+<header class="header" id="header">
+  <a href="index.html" class="brand">Shop<span>Ta</span>vitrine</a>
+  <nav class="nav" id="nav">
+    <a href="index.html">Accueil</a>
+    <a href="services.html">Services</a>
+    <a href="tarifs.html">Tarifs</a>
+    <a href="methode.html" class="is-current">Méthode</a>
+    <a href="methode.html#commander" class="nav__cta">Commander</a>
+  </nav>
+  <div class="header__tools">
+    <button class="themebtn" data-open-panel type="button" aria-label="Changer le thème">
+      <span class="themebtn__dot" id="themeDot"></span> Thème
+    </button>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <a href="index.html">Accueil</a>
+  <a href="services.html">Services</a>
+  <a href="tarifs.html">Tarifs</a>
+  <a href="methode.html">Méthode</a>
+  <a href="methode.html#commander">Commander</a>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="panel" id="panel" aria-label="Réglages d'apparence">
+  <div class="panel__head">
+    <h3>Apparence</h3>
+    <button class="panel__close" id="panelClose" type="button" aria-label="Fermer">×</button>
+  </div>
+  <p class="panel__intro">Choisissez l'ambiance et la couleur. Votre choix est conservé pour votre prochaine visite, sur toutes les pages.</p>
+  <span class="panel__label">Ambiance</span>
+  <div class="opts" id="optThemes"></div>
+  <span class="panel__label">Couleur</span>
+  <div class="opts opts--colors" id="optCouleurs"></div>
+  <p class="panel__note">5 ambiances × 6 couleurs = 30 combinaisons.</p>
+</aside>
+
+<main>
+
+<section class="pageHead" id="commander">
+  <div class="breadcrumb"><a href="index.html">Accueil</a> <span>/</span> Méthode</div>
+  <span class="eyebrow reveal">Méthode</span>
+  <h1 class="reveal">Comment ça se passe, <em>du début à la fin</em></h1>
+  <p class="pageHead__lead reveal">
+    100 % à distance, que vous soyez à Lille, Marseille ou Bordeaux. Voici le déroulé
+    exact, et les boutons pour commander.
+  </p>
+</section>
+
+<!-- ===================== COMMANDER ===================== -->
+<section class="section section--alt">
+  <div class="section__head reveal">
+    <span class="eyebrow">Commander</span>
+    <h2>Choisissez votre <em>canal</em></h2>
+    <p class="section__lead">Réponse sous 24 h, souvent bien plus vite.</p>
+  </div>
+
+  <!--
+    =====================================================================
+    CONTACT — À REMPLIR PLUS TARD
+    =====================================================================
+    Tout se règle dans site.js, bloc CONTACT :
+      WHATSAPP : numéro au format international sans « + » ni espace (ex. 33612345678)
+      EMAIL    : adresse de contact (ex. contact@shoptavitrine.fr)
+    Tant que les valeurs sont laissées telles quelles, les boutons s'affichent
+    en grisé et expliquent quoi remplir au clic. Rien ne casse.
+    =====================================================================
+  -->
+  <div class="order">
+    <a href="#" class="order__btn reveal" id="orderWhatsapp">
+      <span class="order__icon">◉</span>
+      <span class="order__txt">
+        <strong>WhatsApp</strong>
+        <small>Le plus rapide — message déjà rédigé</small>
+      </span>
+    </a>
+    <a href="#" class="order__btn reveal" id="orderEmail">
+      <span class="order__icon">✉</span>
+      <span class="order__txt">
+        <strong>Email</strong>
+        <small>Pour les demandes détaillées</small>
+      </span>
+    </a>
+  </div>
+
+  <p class="order__note reveal">
+    Aucun paiement en ligne : on convient du besoin et du tarif, ensuite vous
+    recevez les instructions de règlement.
+  </p>
+</section>
+
+<!-- ===================== DÉROULÉ ===================== -->
+<section class="section">
+  <div class="section__head reveal">
+    <span class="eyebrow">Déroulé</span>
+    <h2>Les étapes, <em>sans surprise</em></h2>
+  </div>
+
+  <ol class="timeline">
+    <li class="timeline__step reveal">
+      <span class="timeline__num">1</span>
+      <div>
+        <h3>Vous décrivez le besoin</h3>
+        <p>Un message, un appel ou une visio de cinq minutes. Vous expliquez l'objectif et ce que vous avez sous la main.</p>
+        <p class="timeline__meta">Durée : 5 à 15 minutes</p>
+      </div>
+    </li>
+    <li class="timeline__step reveal">
+      <span class="timeline__num">2</span>
+      <div>
+        <h3>Le tarif et la date sont fixés</h3>
+        <p>Une réponse avec un prix ferme et une date de livraison ferme. Si votre besoin est plus simple que prévu, je propose la formule la moins chère.</p>
+        <p class="timeline__meta">Réponse : sous 24 h</p>
+      </div>
+    </li>
+    <li class="timeline__step reveal">
+      <span class="timeline__num">3</span>
+      <div>
+        <h3>Vous réglez la moitié</h3>
+        <p>50 % à la commande pour lancer le travail, 50 % à la livraison quand vous êtes satisfait.</p>
+        <p class="timeline__meta">Virement ou solution au choix</p>
+      </div>
+    </li>
+    <li class="timeline__step reveal">
+      <span class="timeline__num">4</span>
+      <div>
+        <h3>Vous envoyez vos fichiers</h3>
+        <p>Vidéos brutes, photos, textes, logo. Par WhatsApp, Drive, WeTransfer ou tout autre lien. Aucune compétence technique requise.</p>
+        <p class="timeline__meta">Formats : MP4, MOV, JPG, PNG, PDF</p>
+      </div>
+    </li>
+    <li class="timeline__step reveal">
+      <span class="timeline__num">5</span>
+      <div>
+        <h3>Je produis et je livre</h3>
+        <p>Vous recevez la première version par lien de téléchargement. 48 h pour une vidéo, 3 à 5 jours pour un site.</p>
+        <p class="timeline__meta">Livraison : lien privé, fichiers prêts à publier</p>
+      </div>
+    </li>
+    <li class="timeline__step reveal">
+      <span class="timeline__num">6</span>
+      <div>
+        <h3>Un aller-retour de corrections</h3>
+        <p>Vous listez ce qui doit changer. Le premier tour est inclus, sans supplément.</p>
+        <p class="timeline__meta">Inclus dans le prix</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="section section--alt">
+  <div class="section__head reveal">
+    <span class="eyebrow">Questions fréquentes</span>
+    <h2>Ce qu'on me demande <em>le plus souvent</em></h2>
+  </div>
+
+  <div class="faq">
+    <details class="faq__item reveal">
+      <summary>Je ne sais pas filmer. C'est un problème ?</summary>
+      <p>Non. Je travaille régulièrement avec des clients qui filment au téléphone, à la main, sans matériel. Je vous donne deux ou trois consignes simples, et le montage rattrape le reste.</p>
+    </details>
+    <details class="faq__item reveal">
+      <summary>Combien de pages choisir pour mon site ?</summary>
+      <p>Une page suffit pour un commerce, un artisan ou un indépendant. Au-delà, chaque page doit avoir un sujet propre : une gamme, une prestation, une équipe. Si deux pages se ressemblent, mieux vaut les fusionner.</p>
+    </details>
+    <details class="faq__item reveal">
+      <summary>Et si le résultat ne me plaît pas ?</summary>
+      <p>L'aller-retour de corrections sert exactement à ça. On ajuste sur la première version, pas après. Le solde n'est réglé qu'à la livraison finale, quand vous validez.</p>
+    </details>
+    <details class="faq__item reveal">
+      <summary>Vous travaillez dans toute la France ?</summary>
+      <p>Oui, et uniquement en ligne. Aucun déplacement n'est nécessaire. Toute la relation se fait par message, mail ou visio.</p>
+    </details>
+    <details class="faq__item reveal">
+      <summary>Je peux changer les textes de mon site plus tard ?</summary>
+      <p>Oui. Les sites que je produis sont des fichiers simples que vous possédez. Soit vous me demandez la modification, soit vous la faites vous-même — je fournis une note d'explication. Aucun abonnement nécessaire.</p>
+    </details>
+    <details class="faq__item reveal">
+      <summary>Mes vidéos restent confidentielles ?</summary>
+      <p>Oui. Vos fichiers ne sont utilisés que pour votre commande et ne sont jamais publiés ni montrés ailleurs sans votre accord écrit.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section">
+  <div class="cta reveal">
+    <h2>Prêt à lancer ?</h2>
+    <p>Décrivez votre projet en quelques lignes. Réponse sous 24 h avec un tarif ferme.</p>
+    <div class="cta__actions">
+      <a href="methode.html#commander" class="btn btn--primary magnetic">Commander</a>
+      <a href="services.html" class="btn btn--ghost magnetic">Revoir les services</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <a href="index.html" class="brand">Shop<span>Ta</span>vitrine</a>
+    <p>Montage vidéo vertical &amp; sites vitrine.<br>Prestations 100 % en ligne — toute la France.</p>
+    <nav class="footer__nav">
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="methode.html">Méthode</a>
+      <a href="methode.html#commander">Commander</a>
+    </nav>
+    <small>© <span id="year"></span> ShopTavitrine — Tous droits réservés.</small>
+  </div>
+</footer>
+
+<div class="floaters">
+  <button class="themebtn themebtn--float" data-open-panel type="button" aria-label="Changer le thème">
+    <span class="themebtn__dot"></span>
+  </button>
+  <button class="sound" id="soundToggle" aria-label="Activer ou couper le son">
+    <span id="soundLabel">Son</span>
+  </button>
+</div>
+
+<script src="theme.js"></script>
+<script src="son.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
