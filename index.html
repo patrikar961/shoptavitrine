@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopTavitrine — Montage vidéo &amp; sites vitrine</title>
+<meta name="description" content="Montage vidéo vertical pour Reels et TikTok, création de sites vitrine one-page. Livraison rapide, tarifs clairs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======================= PRÉCHARGEUR ======================= -->
+<div class="preloader" id="preloader">
+  <div class="preloader__inner">
+    <span class="preloader__logo">ShopTavitrine</span>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+    <span class="preloader__pct" id="preloaderPct">0%</span>
+  </div>
+</div>
+
+<!-- ======================= CURSEUR ======================= -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ======================= BARRE DE PROGRESSION ======================= -->
+<div class="progress" id="progress"></div>
+
+<!-- ======================= EN-TÊTE ======================= -->
+<header class="header" id="header">
+  <a href="#hero" class="brand">Shop<span>Ta</span>vitrine</a>
+  <nav class="nav" id="nav">
+    <a href="#services">Services</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#methode">Méthode</a>
+    <a href="#commander" class="nav__cta">Commander</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ======================= MENU PLEIN ÉCRAN ======================= -->
+<div class="menu" id="menu">
+  <a href="#services">Services</a>
+  <a href="#tarifs">Tarifs</a>
+  <a href="#methode">Méthode</a>
+  <a href="#commander">Commander</a>
+</div>
+
+<main>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="hero">
+  <div class="hero__glow" id="heroGlow"></div>
+  <div class="hero__media parallax" data-speed="0.12">
+    <!-- EMPLACEMENT VIDÉO DÉMO — voir README.md -->
+    <video id="demoVideo" class="hero__video" autoplay muted loop playsinline>
+      <source src="demo.mp4" type="video/mp4">
+    </video>
+    <div class="hero__mediaFallback" id="mediaFallback">
+      <span class="hero__mediaIcon">▶</span>
+      <p>Votre vidéo démo apparaîtra ici</p>
+      <small>Déposez un fichier <code>demo.mp4</code> à la racine du dépôt</small>
+    </div>
+  </div>
+
+  <div class="hero__content">
+    <span class="eyebrow reveal">Montage vidéo · Sites one-page</span>
+    <h1 class="reveal">
+      Votre vitrine,
+      <em>enfin</em> à la hauteur.
+    </h1>
+    <p class="hero__lead reveal">
+      Des vidéos verticales qui arrêtent le pouce, des sites une page qui chargent
+      instantanément. Montés et livrés en quelques jours, pas en quelques mois.
+    </p>
+    <div class="hero__actions reveal">
+      <a href="#commander" class="btn btn--primary magnetic">Commander une prestation</a>
+      <a href="#tarifs" class="btn btn--ghost magnetic">Voir les tarifs</a>
+    </div>
+  </div>
+
+  <div class="hero__scroll">
+    <span></span>
+    Défiler
+  </div>
+</section>
+
+<!-- ======================= BANDEAU DÉFILANT ======================= -->
+<div class="marquee">
+  <div class="marquee__track">
+    <span>Reels qui convertissent</span><span>★</span>
+    <span>Sites one-page</span><span>★</span>
+    <span>Livraison 48 h</span><span>★</span>
+    <span>Tarifs clairs</span><span>★</span>
+    <span>Reels qui convertissent</span><span>★</span>
+    <span>Sites one-page</span><span>★</span>
+    <span>Livraison 48 h</span><span>★</span>
+    <span>Tarifs clairs</span><span>★</span>
+  </div>
+</div>
+
+<!-- ======================= COMPTEURS ======================= -->
+<section class="stats" id="stats">
+  <div class="stat reveal">
+    <strong class="counter" data-target="48">0</strong><span>h</span>
+    <p>Délai moyen de livraison</p>
+  </div>
+  <div class="stat reveal">
+    <strong class="counter" data-target="12">0</strong><span>×</span>
+    <p>Vidéos par mois et par client</p>
+  </div>
+  <div class="stat reveal">
+    <strong class="counter" data-target="100">0</strong><span>%</span>
+    <p>Contenu pensé pour le mobile</p>
+  </div>
+</section>
+
+<!-- ======================= SERVICES ======================= -->
+<section class="section" id="services">
+  <div class="section__head reveal">
+    <span class="eyebrow">Services</span>
+    <h2>Trois façons de <em>faire décoller</em> votre présence en ligne</h2>
+  </div>
+
+  <div class="cards">
+    <article class="card tilt reveal">
+      <span class="card__num">01</span>
+      <h3>Montage vidéo vertical</h3>
+      <p>
+        Reels, TikToks, Shorts. Montage rythmé, sous-titres lisibles, format 9:16
+        pensé pour le mobile. Vous envoyez les rushes, je livre la vidéo finie.
+      </p>
+      <ul class="card__list">
+        <li>Format vertical 1080 × 1920</li>
+        <li>Sous-titres et habillage</li>
+        <li>Musique libre de droits</li>
+        <li>Un aller-retour de modifications offert</li>
+      </ul>
+    </article>
+
+    <article class="card tilt reveal">
+      <span class="card__num">02</span>
+      <h3>Site vitrine one-page</h3>
+      <p>
+        Une page unique, rapide, qui présente l'essentiel : qui vous êtes, ce que
+        vous faites, comment vous joindre. Sans usine à gaz, sans abonnement.
+      </p>
+      <ul class="card__list">
+        <li>Design sur mesure, responsive</li>
+        <li>Chargement instantané</li>
+        <li>Formulaire de contact</li>
+        <li>Mise en ligne incluse</li>
+      </ul>
+    </article>
+
+    <article class="card tilt reveal">
+      <span class="card__num">03</span>
+      <h3>Pack contenu mensuel</h3>
+      <p>
+        Pour ceux qui publient régulièrement : un volume fixe de vidéos chaque
+        mois, sans y penser. Le format qui transforme un one-shot en machine.
+      </p>
+      <ul class="card__list">
+        <li>10 à 12 vidéos par mois</li>
+        <li>Calendrier de publication</li>
+        <li>Priorité sur les délais</li>
+        <li>Sans engagement de durée</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= TARIFS ======================= -->
+<section class="section section--alt" id="tarifs">
+  <div class="section__head reveal">
+    <span class="eyebrow">Tarifs</span>
+    <h2>Des prix <em>annoncés</em>, pas négociés au téléphone</h2>
+    <p class="section__lead">
+      Le tarif est connu avant de commencer. 50 % à la commande, le solde à la livraison.
+    </p>
+  </div>
+
+  <div class="prices">
+    <div class="price tilt reveal">
+      <h3>Vidéo à l'unité</h3>
+      <p class="price__amount"><span>30</span> €<small> / vidéo</small></p>
+      <ul>
+        <li>Montage complet</li>
+        <li>Sous-titres inclus</li>
+        <li>Livraison 48 h</li>
+      </ul>
+      <a href="#commander" class="btn btn--ghost magnetic">Commander</a>
+    </div>
+
+    <div class="price price--featured tilt reveal">
+      <span class="price__badge">Le plus demandé</span>
+      <h3>Pack mensuel</h3>
+      <p class="price__amount"><span>250</span> €<small> / mois</small></p>
+      <ul>
+        <li>10 vidéos par mois</li>
+        <li>Calendrier de publication</li>
+        <li>Priorité sur les délais</li>
+        <li>Sans engagement</li>
+      </ul>
+      <a href="#commander" class="btn btn--primary magnetic">Commander</a>
+    </div>
+
+    <div class="price tilt reveal">
+      <h3>Site one-page</h3>
+      <p class="price__amount"><span>300</span> €<small> / projet</small></p>
+      <ul>
+        <li>Design sur mesure</li>
+        <li>Responsive mobile</li>
+        <li>Mise en ligne incluse</li>
+      </ul>
+      <a href="#commander" class="btn btn--ghost magnetic">Commander</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= MÉTHODE ======================= -->
+<section class="section" id="methode">
+  <div class="section__head reveal">
+    <span class="eyebrow">Méthode</span>
+    <h2>Comment ça se passe, <em>concrètement</em></h2>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <span class="step__num">1</span>
+      <h3>Vous décrivez le besoin</h3>
+      <p>Un message, un appel, cinq minutes. Vous expliquez l'objectif et ce que vous avez sous la main.</p>
+    </div>
+    <div class="step reveal">
+      <span class="step__num">2</span>
+      <h3>Le tarif et le délai sont confirmés</h3>
+      <p>Prix ferme, date de livraison ferme. Vous validez avant tout début de travail.</p>
+    </div>
+    <div class="step reveal">
+      <span class="step__num">3</span>
+      <h3>Vous réglez la moitié</h3>
+      <p>50 % à la commande pour lancer le travail. Le solde à la livraison, quand vous êtes satisfait.</p>
+    </div>
+    <div class="step reveal">
+      <span class="step__num">4</span>
+      <h3>Livraison et ajustements</h3>
+      <p>Vous recevez le fichier fini. Un aller-retour de modifications est inclus, sans supplément.</p>
+    </div>
+  </div>
+</section>
+
+<!--
+  =====================================================================
+  COMMANDER — CONTACT À REMPLIR PLUS TARD
+  =====================================================================
+  Tout se règle dans script.js, bloc CONTACT :
+    WHATSAPP : numéro au format international sans « + » ni espace (ex. 33612345678)
+    EMAIL    : adresse de contact (ex. contact@shoptavitrine.fr)
+  Tant que les valeurs sont laissées telles quelles, les boutons s'affichent
+  en grisé et expliquent quoi remplir au clic. Rien ne casse.
+  =====================================================================
+-->
+<section class="section section--alt" id="commander">
+  <div class="section__head reveal">
+    <span class="eyebrow">Commander</span>
+    <h2>Dites-moi ce dont vous avez <em>besoin</em></h2>
+    <p class="section__lead">
+      Choisissez le canal qui vous arrange. Réponse sous 24 h, souvent bien plus vite.
+    </p>
+  </div>
+
+  <div class="order">
+    <a href="#" class="order__btn reveal" id="orderWhatsapp">
+      <span class="order__icon">◉</span>
+      <span class="order__txt">
+        <strong>WhatsApp</strong>
+        <small>Le plus rapide</small>
+      </span>
+    </a>
+    <a href="#" class="order__btn reveal" id="orderEmail">
+      <span class="order__icon">✉</span>
+      <span class="order__txt">
+        <strong>Email</strong>
+        <small>Pour les demandes détaillées</small>
+      </span>
+    </a>
+  </div>
+
+  <p class="order__note reveal">
+    Aucun paiement en ligne à cette étape : on convient du besoin et du tarif,
+    ensuite vous recevez les instructions de règlement.
+  </p>
+</section>
+
+</main>
+
+<!-- ======================= PIED DE PAGE ======================= -->
+<footer class="footer">
+  <div class="footer__inner">
+    <a href="#hero" class="brand">Shop<span>Ta</span>vitrine</a>
+    <p>Montage vidéo vertical &amp; sites vitrine one-page.<br>Lyon — et partout en France à distance.</p>
+    <nav class="footer__nav">
+      <a href="#services">Services</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#methode">Méthode</a>
+      <a href="#commander">Commander</a>
+    </nav>
+    <small>© <span id="year"></span> ShopTavitrine — Tous droits réservés.</small>
+  </div>
+</footer>
+
+<!-- ======================= BOUTON SON ======================= -->
+<button class="sound" id="soundToggle" aria-label="Activer ou couper le son">
+  <span id="soundLabel">Son</span>
+</button>
+
+<script src="son.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
