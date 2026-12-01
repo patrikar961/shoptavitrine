@@ -1,0 +1,115 @@
+/* ==========================================================================
+   ShopTavitrine — habillage de la page Services
+   --------------------------------------------------------------------------
+   Se charge APRES style.css, uniquement sur services.html. Apporte :
+     1. L'encart prix en haut de chaque fiche.
+     2. Le titre de fiche reduit sur mobile (ne casse plus sur 3 lignes).
+     3. Le tableau comparatif en blocs empiles sous 700 px.
+   ========================================================================== */
+
+/* ======================= ENCART PRIX D'UNE FICHE ======================= */
+.fiche__prix{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:1rem 1.6rem;
+  margin:0 0 2rem;
+  padding:1.2rem 1.5rem;
+  background:color-mix(in srgb, var(--bg-alt) 70%, transparent);
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  border-radius:var(--radius);
+}
+.fiche__prix-bloc{
+  display:flex;
+  align-items:baseline;
+  gap:.45rem;
+  flex:0 0 auto;
+}
+.fiche__prix-des{
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--muted);
+  align-self:flex-start;
+  margin-top:.5rem;
+}
+.fiche__prix-montant{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:clamp(2rem,5vw,2.6rem);
+  line-height:1;
+  color:var(--text);
+  letter-spacing:-.02em;
+}
+.fiche__prix-unite{
+  font-size:.9rem;
+  color:var(--muted);
+}
+.fiche__prix-note{
+  flex:1 1 220px;
+  margin:0;
+  font-size:.86rem;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+/* ======================= TITRE DE FICHE ======================= */
+.fiche__head{align-items:center;}
+.fiche__head h2{font-size:clamp(1.35rem,4.6vw,2.1rem);line-height:1.15;}
+.fiche__cols{gap:1.6rem 2rem;}
+
+/* ======================= TABLEAU COMPARATIF ======================= */
+.tableWrap .tbl td:last-child{
+  color:var(--accent);
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+}
+
+@media (max-width:700px){
+  .tableWrap{overflow-x:visible;border:0;background:transparent;border-radius:0;}
+  .tableWrap .tbl{min-width:0;display:block;font-size:.92rem;}
+  .tableWrap .tbl thead{display:none;}
+  .tableWrap .tbl tbody{display:block;}
+  .tableWrap .tbl tr{
+    display:block;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.1rem 1.3rem;
+    margin-bottom:.7rem;
+  }
+  .tableWrap .tbl tbody tr:last-child{margin-bottom:0;}
+  .tableWrap .tbl td{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:1rem;
+    padding:.35rem 0;
+    border-bottom:0;
+    background:transparent;
+    text-align:right;
+  }
+  .tableWrap .tbl td:first-child{
+    font-family:'Syne',sans-serif;
+    font-weight:700;
+    color:var(--text);
+    text-align:left;
+    margin-bottom:.35rem;
+  }
+  .tableWrap .tbl td:nth-child(2){
+    text-align:left;
+    justify-content:flex-start;
+    color:var(--muted);
+  }
+  .tableWrap .tbl td:last-child{
+    font-size:1.05rem;
+    font-weight:700;
+    white-space:normal;
+    justify-content:flex-start;
+    padding-top:.5rem;
+    margin-top:.35rem;
+    border-top:1px solid var(--line);
+  }
+}
