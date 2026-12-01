@@ -5,7 +5,7 @@
    images. Trois raisons :
      · ils restent nets a n'importe quelle taille, y compris sur ecran dense ;
      · la couleur suit le theme (fill:currentColor) — ils prennent la teinte
-       d'accent choisie automatiquement ;
+       d'accent choisie automatiquement, ici l'orange ;
      · aucune requete vers un serveur externe, donc rien qui touche au RGPD,
        et aucune image a charger : c'est plus rapide.
    ========================================================================== */
@@ -21,8 +21,8 @@
 }
 .reseau__item:hover .reseau__logo{transform:translateY(-2px) scale(1.06);}
 
-/* Les traces occupent tout le cadre : on retire la mise a l'echelle par defaut */
-.reseau__logo path{fill:currentColor;}
+/* Les traces occupent tout le cadre : on force le remplissage uni */
+.reseau__logo path,.reseau__logo circle{fill:currentColor;}
 
 /* Sur petit ecran, un logo un peu plus petit evite de charger la carte */
 @media (max-width:520px){
