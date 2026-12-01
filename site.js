@@ -2,7 +2,7 @@
    ShopTavitrine — interactions communes à toutes les pages
    Préchargeur · en-tête · menu mobile · curseur · progression · compteurs ·
    révélation au défilement · cartes 3D · boutons magnétiques · sections
-   repliables · contact (WhatsApp, Telegram, email)
+   repliables · contact (WhatsApp, email)
    --------------------------------------------------------------------------
    Ce fichier est chargé par CHAQUE page. Il ne cherche que les éléments
    présents : une page sans compteur ne provoque aucune erreur.
@@ -109,10 +109,8 @@
      SECTIONS REPLIABLES
      --------------------------------------------------------------------------
      Chaque bouton [data-repli] replie le contenu marqué [data-zone-repli] de
-     sa propre section. Rien d'autre n'est touché : ni le pied de page, ni les
-     sections voisines. L'état est gardé en mémoire, donc une section repliée
-     le reste quand on revient sur la page.
-     Aucun serveur, aucun compte : tout se passe dans le navigateur.
+     sa propre section. L'état est gardé en mémoire, donc une section repliée
+     le reste quand on revient sur la page. Aucun serveur, aucun compte.
      ========================================================================== */
   (function sectionsRepliables() {
     var boutons = document.querySelectorAll('[data-repli]');
@@ -169,7 +167,7 @@
       requestAnimationFrame(boucle);
     })();
 
-    document.querySelectorAll('a,button,.card,.price,.order__btn,.apex__item,.reseau__item').forEach(function (el) {
+    document.querySelectorAll('a,button,.card,.price,.order__btn,.apex__item,.reseau__item,.contact__item').forEach(function (el) {
       el.addEventListener('mouseenter', function () { c.classList.add('is-grow'); });
       el.addEventListener('mouseleave', function () { c.classList.remove('is-grow'); });
     });
@@ -284,11 +282,9 @@
   /* ==========================================================================
      CONTACT
      --------------------------------------------------------------------------
-     Coordonnées renseignées. Les boutons « Commander » ouvrent directement
-     WhatsApp ou l'email avec le message déjà écrit : il ne reste qu'à envoyer.
-       WHATSAPP : numéro au format international, SANS « + » ni espace
-       TELEGRAM : identifiant Telegram, SANS « @ »
-       EMAIL    : adresse de contact
+     WhatsApp et email sont renseignes. Les boutons ouvrent directement la
+     conversation avec le message deja ecrit : il ne reste qu'a envoyer.
+     Telegram n'est pas renseigne : son bouton reste masque.
      ========================================================================== */
   var CONTACT = {
     WHATSAPP: '33637107719',
@@ -298,69 +294,52 @@
   };
 
   (function commander() {
+    var msg = encodeURIComponent(CONTACT.MESSAGE);
+    var wa = String(CONTACT.WHATSAPP || '');
+    var vm = String(CONTACT.EMAIL || '');
+
+    var waPret = /^[0-9]{8,15}$/.test(wa);
+    var mailPret = vm.indexOf('@') > -1 && vm.indexOf('VOTRE_') === -1;
+
+    /* -------- Les trois boutons « Commander » de la page Methode -------- */
     function brancher(el, type) {
       if (!el) return;
 
-      var valeur = '';
-      if (type === 'wa') valeur = CONTACT.WHATSAPP || '';
-      else if (type === 'tg') valeur = CONTACT.TELEGRAM || '';
-      else valeur = CONTACT.EMAIL || '';
+      if (type === 'tg') { el.style.display = 'none'; return; }
 
-      /* Telegram accepte un identifiant avec ou sans @ : on le retire. */
-      if (type === 'tg') valeur = String(valeur).replace(/^@/, '');
-
-      var pret;
-      if (type === 'wa') {
-        pret = /^[0-9]{8,15}$/.test(valeur);
-      } else if (type === 'tg') {
-        pret = /^[A-Za-z0-9_]{4,32}$/.test(valeur) && valeur.indexOf('VOTRE_') === -1;
-      } else {
-        pret = valeur.indexOf('@') > -1 && valeur.indexOf('VOTRE_') === -1;
-      }
-
-      /* Telegram n'est pas renseigne : on masque simplement le bouton au lieu
-         d'afficher une alerte. WhatsApp et email restent les deux canaux. */
-      if (type === 'tg' && !pret) {
-        el.style.display = 'none';
-        return;
-      }
-
+      var pret = type === 'wa' ? waPret : mailPret;
       if (!pret) {
         el.classList.add('is-disabled');
         el.setAttribute('aria-disabled', 'true');
-        el.addEventListener('click', function (e) {
-          e.preventDefault();
-          var txt;
-          if (type === 'wa') {
-            txt = "Le numéro WhatsApp n'est pas encore configuré.";
-          } else if (type === 'tg') {
-            txt = "L'identifiant Telegram n'est pas encore configuré.";
-          } else {
-            txt = "L'adresse email n'est pas encore configurée.";
-          }
-          alert(txt);
-        });
+        el.addEventListener('click', function (e) { e.preventDefault(); });
         return;
       }
 
-      var msg = encodeURIComponent(CONTACT.MESSAGE);
       if (type === 'wa') {
-        el.setAttribute('href', 'https://wa.me/' + valeur + '?text=' + msg);
+        el.setAttribute('href', 'https://wa.me/' + wa + '?text=' + msg);
         el.setAttribute('target', '_blank');
-      } else if (type === 'tg') {
-        el.setAttribute('href', 'https://t.me/' + valeur + '?text=' + msg);
-        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener');
       } else {
-        el.setAttribute('href', 'mailto:' + valeur +
+        el.setAttribute('href', 'mailto:' + vm +
           '?subject=' + encodeURIComponent('Commande ShopTavitrine') +
           '&body=' + msg);
-        el.setAttribute('target', '_self');
       }
     }
 
     brancher(document.getElementById('orderWhatsapp'), 'wa');
     brancher(document.getElementById('orderTelegram'), 'tg');
     brancher(document.getElementById('orderEmail'), 'mail');
+
+    /* -------- Les liens de la section Contact -------- */
+    var cw = document.getElementById('contactWhatsapp');
+    if (cw && waPret) {
+      cw.setAttribute('href', 'https://wa.me/' + wa + '?text=' + msg);
+      cw.setAttribute('target', '_blank');
+      cw.setAttribute('rel', 'noopener');
+    } else if (cw) {
+      cw.classList.add('is-disabled');
+      cw.addEventListener('click', function (e) { e.preventDefault(); });
+    }
   })();
 
   /* ------------------------------------ VIDÉO DÉMO : basculer sur le texte */
