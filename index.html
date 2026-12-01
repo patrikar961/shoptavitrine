@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="sombre" data-accent="orange">
+<html lang="fr" data-theme="clair" data-accent="orange">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ShopTavitrine — Montage vidéo &amp; sites vitrine</title>
-<meta name="description" content="Montage vidéo vertical dès 30 € la minute, création de sites vitrine one-page. 100 % en ligne, partout en France. Livraison rapide, tarifs clairs.">
+<meta name="description" content="Montage vidéo vertical dès 30 € la vidéo, sites vitrine d'une ou plusieurs pages. 100 % en ligne, partout en France.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -12,7 +12,6 @@
 </head>
 <body>
 
-<!-- ======================= PRÉCHARGEUR ======================= -->
 <div class="preloader" id="preloader">
   <div class="preloader__inner">
     <span class="preloader__logo">ShopTavitrine</span>
@@ -21,113 +20,82 @@
   </div>
 </div>
 
-<!-- ======================= CURSEUR ======================= -->
 <div class="cursor" id="cursor"></div>
 <div class="cursor-dot" id="cursorDot"></div>
-
-<!-- ======================= BARRE DE PROGRESSION ======================= -->
 <div class="progress" id="progress"></div>
 
-<!-- ======================= EN-TÊTE ======================= -->
 <header class="header" id="header">
-  <a href="#hero" class="brand">Shop<span>Ta</span>vitrine</a>
+  <a href="index.html" class="brand">Shop<span>Ta</span>vitrine</a>
   <nav class="nav" id="nav">
-    <a href="#services">Services</a>
-    <a href="#tarifs">Tarifs</a>
-    <a href="#methode">Méthode</a>
-    <a href="#commander" class="nav__cta">Commander</a>
+    <a href="index.html" class="is-current">Accueil</a>
+    <a href="services.html">Services</a>
+    <a href="tarifs.html">Tarifs</a>
+    <a href="methode.html">Méthode</a>
+    <a href="contact.html" class="nav__cta">Commander</a>
   </nav>
   <div class="header__tools">
     <button class="themebtn" data-open-panel type="button" aria-label="Changer le thème">
-      <span class="themebtn__dot" id="themeDot"></span>
-      Thème
+      <span class="themebtn__dot" id="themeDot"></span> Thème
     </button>
-    <button class="burger" id="burger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<!-- ======================= MENU PLEIN ÉCRAN ======================= -->
 <div class="menu" id="menu">
-  <a href="#services">Services</a>
-  <a href="#tarifs">Tarifs</a>
-  <a href="#methode">Méthode</a>
-  <a href="#commander">Commander</a>
+  <a href="index.html">Accueil</a>
+  <a href="services.html">Services</a>
+  <a href="tarifs.html">Tarifs</a>
+  <a href="methode.html">Méthode</a>
+  <a href="contact.html">Commander</a>
 </div>
 
-<!-- ======================= PANNEAU DE THÈME ======================= -->
 <div class="backdrop" id="backdrop"></div>
 <aside class="panel" id="panel" aria-label="Réglages d'apparence">
   <div class="panel__head">
     <h3>Apparence</h3>
     <button class="panel__close" id="panelClose" type="button" aria-label="Fermer">×</button>
   </div>
-  <p style="font-size:.86rem">Choisissez l'ambiance et la couleur. Votre choix est conservé pour votre prochaine visite.</p>
-
+  <p class="panel__intro">Choisissez l'ambiance et la couleur. Votre choix est conservé pour votre prochaine visite, sur toutes les pages.</p>
   <span class="panel__label">Ambiance</span>
   <div class="opts" id="optThemes"></div>
-
   <span class="panel__label">Couleur</span>
   <div class="opts opts--colors" id="optCouleurs"></div>
-
-  <p style="font-size:.78rem;margin-top:1.8rem">
-    5 ambiances × 6 couleurs = 30 combinaisons.<br>
-    Ambiances claires : <strong>Clair</strong> et <strong>Sable</strong>.
-  </p>
+  <p class="panel__note">5 ambiances × 6 couleurs = 30 combinaisons. L'ambiance claire est celle par défaut.</p>
 </aside>
 
 <main>
 
-<!-- ======================= HERO ======================= -->
-<section class="hero" id="hero">
+<section class="hero hero--compact" id="hero">
   <div class="hero__glow" id="heroGlow"></div>
-  <div class="hero__media parallax" data-speed="0.12">
-    <!-- EMPLACEMENT VIDÉO DÉMO — voir README.md -->
-    <video id="demoVideo" class="hero__video" autoplay muted loop playsinline>
-      <source src="demo.mp4" type="video/mp4">
-    </video>
-    <div class="hero__mediaFallback" id="mediaFallback">
-      <span class="hero__mediaIcon">▶</span>
-      <p>Votre vidéo démo apparaîtra ici</p>
-      <small>Déposez un fichier <code>demo.mp4</code> à la racine du dépôt</small>
-    </div>
-  </div>
-
   <div class="hero__content">
-    <span class="eyebrow reveal">Montage vidéo · Sites one-page</span>
-    <h1 class="reveal">
-      Votre vitrine,
-      <em>enfin</em> à la hauteur.
-    </h1>
+    <span class="eyebrow reveal">Montage vidéo · Sites vitrine</span>
+    <h1 class="reveal">Votre vitrine,<br><em>enfin</em> à la hauteur.</h1>
     <p class="hero__lead reveal">
-      Des vidéos verticales qui arrêtent le pouce, des sites une page qui chargent
-      instantanément. Montés et livrés en quelques jours, pas en quelques mois.
-      Tout se fait à distance, où que vous soyez en France.
+      Des vidéos verticales qui arrêtent le pouce. Des sites rapides, d'une page
+      ou de plusieurs, selon ce dont vous avez besoin. Livrés en quelques jours.
     </p>
     <div class="hero__actions reveal">
-      <a href="#commander" class="btn btn--primary magnetic">Commander une prestation</a>
-      <a href="#tarifs" class="btn btn--ghost magnetic">Voir les tarifs</a>
+      <a href="contact.html" class="btn btn--primary magnetic">Commander une prestation</a>
+      <a href="services.html" class="btn btn--ghost magnetic">Voir les services</a>
     </div>
-  </div>
-
-  <div class="hero__scroll">
-    <span></span>
-    Défiler
+    <ul class="hero__points reveal">
+      <li>100 % en ligne, partout en France</li>
+      <li>Dès 30 € la vidéo</li>
+      <li>Réponse sous 24 h</li>
+    </ul>
   </div>
 </section>
 
-<!-- ======================= BANDEAU DÉFILANT ======================= -->
 <div class="marquee">
   <div class="marquee__track">
-    <span>Vidéos dès 30 € la minute</span><span>★</span>
-    <span>Sites one-page</span><span>★</span>
+    <span>Vidéos dès 30 €</span><span>★</span>
+    <span>Sites 1 à 6 pages</span><span>★</span>
     <span>100 % en ligne</span><span>★</span>
     <span>Partout en France</span><span>★</span>
     <span>Livraison 48 h</span><span>★</span>
     <span>Tarifs clairs</span><span>★</span>
-    <span>Vidéos dès 30 € la minute</span><span>★</span>
-    <span>Sites one-page</span><span>★</span>
+    <span>Vidéos dès 30 €</span><span>★</span>
+    <span>Sites 1 à 6 pages</span><span>★</span>
     <span>100 % en ligne</span><span>★</span>
     <span>Partout en France</span><span>★</span>
     <span>Livraison 48 h</span><span>★</span>
@@ -135,8 +103,118 @@
   </div>
 </div>
 
-<!-- ======================= COMPTEURS ======================= -->
-<section class="stats" id="stats">
+<section class="section">
+  <div class="section__head reveal">
+    <span class="eyebrow">Pourquoi ShopTavitrine</span>
+    <h2>Trois raisons de <em>me confier</em> votre image</h2>
+  </div>
+  <div class="cards cards--three">
+    <article class="card tilt reveal">
+      <span class="card__num">01</span>
+      <h3>Un seul interlocuteur</h3>
+      <p>Le montage de vos vidéos et la refonte de votre site sont faits par la même personne. Vous n'avez pas à coordonner un vidéaste, un développeur et une agence.</p>
+    </article>
+    <article class="card tilt reveal">
+      <span class="card__num">02</span>
+      <h3>Délais tenus</h3>
+      <p>48 h pour une vidéo, 3 à 5 jours pour un site. La date est annoncée avant de commencer, et elle ne bouge pas.</p>
+    </article>
+    <article class="card tilt reveal">
+      <span class="card__num">03</span>
+      <h3>Prix annoncés</h3>
+      <p>Le tarif est connu à l'avance, pas négocié au téléphone. 50 % à la commande, le solde à la livraison.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="section__head reveal">
+    <span class="eyebrow">Services</span>
+    <h2>Ce que je <em>fais</em></h2>
+    <p class="section__lead">Trois prestations, chacune détaillée sur sa propre page : le contenu inclus, les options, le délai et le prix.</p>
+  </div>
+
+  <ul class="apex">
+    <li class="apex__item reveal">
+      <a href="service-video.html">
+        <span class="apex__num">01</span>
+        <span class="apex__body">
+          <strong>Montage vidéo vertical</strong>
+          <small>Reels, TikToks, Shorts — sous-titres, habillage, musique. Dès 30 € la vidéo.</small>
+        </span>
+        <span class="apex__go">Voir la page →</span>
+      </a>
+    </li>
+    <li class="apex__item reveal">
+      <a href="service-site.html">
+        <span class="apex__num">02</span>
+        <span class="apex__body">
+          <strong>Site vitrine — 1 à 6 pages</strong>
+          <small>Une page pour aller à l'essentiel, ou plusieurs pour présenter votre activité. Dès 300 €.</small>
+        </span>
+        <span class="apex__go">Voir la page →</span>
+      </a>
+    </li>
+    <li class="apex__item reveal">
+      <a href="service-pack.html">
+        <span class="apex__num">03</span>
+        <span class="apex__body">
+          <strong>Pack contenu mensuel</strong>
+          <small>Un volume fixe de vidéos chaque mois et un calendrier de publication. Dès 250 €/mois.</small>
+        </span>
+        <span class="apex__go">Voir la page →</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="section__foot reveal">
+    <a href="services.html" class="btn btn--ghost magnetic">Tous les détails des services</a>
+    <a href="tarifs.html" class="btn btn--primary magnetic">Voir la grille tarifaire</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head reveal">
+    <span class="eyebrow">Sites vitrine</span>
+    <h2>Une page, ou <em>plusieurs</em> ? Vous choisissez.</h2>
+    <p class="section__lead">
+      Le site d'une page convient à la plupart des commerces : tout tient sur un écran,
+      le visiteur trouve l'essentiel sans chercher. Mais si votre activité a plusieurs
+      facettes — un menu et une salle, trois gammes de produits, une équipe et des
+      réalisations — un site multi-pages présentera chaque sujet proprement, sans
+      entasser le contenu.
+    </p>
+  </div>
+
+  <div class="split">
+    <div class="split__col reveal">
+      <h3>Site d'une page</h3>
+      <p class="split__tag">Dès 300 €</p>
+      <ul class="check">
+        <li>Idéal pour un commerce, un artisan, un indépendant</li>
+        <li>Une seule adresse à partager</li>
+        <li>Tout visible en défilant</li>
+        <li>Le plus rapide à produire</li>
+      </ul>
+    </div>
+    <div class="split__col split__col--hi reveal">
+      <h3>Site de 2 à 6 pages</h3>
+      <p class="split__tag">Dès 300 € + 80 € par page</p>
+      <ul class="check">
+        <li>Idéal pour une activité à plusieurs offres</li>
+        <li>Chaque sujet a sa propre page et son adresse</li>
+        <li>Le contenu respire, rien n'est entassé</li>
+        <li>Meilleur référencement sur Google</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section__foot reveal">
+    <a href="service-site.html" class="btn btn--primary magnetic">Détail de l'offre site</a>
+  </div>
+</section>
+
+<section class="stats">
   <div class="stat reveal">
     <strong class="counter" data-target="48">0</strong><span>h</span>
     <p>Délai moyen de livraison</p>
@@ -149,240 +227,43 @@
     <strong class="counter" data-target="100">0</strong><span>%</span>
     <p>À distance, partout en France</p>
   </div>
-</section>
-
-<!-- ======================= SERVICES ======================= -->
-<section class="section" id="services">
-  <div class="section__head reveal">
-    <span class="eyebrow">Services</span>
-    <h2>Trois façons de <em>faire décoller</em> votre présence en ligne</h2>
-    <p class="section__lead">
-      Tout se fait à distance : vous envoyez vos fichiers, je livre le résultat fini.
-      Aucun déplacement, aucune contrainte de ville.
-    </p>
-  </div>
-
-  <div class="cards">
-    <article class="card tilt reveal">
-      <span class="card__num">01</span>
-      <h3>Montage vidéo vertical</h3>
-      <p>
-        Reels, TikToks, Shorts. Montage rythmé, sous-titres lisibles, format 9:16
-        pensé pour le mobile. Vous envoyez les rushes depuis votre téléphone,
-        je livre la vidéo finie, prête à publier.
-      </p>
-      <ul class="card__list">
-        <li><strong>À partir de 30 € la minute</strong> de vidéo finie</li>
-        <li>Format vertical 1080 × 1920, horizontal ou carré sur demande</li>
-        <li>Sous-titres incrustés, calés sur la voix</li>
-        <li>Habillage : titres, transitions, logo</li>
-        <li>Musique libre de droits incluse</li>
-        <li>Un aller-retour de modifications offert</li>
-      </ul>
-      <div class="card__meta">
-        <span class="tag">Délai : 48 h</span>
-        <span class="tag">Envoi : WhatsApp, Drive, WeTransfer</span>
-      </div>
-    </article>
-
-    <article class="card tilt reveal">
-      <span class="card__num">02</span>
-      <h3>Site vitrine one-page</h3>
-      <p>
-        Une page unique, rapide, qui présente l'essentiel : qui vous êtes, ce que
-        vous faites, comment vous joindre. Sans usine à gaz, sans abonnement,
-        sans dépendre d'un prestataire pour la moindre modification.
-      </p>
-      <ul class="card__list">
-        <li>Design sur mesure, adapté au mobile</li>
-        <li>Chargement instantané, aucune dépendance lourde</li>
-        <li>Formulaire de contact et liens vers vos réseaux</li>
-        <li>Nom de domaine et mise en ligne accompagnés</li>
-        <li>Thèmes sombres et clairs au choix</li>
-        <li>Une série de modifications incluse après livraison</li>
-      </ul>
-      <div class="card__meta">
-        <span class="tag">Délai : 3 à 5 jours</span>
-        <span class="tag">Emails professionnels possibles</span>
-      </div>
-    </article>
-
-    <article class="card tilt reveal">
-      <span class="card__num">03</span>
-      <h3>Pack contenu mensuel</h3>
-      <p>
-        Pour ceux qui publient régulièrement : un volume fixe de vidéos chaque
-        mois, un calendrier de publication, et plus jamais l'angoisse de la page
-        blanche. Le format qui transforme un one-shot en machine.
-      </p>
-      <ul class="card__list">
-        <li><strong>À partir de 250 € pour 10 minutes</strong> de vidéo finie</li>
-        <li>Calendrier de publication fourni</li>
-        <li>Priorité sur les délais de livraison</li>
-        <li>Ligne directe pour les demandes urgentes</li>
-        <li>Sans engagement de durée, mois par mois</li>
-      </ul>
-      <div class="card__meta">
-        <span class="tag">Idéal : coachs, restos, salons, agents immo</span>
-      </div>
-    </article>
+  <div class="stat reveal">
+    <strong class="counter" data-target="6">0</strong><span>max</span>
+    <p>Pages par site</p>
   </div>
 </section>
 
-<!-- ======================= TARIFS ======================= -->
-<section class="section section--alt" id="tarifs">
-  <div class="section__head reveal">
-    <span class="eyebrow">Tarifs</span>
-    <h2>Des prix <em>annoncés</em>, pas négociés au téléphone</h2>
-    <p class="section__lead">
-      Le tarif est connu avant de commencer. 50 % à la commande, le solde à la livraison.
-      Les montants ci-dessous sont des points de départ : le prix final dépend de la durée
-      et de la complexité, et il est toujours confirmé avant le début du travail.
-    </p>
-  </div>
-
-  <div class="prices">
-    <div class="price tilt reveal">
-      <h3>Vidéo à la minute</h3>
-      <p class="price__amount"><span>30</span> €<small> / minute</small></p>
-      <p class="price__from">Soit 30 € pour une vidéo d'une minute. Prix dégressif au-delà.</p>
-      <ul>
-        <li>Montage complet, rythmé</li>
-        <li>Sous-titres incrustés</li>
-        <li>Habillage et transitions</li>
-        <li>Musique libre de droits</li>
-        <li>Livraison 48 h</li>
-      </ul>
-      <a href="#commander" class="btn btn--ghost magnetic">Commander</a>
-    </div>
-
-    <div class="price price--featured tilt reveal">
-      <span class="price__badge">Le plus demandé</span>
-      <h3>Pack mensuel</h3>
-      <p class="price__amount"><span>250</span> €<small> / mois</small></p>
-      <p class="price__from">10 minutes de vidéo finie par mois, soit 25 € la minute.</p>
-      <ul>
-        <li>10 minutes de vidéo montée</li>
-        <li>Calendrier de publication</li>
-        <li>Priorité sur les délais</li>
-        <li>Ligne directe</li>
-        <li>Sans engagement</li>
-      </ul>
-      <a href="#commander" class="btn btn--primary magnetic">Commander</a>
-    </div>
-
-    <div class="price tilt reveal">
-      <h3>Site one-page</h3>
-      <p class="price__amount"><span>300</span> €<small> / projet</small></p>
-      <p class="price__from">Prix de départ, selon le nombre de sections et le contenu.</p>
-      <ul>
-        <li>Design sur mesure</li>
-        <li>Responsive mobile</li>
-        <li>Formulaire de contact</li>
-        <li>Thèmes clair et sombre</li>
-        <li>Mise en ligne incluse</li>
-      </ul>
-      <a href="#commander" class="btn btn--ghost magnetic">Commander</a>
+<section class="section section--alt">
+  <div class="cta reveal">
+    <h2>Un projet en tête ?</h2>
+    <p>Décrivez-le en quelques lignes. Je vous réponds sous 24 h avec un tarif ferme et une date de livraison.</p>
+    <div class="cta__actions">
+      <a href="contact.html" class="btn btn--primary magnetic">Commander</a>
+      <a href="tarifs.html" class="btn btn--ghost magnetic">Consulter les tarifs</a>
     </div>
   </div>
-</section>
-
-<!-- ======================= MÉTHODE ======================= -->
-<section class="section" id="methode">
-  <div class="section__head reveal">
-    <span class="eyebrow">Méthode</span>
-    <h2>Comment ça se passe, <em>concrètement</em></h2>
-    <p class="section__lead">
-      100 % à distance, que vous soyez à Lille, Marseille ou Bordeaux.
-    </p>
-  </div>
-
-  <div class="steps">
-    <div class="step reveal">
-      <span class="step__num">1</span>
-      <h3>Vous décrivez le besoin</h3>
-      <p>Un message, un appel ou une visio, cinq minutes. Vous expliquez l'objectif et ce que vous avez sous la main.</p>
-    </div>
-    <div class="step reveal">
-      <span class="step__num">2</span>
-      <h3>Le tarif et le délai sont confirmés</h3>
-      <p>Prix ferme, date de livraison ferme. Vous validez avant tout début de travail.</p>
-    </div>
-    <div class="step reveal">
-      <span class="step__num">3</span>
-      <h3>Vous réglez la moitié</h3>
-      <p>50 % à la commande pour lancer le travail. Le solde à la livraison, quand vous êtes satisfait.</p>
-    </div>
-    <div class="step reveal">
-      <span class="step__num">4</span>
-      <h3>Livraison et ajustements</h3>
-      <p>Vous recevez le fichier fini par lien de téléchargement. Un aller-retour de modifications est inclus, sans supplément.</p>
-    </div>
-  </div>
-</section>
-
-<!--
-  =====================================================================
-  COMMANDER — CONTACT À REMPLIR PLUS TARD
-  =====================================================================
-  Tout se règle dans script.js, bloc CONTACT :
-    WHATSAPP : numéro au format international sans « + » ni espace (ex. 33612345678)
-    EMAIL    : adresse de contact (ex. contact@shoptavitrine.fr)
-  Tant que les valeurs sont laissées telles quelles, les boutons s'affichent
-  en grisé et expliquent quoi remplir au clic. Rien ne casse.
-  =====================================================================
--->
-<section class="section section--alt" id="commander">
-  <div class="section__head reveal">
-    <span class="eyebrow">Commander</span>
-    <h2>Dites-moi ce dont vous avez <em>besoin</em></h2>
-    <p class="section__lead">
-      Choisissez le canal qui vous arrange. Réponse sous 24 h, souvent bien plus vite.
-      Je travaille exclusivement en ligne, partout en France.
-    </p>
-  </div>
-
-  <div class="order">
-    <a href="#" class="order__btn reveal" id="orderWhatsapp">
-      <span class="order__icon">◉</span>
-      <span class="order__txt">
-        <strong>WhatsApp</strong>
-        <small>Le plus rapide</small>
-      </span>
-    </a>
-    <a href="#" class="order__btn reveal" id="orderEmail">
-      <span class="order__icon">✉</span>
-      <span class="order__txt">
-        <strong>Email</strong>
-        <small>Pour les demandes détaillées</small>
-      </span>
-    </a>
-  </div>
-
-  <p class="order__note reveal">
-    Aucun paiement en ligne à cette étape : on convient du besoin et du tarif,
-    ensuite vous recevez les instructions de règlement.
-  </p>
 </section>
 
 </main>
 
-<!-- ======================= PIED DE PAGE ======================= -->
 <footer class="footer">
   <div class="footer__inner">
-    <a href="#hero" class="brand">Shop<span>Ta</span>vitrine</a>
-    <p>Montage vidéo vertical &amp; sites vitrine one-page.<br>Prestations 100 % en ligne — toute la France.</p>
+    <a href="index.html" class="brand">Shop<span>Ta</span>vitrine</a>
+    <p>Montage vidéo vertical &amp; sites vitrine d'une ou plusieurs pages.<br>Prestations 100 % en ligne — toute la France.</p>
     <nav class="footer__nav">
-      <a href="#services">Services</a>
-      <a href="#tarifs">Tarifs</a>
-      <a href="#methode">Méthode</a>
-      <a href="#commander">Commander</a>
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="service-video.html">Montage vidéo</a>
+      <a href="service-site.html">Site vitrine</a>
+      <a href="service-pack.html">Pack mensuel</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="methode.html">Méthode</a>
+      <a href="contact.html">Commander</a>
     </nav>
     <small>© <span id="year"></span> ShopTavitrine — Tous droits réservés.</small>
   </div>
 </footer>
 
-<!-- ======================= BOUTONS FLOTTANTS ======================= -->
 <div class="floaters">
   <button class="themebtn themebtn--float" data-open-panel type="button" aria-label="Changer le thème">
     <span class="themebtn__dot"></span>
@@ -394,6 +275,6 @@
 
 <script src="theme.js"></script>
 <script src="son.js"></script>
-<script src="script.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
