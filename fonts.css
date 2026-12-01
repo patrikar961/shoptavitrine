@@ -1,0 +1,53 @@
+/* ==========================================================================
+   ShopTavitrine — polices servies en local
+   --------------------------------------------------------------------------
+   Avant : le site appelait fonts.googleapis.com, ce qui transmettait
+   l'adresse IP de chaque visiteur a Google. C'est le point qui posait
+   probleme au regard du RGPD, et il est desormais regle.
+
+   Les quatre fichiers sont heberges dans /fonts/ :
+     syne-700.ttf    Syne Bold       -> titres
+     syne-800.ttf    Syne ExtraBold  -> titres, poids fort
+     inter-400.ttf   Inter Regular   -> textes courants
+     inter-600.ttf   Inter SemiBold  -> libelles, petits titres
+
+   Format TTF et non WOFF2 : la conversion etait impossible dans l'atelier
+   (module Brotli absent). Le rendu est identique, le fichier est un peu
+   plus lourd. A optimiser plus tard si besoin.
+
+   font-display:swap affiche tout de suite une police systeme, puis bascule
+   sur la bonne des qu'elle est chargee : le visiteur ne voit jamais de
+   texte invisible.
+   ========================================================================== */
+
+@font-face{
+  font-family:'Syne';
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url('fonts/syne-700.ttf') format('truetype');
+}
+
+@font-face{
+  font-family:'Syne';
+  font-style:normal;
+  font-weight:800;
+  font-display:swap;
+  src:url('fonts/syne-800.ttf') format('truetype');
+}
+
+@font-face{
+  font-family:'Inter';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url('fonts/inter-400.ttf') format('truetype');
+}
+
+@font-face{
+  font-family:'Inter';
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url('fonts/inter-600.ttf') format('truetype');
+}
