@@ -1,21 +1,58 @@
 {
-  "name": "ShopTavitrine",
+  "name": "ShopTavitrine — Logo, vidéo, site vitrine",
   "short_name": "ShopTavitrine",
-  "description": "Logo, montage video vertical et sites vitrine. A distance.",
-  "start_url": "/",
+  "description": "Logo et identité, montage vidéo vertical, sites vitrine. Prestations 100 % en ligne, réponse sous 24 h.",
+  "lang": "fr-FR",
+  "dir": "ltr",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "id": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
   "background_color": "#0a0a0d",
   "theme_color": "#0a0a0d",
+  "categories": ["business", "design", "productivity"],
   "icons": [
+    {
+      "src": "icone-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
     {
       "src": "icone-180.png",
       "sizes": "180x180",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icone-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Voir les services",
+      "short_name": "Services",
+      "url": "/services.html"
+    },
+    {
+      "name": "Voir les tarifs",
+      "short_name": "Tarifs",
+      "url": "/tarifs.html"
+    },
+    {
+      "name": "Commander",
+      "short_name": "Commander",
+      "url": "/methode.html#commander"
     }
   ]
 }
