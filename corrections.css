@@ -1,59 +1,54 @@
 /* ==========================================================================
    ShopTavitrine — corrections typographiques, logos et prechargeur
    --------------------------------------------------------------------------
-   1. NUMEROS D'ACCROCHE (01 a 05)
-      En Syne, a graisse 800, les chiffres se collent et se coupent en deux.
-      On les passe en Inter.
-
-   2. SYMBOLES EURO
-      Regles qui gardent le signe euro colle a son nombre.
-
-   3. LOGO DU PRECHARGEUR
-      Fichier : icone-512.png, present a la racine du depot.
-      Taille passee de 96 a 120 px sur l'accueil (104 px sur petit ecran).
-
-   4. LE NOM EN DEGRADE BLANC -> COULEUR D'ACCENT
-      Le degrade ne contient AUCUNE couleur ecrite en dur : il part du blanc
-      et rejoint var(--accent), la variable que le site utilise deja partout.
-      Elle change des que le visiteur choisit une autre couleur dans le
-      panneau Apparence.
-
-   5. ANIMATION DU LOGO : ROTATION PUIS ZOOM — ACCUEIL UNIQUEMENT
-      Ce fichier est charge par LES CINQ pages, mais l'animation ne doit se
-      jouer que sur l'accueil, a l'ouverture du site.
-
-      On s'appuie sur la classe .is-current que le menu pose deja sur le lien
-      « Accueil », et qui n'existe que sur index.html.
-
-      DUREE : 2,6 s, pour s'aligner sur le prechargeur de l'accueil (2,9 s
-      cote site.js). Avant, l'animation etait calee sur 3,4 s alors que le
-      prechargeur fermait plus tot : elle etait coupee avant la fin, et le
-      zoom final ne se voyait jamais.
-
-      ROTATION PLUS VISIBLE : le depart passe de -8 a -22 degres, et le
-      retour a 0 se fait sur les 55 premiers pour cent. Sur une animation
-      courte, un depart a -8 deg est imperceptible : l'oeil ne le voit pas.
-      A -22 deg, le redressement se lit nettement, meme en deux secondes.
-
-      Le mouvement, en 2,6 s :
-        - 0 a 10 %  : apparition, rotation -22 deg, echelle 0,82, opacite 0
-        - 10 a 55 % : la rotation revient a 0, l'echelle remonte a 1
-        - 55 a 82 % : zoom franc jusqu'a 1,20
-        - 82 a 100 %: retour a 1,12, ou le logo reste (fill-mode forwards)
-
-      Le transform-origin est au centre exact (50 % 50 %) et non a 55 % :
-      avec un point de rotation decale vers le bas, le redressement donne
-      l'impression que le logo glisse au lieu de tourner.
-
-      Repli si :has() n'est pas reconnu (Safari < 15.4, Firefox < 121) : la
-      regle est ignoree en bloc, le logo reste immobile a 96 px. Aucune page
-      cassee, juste pas d'animation.
-
+   1. NUMEROS D'ACCROCHE (01 a 05) — en Inter
+   2. SYMBOLES EURO — le signe reste colle a son nombre
+   3. LOGO DU PRECHARGEUR — icone-512.png, 120 px sur l'accueil
+   4. LE NOM EN DEGRADE blanc -> var(--accent)
+   5. ANIMATION DU LOGO : rotation puis zoom — ACCUEIL UNIQUEMENT
    6. GRILLE DES TARIFS A CINQ CARTES
-      Trois colonnes sur grand ecran, deux sur tablette, une sur telephone.
-      La carte « Boutique en ligne » porte la meme mise en valeur que la
-      carte vedette, dans une variante distincte pour ne pas creer deux
-      « le plus demande ».
+
+   ==========================================================================
+   5. ANIMATION DU LOGO — CE QUI A ÉTÉ CORRIGÉ
+   --------------------------------------------------------------------------
+   AVANT, le sélecteur était :
+
+       body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img
+
+   Sur tout navigateur ne connaissant pas :has(), la règle était ignorée
+   EN BLOC. Résultat : ni rotation, ni zoom, ni agrandissement — le logo
+   restait à 96 px, immobile. C'est exactement le symptôme constaté.
+
+   MAINTENANT, le sélecteur est :
+
+       .st-accueil .preloader__logo-img
+
+   La classe .st-accueil est posée sur <html> par preloader.js, qui teste
+   simplement si le lien courant du menu pointe vers index.html. Une classe
+   CSS est reconnue par tous les navigateurs, sans exception.
+
+   Si preloader.js ne charge pas : aucune classe, donc pas d'animation,
+   mais le logo s'affiche normalement et le préchargeur fonctionne.
+   Rien ne casse.
+
+   DURÉE : 2,2 s. Le préchargeur de l'accueil dure 2,4 s côté site.js
+   (ramené de 2,9 s). L'animation finit donc AVANT la fermeture : on voit
+   le mouvement en entier, y compris le zoom final.
+
+   ROTATION BIEN VISIBLE : départ à -30 degrés, redressement sur les 55
+   premiers pour cent. À -8 ou même -22 degrés sur une animation courte,
+   l'œil ne perçoit presque rien. À -30, le redressement se lit nettement,
+   même en deux secondes.
+
+   Le mouvement, en 2,2 s :
+     0 a 10 %  : apparition, rotation -30 deg, echelle 0,80, opacite 0
+     10 a 55 % : la rotation revient a 0, l'echelle remonte a 1
+     55 a 80 % : zoom jusqu'a 1,22
+     80 a 100 % : retour a 1,14, ou le logo reste (fill-mode forwards)
+
+   transform-origin au centre exact (50 % 50 %) : avec un point decale vers
+   le bas, le redressement donne l'impression que le logo glisse au lieu
+   de tourner.
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -104,20 +99,22 @@
   }
 }
 
-/* ---- 5. Animation rotation + zoom, ACCUEIL SEULEMENT ---- */
-body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
+/* ---- 5. Animation rotation + zoom, ACCUEIL SEULEMENT ----
+   Le selecteur ne depend plus de :has(). La classe .st-accueil est posee
+   sur <html> par preloader.js quand on est sur l'accueil. */
+.st-accueil .preloader__logo-img{
   width:120px;
   height:120px;
   margin-bottom:.5rem;
   transform-origin:50% 50%;
   will-change:transform;
   backface-visibility:hidden;
-  animation:stLogoEntree 2.6s cubic-bezier(.3,.7,.35,1) forwards;
+  animation:stLogoEntree 2.2s cubic-bezier(.3,.7,.35,1) forwards;
 }
 
 @keyframes stLogoEntree{
   0%{
-    transform:rotate(-22deg) scale(.82);
+    transform:rotate(-30deg) scale(.80);
     opacity:0;
   }
   10%{
@@ -127,16 +124,16 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
     transform:rotate(0deg) scale(1);
     opacity:1;
   }
-  82%{
-    transform:rotate(0deg) scale(1.20);
+  80%{
+    transform:rotate(0deg) scale(1.22);
   }
   100%{
-    transform:rotate(0deg) scale(1.12);
+    transform:rotate(0deg) scale(1.14);
   }
 }
 
 @media (max-width:520px){
-  body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
+  .st-accueil .preloader__logo-img{
     width:104px;
     height:104px;
     margin-bottom:.4rem;
@@ -144,7 +141,7 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
 }
 
 @media (prefers-reduced-motion:reduce){
-  body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
+  .st-accueil .preloader__logo-img{
     animation:none;
     transform:none;
   }
