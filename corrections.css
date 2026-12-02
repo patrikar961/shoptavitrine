@@ -12,39 +12,34 @@
    ==========================================================================
    5. ANIMATION DU LOGO — DEUX COMPORTEMENTS
    --------------------------------------------------------------------------
-   ACCUEIL : rotation puis zoom. Le logo arrive incline a -30 deg, se
-   redresse, puis zoome en fin de course.
+   ACCUEIL : rotation puis zoom, 2,2 s. Le prechargeur dure 2,4 s :
+     l'animation finit donc 0,2 s AVANT la fermeture. On la voit en entier.
 
-   AUTRES PAGES : zoom seul, en 1 s. Pas de rotation : le visiteur connait
-   deja la marque, un mouvement court suffit.
+   AUTRES PAGES : zoom seul, 0,5 s. Le prechargeur dure 0,6 s :
+     l'animation finit la aussi avant la fermeture.
 
-   preloader.js pose la classe .st-accueil sur <html> quand on est sur
-   l'accueil. Deux selecteurs simples, reconnus partout :
-     .st-accueil .preloader__logo-img -> rotation + zoom
-     .preloader__logo-img             -> zoom seul (defaut)
+     Elle durait 1 s pour un prechargeur de 0,6 s : elle etait coupee aux
+     trois quarts, le zoom final ne se voyait jamais. A 0,5 s, tout le
+     mouvement tient dans le temps disponible — c'est le but : un fondu
+     court mais COMPLET, pas un mouvement tronque.
 
-   La regle dependait avant d'un selecteur `:has()`, ignore en bloc par
-   plusieurs navigateurs : aucune animation du tout, logo immobile.
+     Les proportions du mouvement sont conservees, simplement compressees :
+     apparition a l'echelle 0,90, montee jusqu'a 1,08, puis pose a 1,03.
+     Une amplitude plus faible que sur l'accueil, parce qu'en une demi-
+     seconde un gros zoom devient un sursaut desagreable.
+
+   COMMENT ON DISTINGUE LES DEUX CAS, SANS :has()
+     preloader.js pose la classe .st-accueil sur <html> quand on est sur
+     l'accueil. Deux selecteurs simples, reconnus partout :
+       .st-accueil .preloader__logo-img -> rotation + zoom
+       .preloader__logo-img             -> zoom seul (defaut)
 
    ==========================================================================
    7. BANDEAU DEFILANT ADOUCI
    --------------------------------------------------------------------------
-   AVANT : degrade entre var(--accent) pur et var(--accent-2) pur. Tres vif
-   sur le fond noir : le bandeau attirait l'oeil avant le titre de la page.
-
-   MAINTENANT : chaque extremite du degrade est melangee avec la couleur de
-   fond (color-mix), ce qui baisse la luminosite sans changer la teinte. Le
-   bandeau reste un bloc colore identifiable, mais il ne crie plus.
-
-   Le texte repasse en var(--text), clair. Sur ce fond desormais moyennement
-   sature, le brun sombre de la version precedente deviendrait penible a
-   lire : c'est le texte clair qui gagne.
-
-   Les etoiles prennent var(--accent-2) : elles se detachent sur le fond
-   assombri, la ou le blanc a 55 % se serait perdu.
-
-   Le fondu suit toujours la couleur d'accent choisie dans le panneau
-   Apparence. Rien a changer dans le HTML.
+   Le degrade melange chaque extremite avec la couleur de fond : la teinte
+   reste, la luminosite baisse. Le texte repasse en clair, les etoiles
+   prennent var(--accent-2). Le tout suit la couleur d'accent choisie.
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -88,14 +83,15 @@
   transform-origin:50% 50%;
   backface-visibility:hidden;
   will-change:transform;
-  animation:stLogoZoom 1s cubic-bezier(.3,.7,.35,1) forwards;
+  /* 0,5 s : tient entierement dans le prechargeur de 0,6 s. */
+  animation:stLogoZoom .5s cubic-bezier(.3,.7,.35,1) forwards;
 }
 
 @keyframes stLogoZoom{
-  0%{ transform:scale(.86); opacity:0; }
-  22%{ opacity:1; }
-  70%{ transform:scale(1.10); opacity:1; }
-  100%{ transform:scale(1.04); }
+  0%{ transform:scale(.90); opacity:0; }
+  30%{ opacity:1; }
+  72%{ transform:scale(1.08); opacity:1; }
+  100%{ transform:scale(1.03); }
 }
 
 @media (max-width:520px){
@@ -106,7 +102,7 @@
   }
 }
 
-/* ---- 5. ACCUEIL : rotation puis zoom ---- */
+/* ---- 5. ACCUEIL : rotation puis zoom, 2,2 s ---- */
 .st-accueil .preloader__logo-img{
   width:120px;
   height:120px;
