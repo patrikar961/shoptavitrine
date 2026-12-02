@@ -16,12 +16,13 @@
       cette coupure.
 
    3. LE LOGO DANS LE PRECHARGEUR
-      Le prechargeur affiche maintenant le logo au-dessus du nom. Il utilise
-      icone-180.png, le logo carre sur fond sombre arrondi : le carre se fond
-      dans le prechargeur, dont le fond est deja sombre, et seul le dessin
-      orange ressort.
-      Dimension : 72 px, reduit a 60 px sur telephone pour ne pas ecraser
-      le nom.
+      Il utilise logo-512.png, le logo detoure SANS fond : le fond du
+      prechargeur est deja noir, donc le dessin orange se pose directement
+      dessus, sans carre sombre autour.
+      Version precedente : la vignette icone-180.png, qui portait un carre
+      arrondi sombre et une marge interne. Double reduction, donc un logo
+      minuscule dans un bloc visible.
+      Dimension : 96 px sur grand ecran, 76 px sur telephone.
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -58,16 +59,16 @@
 /* ---- 3. Logo du prechargeur ---- */
 .preloader__logo-img{
   display:block;
-  width:72px;
-  height:72px;
-  margin:0 auto 1rem;
-  border-radius:18px;
-  animation:stLogoPouls 2.2s ease-in-out infinite;
+  width:96px;
+  height:96px;
+  margin:0 auto .9rem;
+  border-radius:0;
+  animation:stLogoPouls 2.6s ease-in-out infinite;
 }
 
 @keyframes stLogoPouls{
   0%,100%{transform:scale(1);   opacity:1;}
-  50%    {transform:scale(1.04); opacity:.88;}
+  50%    {transform:scale(1.05); opacity:.85;}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -75,5 +76,5 @@
 }
 
 @media (max-width:520px){
-  .preloader__logo-img{width:60px;height:60px;margin-bottom:.85rem;border-radius:15px;}
+  .preloader__logo-img{width:76px;height:76px;margin-bottom:.75rem;}
 }
