@@ -10,6 +10,8 @@
 
    3. LOGO DU PRECHARGEUR
       Fichier : icone-512.png, present a la racine du depot.
+      Taille passee de 96 a 120 px sur l'accueil (104 px sur petit ecran),
+      afin que le symbole gagne en presence au centre de l'ecran noir.
 
    4. LE NOM EN DEGRADE BLANC -> COULEUR D'ACCENT
       Le degrade ne contient AUCUNE couleur ecrite en dur : il part du blanc
@@ -34,10 +36,42 @@
       reteinter les lettres d'un PNG. On affiche donc le nom en Syne, avec
       un background-clip:text qui fait apparaitre le degrade dans les lettres.
 
-      Pourquoi un leger jaune pale au milieu (#ffd9a0) : sans lui, le
-      passage blanc -> orange vire au gris. Ce jalon chaud garde la
-transition lumineuse.    Il est neutre : il fonctionne aussi bien sous un
-      accent bleu ou violet, parce qu'il reste proche du blanc.
+   5. ANIMATION DU LOGO : ROTATION PUIS ZOOM — ACCUEIL UNIQUEMENT
+      Ce fichier est charge par LES CINQ pages (index, services, tarifs,
+      methode, mentions). Une animation ecrite sans condition se jouerait
+      donc partout, alors qu'elle n'est voulue que sur l'accueil, a
+      l'ouverture du site.
+
+      Comment on cible l'accueil sans toucher au HTML : sur index.html, le
+      lien « Accueil » de la barre de navigation porte la classe
+      .is-current — et lui seul, sur les cinq pages. Aucune autre marque
+      fiable et commune n'existe. On s'appuie donc sur cette classe, deja
+      presente.
+
+      Le selecteur :
+        body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img
+
+      Lecture : « le corps de page qui contient, dans sa barre de nav, un
+      lien marque courant ET pointant vers index.html ». Sur services.html,
+      tarifs.html, methode.html et mentions.html, le lien .is-current pointe
+      vers une AUTRE page : la condition est fausse, aucune animation. Ces
+      quatre pages gardent simplement le logo a 96 px, immobile.
+
+      Repli si :has() n'est pas reconnu (Safari < 15.4, Firefox < 121) :
+      la regle est ignoree en bloc. Le logo reste a 96 px et immobile, mais
+      le prechargeur fonctionne normalement — la barre de chargement et le
+      pourcentage continuent. Aucune page cassee, juste pas d'animation.
+
+      Le mouvement, en 3,4 s (la duree du prechargeur) :
+        - 0 a 12 %  : apparition, en rotation a -8 deg, echelle 0,88
+        - 12 a 62 % : la rotation revient a 0, l'echelle remonte a 1
+        - 62 a 88 % : zoom franc jusqu'a 1,22
+        - 88 a 100 %: retour a 1,18, ou le logo reste (fill-mode forwards)
+
+      Rotation a -8 deg et non -360 : un tour complet sur un symbole de
+      120 px donne une image floue en mouvement, le navigateur redessinant
+      chaque etape. Un depart legerement incline qui se redresse se lit
+      mieux et coute moins cher au telephone.
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -71,27 +105,69 @@ transition lumineuse.    Il est neutre : il fonctionne aussi bien sous un
   white-space:nowrap;
 }
 
-/* ---- 3. Logo du prechargeur ---- */
+/* ---- 3. Logo du prechargeur : taille de base, sur les cinq pages ---- */
 .preloader__logo-img{
   display:block;
   width:96px;
   height:96px;
   margin:0 auto .4rem;
   border-radius:0;
-  animation:stLogoPouls 2.6s ease-in-out infinite;
-}
-
-@keyframes stLogoPouls{
-  0%,100%{transform:scale(1);   opacity:1;}
-  50%    {transform:scale(1.05); opacity:.85;}
-}
-
-@media (prefers-reduced-motion:reduce){
-  .preloader__logo-img{animation:none;}
 }
 
 @media (max-width:520px){
-  .preloader__logo-img{width:76px;height:76px;margin-bottom:.35rem;}
+  .preloader__logo-img{
+    width:76px;
+    height:76px;
+    margin-bottom:.35rem;
+  }
+}
+
+/* ---- 5. Animation rotation + zoom, ACCUEIL SEULEMENT ---- */
+body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
+  width:120px;
+  height:120px;
+  margin-bottom:.5rem;
+  transform-origin:50% 55%;
+  will-change:transform;
+  animation:stLogoEntree 3.4s cubic-bezier(.22,.68,.28,1) forwards;
+}
+
+@keyframes stLogoEntree{
+  0%{
+    transform:rotate(-8deg) scale(.88);
+    opacity:0;
+  }
+  12%{
+    opacity:1;
+  }
+  62%{
+    transform:rotate(0deg) scale(1);
+    opacity:1;
+  }
+  88%{
+    transform:rotate(0deg) scale(1.22);
+  }
+  100%{
+    transform:rotate(0deg) scale(1.18);
+  }
+}
+
+/* Sur petit ecran, l'accueil garde l'animation mais avec un logo un peu
+   moins large : 120 px sur un telephone etroit mangent trop de hauteur. */
+@media (max-width:520px){
+  body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
+    width:104px;
+    height:104px;
+    margin-bottom:.4rem;
+  }
+}
+
+/* Respect du reglage systeme « reduire les animations ». */
+@media (prefers-reduced-motion:reduce){
+  body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
+    animation:none;
+    transform:none;
+  }
 }
 
 /* ---- 4. Le nom sous le logo : blanc -> couleur d'accent ---- */
