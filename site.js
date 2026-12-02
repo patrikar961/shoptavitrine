@@ -1,22 +1,18 @@
 /* ==========================================================================
    ShopTavitrine — préchargeur et animation du logo
    --------------------------------------------------------------------------
-   CHANGEMENT DE MÉTHODE — à lire avant de toucher à ce bloc.
-
-   Jusqu'ici, l'animation tentait de deviner sur quelle page on se trouvait,
-   pour faire tourner le logo sur l'accueil et seulement le faire grandir
-   ailleurs. Cette détection a échoué quatre fois de suite : d'abord à cause
-   du CSS `:has()`, ensuite parce que le script cherchait le menu avant que
-   la page existe. Résultat : le logo grandissait sans jamais tourner.
+   LE BUG QUI A EMPÊCHÉ LA ROTATION PENDANT TOUT CE TEMPS
+   --------------------------------------------------------------------------
+   L'animation tentait de deviner sur quelle page on se trouvait, pour faire
+   tourner le logo sur l'accueil et seulement le faire grandir ailleurs.
+   Cette détection a échoué plusieurs fois : d'abord à cause du CSS `:has()`,
+   ensuite parce que le script cherchait le menu avant que la page existe.
+   Résultat : le logo grandissait sans jamais tourner.
 
    ON INVERSE LE PROBLÈME.
    Le logo tourne maintenant sur TOUTES les pages, par défaut, sans aucune
    condition. Aucune détection, aucun test, aucune classe à poser : il n'y a
    plus rien qui puisse échouer.
-
-   Ce n'est pas un pis-aller, c'est même mieux : le visiteur qui arrive
-   directement sur « Tarifs » depuis un lien Google voit lui aussi la marque
-   s'animer. Auparavant il n'avait droit qu'à un logo qui grandit.
 
    SEULE DIFFÉRENCE ENTRE LES PAGES : LA DURÉE.
 
