@@ -1,7 +1,7 @@
 {
-  "name": "ShopTavitrine — Logo, vidéo, site vitrine",
+  "name": "ShopTavitrine — Logo, vidéo, site vitrine, bot Telegram",
   "short_name": "ShopTavitrine",
-  "description": "Logo et identité, montage vidéo vertical, sites vitrine. Prestations 100 % en ligne, réponse sous 24 h.",
+  "description": "Logo et identité, montage vidéo vertical, sites vitrine, bot Telegram et boutique en ligne. Prestations 100 % en ligne, réponse sous 24 h.",
   "lang": "fr-FR",
   "dir": "ltr",
   "start_url": "/?source=app",
@@ -32,7 +32,7 @@
       "purpose": "any"
     },
     {
-      "src": "icone-512.png",
+      "src": "icone-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
