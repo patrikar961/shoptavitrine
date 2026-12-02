@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ShopTavitrine — corrections typographiques, logos et prechargeur
+   ShopTavitrine — corrections typographiques, logos, prechargeur, bandeau
    --------------------------------------------------------------------------
    1. NUMEROS D'ACCROCHE (01 a 05) — en Inter
    2. SYMBOLES EURO — le signe reste colle a son nombre
@@ -7,41 +7,44 @@
    4. LE NOM EN DEGRADE blanc -> var(--accent)
    5. ANIMATION DU LOGO DU PRECHARGEUR
    6. GRILLE DES TARIFS A CINQ CARTES
+   7. BANDEAU DEFILANT ADOUCI
 
    ==========================================================================
    5. ANIMATION DU LOGO — DEUX COMPORTEMENTS
    --------------------------------------------------------------------------
-   ACCUEIL : rotation puis zoom.
-     Le logo arrive incline a -30 deg, se redresse, puis zoome en fin de
-     course. C'est l'ouverture du site : on prend le temps de montrer la
-     marque.
+   ACCUEIL : rotation puis zoom. Le logo arrive incline a -30 deg, se
+   redresse, puis zoome en fin de course.
 
-   AUTRES PAGES : zoom seul.
-     Pas de rotation. Le logo apparait en douceur en grandissant legerement.
-     Le visiteur connait deja la marque : un mouvement court suffit, il ne
-     doit pas retarder la lecture de la page.
+   AUTRES PAGES : zoom seul, en 1 s. Pas de rotation : le visiteur connait
+   deja la marque, un mouvement court suffit.
 
-   COMMENT ON DISTINGUE LES DEUX CAS, SANS :has()
-     preloader.js lit le lien courant du menu. Sur index.html, ce lien
-     pointe vers index.html : il pose alors la classe .st-accueil sur
-     <html>.
+   preloader.js pose la classe .st-accueil sur <html> quand on est sur
+   l'accueil. Deux selecteurs simples, reconnus partout :
+     .st-accueil .preloader__logo-img -> rotation + zoom
+     .preloader__logo-img             -> zoom seul (defaut)
 
-     On a donc deux selecteurs simples, reconnus partout :
-       .st-accueil .preloader__logo-img   -> rotation + zoom
-       .preloader__logo-img               -> zoom seul (cas par defaut)
+   La regle dependait avant d'un selecteur `:has()`, ignore en bloc par
+   plusieurs navigateurs : aucune animation du tout, logo immobile.
 
-   CE QUI A ETE CORRIGE AVANT
-     La regle etait conditionnee par un selecteur `:has()`. Sur tout
-     navigateur ne le connaissant pas (Safari avant 15.4, Firefox avant 121,
-     et plusieurs navigateurs integres d'applications), la regle etait
-     ignoree EN BLOC : aucune animation du tout, logo immobile a 96 px.
-     C'est ce qui se produisait.
+   ==========================================================================
+   7. BANDEAU DEFILANT ADOUCI
+   --------------------------------------------------------------------------
+   AVANT : degrade entre var(--accent) pur et var(--accent-2) pur. Tres vif
+   sur le fond noir : le bandeau attirait l'oeil avant le titre de la page.
 
-   DUREES
-     Accueil : animation 2,2 s, prechargeur 2,4 s.
-     Autres  : animation 1,0 s, prechargeur 1,2 s.
-     Dans les deux cas, l'animation finit AVANT la fermeture : on voit le
-     mouvement en entier, zoom compris.
+   MAINTENANT : chaque extremite du degrade est melangee avec la couleur de
+   fond (color-mix), ce qui baisse la luminosite sans changer la teinte. Le
+   bandeau reste un bloc colore identifiable, mais il ne crie plus.
+
+   Le texte repasse en var(--text), clair. Sur ce fond desormais moyennement
+   sature, le brun sombre de la version precedente deviendrait penible a
+   lire : c'est le texte clair qui gagne.
+
+   Les etoiles prennent var(--accent-2) : elles se detachent sur le fond
+   assombri, la ou le blanc a 55 % se serait perdu.
+
+   Le fondu suit toujours la couleur d'accent choisie dans le panneau
+   Apparence. Rien a changer dans le HTML.
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -84,28 +87,15 @@
   border-radius:0;
   transform-origin:50% 50%;
   backface-visibility:hidden;
-
-  /* CAS PAR DEFAUT — autres pages : zoom seul, en 1 s.
-     Pas de rotation : le visiteur connait deja la marque. */
   will-change:transform;
   animation:stLogoZoom 1s cubic-bezier(.3,.7,.35,1) forwards;
 }
 
 @keyframes stLogoZoom{
-  0%{
-    transform:scale(.86);
-    opacity:0;
-  }
-  22%{
-    opacity:1;
-  }
-  70%{
-    transform:scale(1.10);
-    opacity:1;
-  }
-  100%{
-    transform:scale(1.04);
-  }
+  0%{ transform:scale(.86); opacity:0; }
+  22%{ opacity:1; }
+  70%{ transform:scale(1.10); opacity:1; }
+  100%{ transform:scale(1.04); }
 }
 
 @media (max-width:520px){
@@ -116,9 +106,7 @@
   }
 }
 
-/* ---- 5. ACCUEIL : rotation puis zoom ----
-   Le selecteur ne depend plus de :has(). La classe .st-accueil est posee
-   sur <html> par preloader.js quand on est sur l'accueil. */
+/* ---- 5. ACCUEIL : rotation puis zoom ---- */
 .st-accueil .preloader__logo-img{
   width:120px;
   height:120px;
@@ -127,23 +115,11 @@
 }
 
 @keyframes stLogoEntree{
-  0%{
-    transform:rotate(-30deg) scale(.80);
-    opacity:0;
-  }
-  10%{
-    opacity:1;
-  }
-  55%{
-    transform:rotate(0deg) scale(1);
-    opacity:1;
-  }
-  80%{
-    transform:rotate(0deg) scale(1.22);
-  }
-  100%{
-    transform:rotate(0deg) scale(1.14);
-  }
+  0%{ transform:rotate(-30deg) scale(.80); opacity:0; }
+  10%{ opacity:1; }
+  55%{ transform:rotate(0deg) scale(1); opacity:1; }
+  80%{ transform:rotate(0deg) scale(1.22); }
+  100%{ transform:rotate(0deg) scale(1.14); }
 }
 
 @media (max-width:520px){
@@ -177,13 +153,11 @@
   line-height:1.15;
   letter-spacing:-.01em;
   white-space:nowrap;
-
   background-image:linear-gradient(100deg,
                      #ffffff 0%,
                      #ffffff 30%,
                      #ffd9a0 62%,
                      var(--accent) 100%);
-
   -webkit-background-clip:text;
           background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -206,7 +180,6 @@
 /* ==========================================================================
    6. GRILLE DES TARIFS A CINQ CARTES
    ========================================================================== */
-
 .prices--cinq{
   display:grid;
   grid-template-columns:repeat(3, minmax(0,1fr));
@@ -245,4 +218,46 @@
 .price__badge--alt{
   background:var(--text);
   color:var(--bg);
+}
+
+/* ==========================================================================
+   7. BANDEAU DEFILANT — VERSION ADOUCIE
+   ========================================================================== */
+.marquee{
+  border-top:0;
+  border-bottom:0;
+  background:linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--accent) 60%, var(--bg)) 0%,
+    color-mix(in srgb, var(--accent) 76%, var(--bg)) 48%,
+    color-mix(in srgb, var(--accent-2) 70%, var(--bg)) 100%
+  );
+  overflow:hidden;
+  padding:1.1rem 0;
+  box-shadow:none;
+}
+
+.marquee__track{
+  display:flex;
+  gap:2.4rem;
+  width:max-content;
+  animation:marquee 26s linear infinite;
+}
+
+.marquee__track span{
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:.95rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--text);
+  white-space:nowrap;
+}
+
+.marquee__track span:nth-child(even){
+  color:var(--accent-2);
+}
+
+@keyframes marquee{
+  to{ transform:translateX(-50%); }
 }
