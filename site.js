@@ -17,7 +17,17 @@
   var annee = document.getElementById('year');
   if (annee) annee.textContent = new Date().getFullYear();
 
-  /* --------------------------------------------------------- PRÉCHARGEUR */
+  /* ==========================================================================
+     PRÉCHARGEUR
+     --------------------------------------------------------------------------
+     Durée : 3,4 secondes minimum, contre 2,6 avant. Le logo avait à peine le
+     temps d'apparaître. La barre monte maintenant plus lentement, pour que
+     la progression reste lisible jusqu'au bout.
+
+     Le préchargeur se ferme à la fin du chargement réel OU au bout du délai,
+     selon ce qui arrive en dernier : on ne fait jamais attendre plus que
+     nécessaire, et jamais moins que le temps de voir la marque.
+     ========================================================================== */
   (function preloader() {
     var el = document.getElementById('preloader');
     var bar = document.getElementById('preloaderBar');
@@ -25,6 +35,9 @@
     if (!el) return;
     var v = 0;
     var fini = false;
+    var charge = false;
+    var DUREE_MINI = 3400;
+    var debut = Date.now();
 
     document.body.classList.add('is-locked');
 
@@ -39,19 +52,30 @@
       }, 320);
     }
 
-    var tic = setInterval(function () {
-      v = Math.min(v + Math.random() * 14, 92);
-      if (bar) bar.style.width = v + '%';
-      if (pct) pct.textContent = Math.round(v) + '%';
-    }, 130);
-
+    /* Fermeture : on respecte le délai minimum, puis on ferme. */
     function arreter() {
+      var ecoule = Date.now() - debut;
+      var reste = Math.max(0, DUREE_MINI - ecoule);
       clearInterval(tic);
-      terminer();
+      setTimeout(terminer, reste);
     }
 
-    window.addEventListener('load', function () { setTimeout(arreter, 300); });
-    setTimeout(arreter, 2600);
+    var tic = setInterval(function () {
+      /* Progression plus douce : on s'approche de 92 % sans jamais l'atteindre. */
+      v = Math.min(v + Math.random() * 9, 92);
+      if (bar) bar.style.width = v + '%';
+      if (pct) pct.textContent = Math.round(v) + '%';
+    }, 150);
+
+    window.addEventListener('load', function () {
+      charge = true;
+      arreter();
+    });
+
+    /* Filet de sécurité : si le chargement traîne, on ferme quand même. */
+    setTimeout(function () {
+      if (!charge) arreter();
+    }, DUREE_MINI + 1600);
   })();
 
   /* ----------------------------------------------------- EN-TÊTE/PROGRESS */
