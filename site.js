@@ -20,8 +20,8 @@
 
    SEULE DIFFÉRENCE ENTRE LES PAGES : LA DURÉE.
 
-   DUREES — raccourcies de 0,2 s sur demande
-     accueil : préchargeur 3,2 s  · animation 3,0 s
+   DUREES — accueil raccourci d'une seconde sur demande
+     accueil : préchargeur 2,2 s  · animation 2,0 s
      autres  : préchargeur 1,2 s  · animation 0,95 s
 
    Le préchargeur dure toujours 0,2 s de plus que l'animation, pour que le
@@ -31,8 +31,8 @@
    puis pose a 1,12. Assez ample pour se voir sur un telephone.
 
    NOTE SUR LES VALEURS PRECEDENTES
-     accueil : 3,4 s puis 3,2 s
-     autres  : 1,4 s puis 1,1 s
+     accueil : 3,4 s puis 3,2 s, puis 2,2 s
+     autres  : 1,4 s puis 1,1 s, puis 1,2 s
    ========================================================================== */
 
 (function () {
@@ -117,8 +117,8 @@
   /* ==========================================================================
      LE PRÉCHARGEUR
      --------------------------------------------------------------------------
-     DUREES (raccourcies de 0,2 s) :
-       accueil : 3,2 s  (animation 3,0 s)
+     DUREES :
+       accueil : 2,2 s  (animation 2,0 s)
        autres  : 1,2 s  (animation 0,95 s)
 
      Comment on reconnait l'accueil : le préchargeur calcule lui-meme cette
@@ -143,8 +143,8 @@
 
     var accueil = estAccueil();
 
-    var DUREE_MINI = accueil ? 3200 : 1200;
-    var DUREE_ANIM = accueil ? 3000 : 950;
+    var DUREE_MINI = accueil ? 2200 : 1200;
+    var DUREE_ANIM = accueil ? 2000 : 950;
 
     /* L'animation ne depend PAS de accueil : elle se joue toujours.
        Seule sa duree change. */
@@ -175,11 +175,11 @@
     }
 
     /* La barre monte plus lentement sur l'accueil : elle doit rester
-       credible pendant trois secondes, sans atteindre 100 % trop tot. */
-    var PAS = accueil ? 130 : 60;
+       credible pendant deux secondes, sans atteindre 100 % trop tot. */
+    var PAS = accueil ? 110 : 60;
 
     var tic = setInterval(function () {
-      v = Math.min(v + Math.random() * (accueil ? 6 : 10), 92);
+      v = Math.min(v + Math.random() * (accueil ? 8 : 10), 92);
       if (bar) bar.style.width = v + '%';
       if (pct) pct.textContent = Math.round(v) + '%';
     }, PAS);
@@ -458,7 +458,7 @@
     WHATSAPP: '33637107719',
     TELEGRAM: '',
     EMAIL:    'contact@shoptavitrine.fr',
-    MESSAGE:  "Bonjour, je souhaite commander une prestation (logo, flyer, montage vidéo, site vitrine ou boutique en ligne). Voici mon besoin : "
+    MESSAGE:  "Bonjour, je souhaite commander une prestation (logo, flyer, montage vidéo, site vitrine, bot Telegram ou boutique en ligne). Voici mon besoin : "
   };
 
   (function commander() {
