@@ -165,9 +165,6 @@ p{margin:0 0 1em;color:var(--muted);}
 
 /* --------------------------------------------------------------------------
    MENU PLEIN ECRAN (burger)
-   Entrees principales en grand, puis une ligne secondaire discrete pour les
-   liens de service (Contact, Mentions legales). Cette separation evite de
-   mettre un lien utilitaire au meme niveau qu'une page de vente.
    -------------------------------------------------------------------------- */
 .menu{
   position:fixed;inset:0;z-index:890;background:var(--bg);
@@ -364,10 +361,55 @@ p{margin:0 0 1em;color:var(--muted);}
 .cta p{max-width:56ch;margin:0 auto 1.8rem;}
 .cta__actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
 
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-alt);overflow:hidden;padding:1.1rem 0;}
+/* --------------------------------------------------------------------------
+   BANDEAU DEFILANT (marquee)
+   --------------------------------------------------------------------------
+   AVANT : fond gris tres sombre (var(--bg-alt)), deux filets gris, texte en
+   var(--muted). Sur le fond noir du site, le bandeau se fondait dans la page
+   et paraissait eteint.
+
+   MAINTENANT : le bandeau est un bloc d'accent.
+     - fond : degrade diagonal entre l'accent et l'accent secondaire, ce qui
+       donne du relief sans ajouter d'image.
+     - texte : var(--on-accent), soit un brun tres sombre sur l'orange. C'est
+       le couple prevu par la palette pour poser du texte sur l'accent, donc
+       le contraste reste fort quel que soit le theme.
+     - PAS de var(--text) en blanc : sur un fond orange, le blanc perd en
+       contraste et fatigue. Le brun sombre est plus lisible.
+
+   Les etoiles separaterices sont en blanc a 45 % : elles se detachent du
+   fond sans concurrencer le texte.
+
+   Le bandeau s'adapte tout seul : si le visiteur choisit bleu, violet ou
+   vert dans le panneau Apparence, le fond suit la couleur choisie. Rien a
+   changer dans le HTML.
+   -------------------------------------------------------------------------- */
+.marquee{
+  border-top:0;
+  border-bottom:0;
+  background:linear-gradient(100deg,var(--accent) 0%,var(--accent-2) 100%);
+  overflow:hidden;
+  padding:1.15rem 0;
+  box-shadow:0 12px 40px -22px var(--glow);
+}
+
 .marquee__track{display:flex;gap:2.4rem;width:max-content;animation:marquee 26s linear infinite;}
-.marquee__track span{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
-.marquee__track span:nth-child(even){color:var(--accent);}
+
+.marquee__track span{
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:.95rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--on-accent);
+  white-space:nowrap;
+}
+
+/* Les etoiles : blanches, discretes, elles separent sans crier. */
+.marquee__track span:nth-child(even){
+  color:rgba(255,255,255,.55);
+}
+
 @keyframes marquee{to{transform:translateX(-50%);}}
 
 .repli{display:inline-flex;align-items:center;gap:.5rem;background:transparent;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.8rem;font-weight:600;letter-spacing:.04em;padding:.55rem 1.1rem;border-radius:100px;cursor:pointer;margin-bottom:2rem;transition:border-color .3s var(--ease),color .3s var(--ease);}
