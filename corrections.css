@@ -8,6 +8,7 @@
    5. LOGO : TAILLE ET PLACE (l'animation est en JavaScript)
    6. GRILLE DES TARIFS A CINQ CARTES
    7. BANDEAU DEFILANT — ORANGE FRANC
+   8. LISTE DE PARCOURS — numeros et police du site
 
    ==========================================================================
    5. ANIMATION DU LOGO — DÉPLACÉE EN JAVASCRIPT
@@ -37,8 +38,8 @@
      Autres pages : 96 px  (76 px sur petit écran)
 
    DUREES, côté site.js
-     Accueil      : 2,0 s de mouvement dans un préchargeur de 2,4 s
-     Autres pages : 0,48 s de mouvement dans un préchargeur de 0,6 s
+     Accueil      : 2,0 s de mouvement dans un préchargeur de 2,2 s
+     Autres pages : 0,5 s de mouvement dans un préchargeur de 0,7 s
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -225,4 +226,91 @@
 
 @keyframes marquee{
   to{ transform:translateX(-50%); }
+}
+
+/* ==========================================================================
+   8. LISTE DE PARCOURS — « 1 Je pose mon identite… »
+   --------------------------------------------------------------------------
+   TROIS DEFAUTS CORRIGES, tous visibles sur telephone.
+
+   a) LA POLICE. La liste s'affichait dans la police par defaut du
+      navigateur, alors que le site charge Syne (titres) et Inter (texte).
+      D'ou une liste qui ne ressemblait a rien d'autre sur la page.
+      -> Inter pour le texte, Syne pour les numeros.
+
+   b) LA PUCE NATIVE. Les <li> gardaient leur puce ronde de navigateur, en
+      plus de la pastille numerotee. Les deux marqueurs se marchaient
+      dessus et decalaient tout le bloc vers la droite.
+      -> list-style:none.
+
+   c) LE NUMERO COLLE AU TEXTE. « 1Je pose mon identite », faute d'espace
+      entre la pastille et le libelle.
+      -> flex + gap.
+
+   MISE EN PAGE
+     flex plutot que inline-block : le libelle peut passer sur deux lignes
+     sans que la pastille descende avec lui. La pastille est calee en haut
+     (align-items:flex-start) pour rester au niveau de la premiere ligne.
+   ========================================================================== */
+
+.parcours{
+  list-style:none;
+  margin:1.6rem 0 0;
+  padding:0;
+  display:grid;
+  gap:.7rem;
+}
+
+.parcours li{
+  display:flex;
+  align-items:flex-start;
+  gap:.85rem;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:1rem;
+  line-height:1.45;
+  color:var(--text);
+}
+
+.parcours li > span{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:1.7rem;
+  height:1.7rem;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--on-accent);
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:.86rem;
+  line-height:1;
+  letter-spacing:0;
+}
+
+@media (max-width:520px){
+  .parcours li{
+    gap:.7rem;
+    font-size:.96rem;
+  }
+  .parcours li > span{
+    min-width:1.55rem;
+    height:1.55rem;
+    font-size:.8rem;
+  }
+}
+
+/* ---- La liste des etapes de la page Methode : meme police ---- */
+.etape__corps h3{
+  font-family:'Syne',sans-serif;
+}
+
+.etape__corps p,
+.etape__meta{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+}
+
+.etape__num{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
 }
