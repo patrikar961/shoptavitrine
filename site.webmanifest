@@ -7,8 +7,8 @@
   "start_url": "/?source=app",
   "scope": "/",
   "id": "/",
-  "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui", "browser"],
   "orientation": "any",
   "background_color": "#0a0a0d",
   "theme_color": "#0a0a0d",
@@ -50,9 +50,9 @@
       "url": "/tarifs.html"
     },
     {
-      "name": "Commander",
-      "short_name": "Commander",
-      "url": "/methode.html#commander"
+      "name": "Ouvrir le bot Telegram",
+      "short_name": "Bot Telegram",
+      "url": "https://t.me/shoptavitrinebot"
     }
   ]
 }
