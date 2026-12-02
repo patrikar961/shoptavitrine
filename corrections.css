@@ -1,7 +1,7 @@
 /* ==========================================================================
    ShopTavitrine — corrections typographiques, logos et prechargeur
    --------------------------------------------------------------------------
-   1. NUMEROS D'ACCROCHE (01, 02, 03, 04, 05)
+   1. NUMEROS D'ACCROCHE (01 a 05)
       En Syne, a graisse 800, les chiffres se collent et se coupent en deux.
       On les passe en Inter.
 
@@ -15,43 +15,45 @@
    4. LE NOM EN DEGRADE BLANC -> COULEUR D'ACCENT
       Le degrade ne contient AUCUNE couleur ecrite en dur : il part du blanc
       et rejoint var(--accent), la variable que le site utilise deja partout.
-      Cette variable est posee sur <html data-accent="..."> et change des que
-      le visiteur choisit une autre couleur dans le panneau Apparence.
-
-      Resultat :
-        accent orange  -> blanc vers orange
-        accent bleu    -> blanc vers bleu
-        accent violet  -> blanc vers violet
-        accent vert    -> blanc vers vert
-        accent rose    -> blanc vers rose
-        accent rouge   -> blanc vers rouge
-
-      Le degrade se pose sur du TEXTE et non sur une image : je ne peux pas
-      reteinter les lettres d'un PNG. On affiche donc le nom en Syne, avec
-      un background-clip:text qui fait apparaitre le degrade dans les lettres.
+      Elle change des que le visiteur choisit une autre couleur dans le
+      panneau Apparence.
 
    5. ANIMATION DU LOGO : ROTATION PUIS ZOOM — ACCUEIL UNIQUEMENT
-      Ce fichier est charge par LES CINQ pages. Une animation ecrite sans
-      condition se jouerait donc partout, alors qu'elle n'est voulue que sur
-      l'accueil. On s'appuie sur la classe .is-current que le menu pose deja
-      sur le lien « Accueil », et sur le seul present sur index.html.
+      Ce fichier est charge par LES CINQ pages, mais l'animation ne doit se
+      jouer que sur l'accueil, a l'ouverture du site.
+
+      On s'appuie sur la classe .is-current que le menu pose deja sur le lien
+      « Accueil », et qui n'existe que sur index.html.
+
+      DUREE : 2,6 s, pour s'aligner sur le prechargeur de l'accueil (2,9 s
+      cote site.js). Avant, l'animation etait calee sur 3,4 s alors que le
+      prechargeur fermait plus tot : elle etait coupee avant la fin, et le
+      zoom final ne se voyait jamais.
+
+      ROTATION PLUS VISIBLE : le depart passe de -8 a -22 degres, et le
+      retour a 0 se fait sur les 55 premiers pour cent. Sur une animation
+      courte, un depart a -8 deg est imperceptible : l'oeil ne le voit pas.
+      A -22 deg, le redressement se lit nettement, meme en deux secondes.
+
+      Le mouvement, en 2,6 s :
+        - 0 a 10 %  : apparition, rotation -22 deg, echelle 0,82, opacite 0
+        - 10 a 55 % : la rotation revient a 0, l'echelle remonte a 1
+        - 55 a 82 % : zoom franc jusqu'a 1,20
+        - 82 a 100 %: retour a 1,12, ou le logo reste (fill-mode forwards)
+
+      Le transform-origin est au centre exact (50 % 50 %) et non a 55 % :
+      avec un point de rotation decale vers le bas, le redressement donne
+      l'impression que le logo glisse au lieu de tourner.
 
       Repli si :has() n'est pas reconnu (Safari < 15.4, Firefox < 121) : la
       regle est ignoree en bloc, le logo reste immobile a 96 px. Aucune page
-      cassee.
+      cassee, juste pas d'animation.
 
    6. GRILLE DES TARIFS A CINQ CARTES
-      La page Tarifs passe de quatre a cinq offres (ajout de la boutique en
-      ligne a 1 499 EUR). La grille d'origine etait prevue pour quatre.
-      Regles ajoutees :
-        - .prices--cinq : trois colonnes sur grand ecran, deux sur tablette
-        - .price--boutique : la meme mise en valeur que la carte vedette,
-          pour que la prestation la plus chere ne soit pas la moins visible
-        - .price__badge--alt : le badge « Nouveau » en couleur secondaire,
-          pour ne pas confondre avec « Le plus demande »
-
-      A verifier apres deploiement : que les cinq cartes s'alignent sans
-      laisser une carte orpheline seule sur la derniere ligne.
+      Trois colonnes sur grand ecran, deux sur tablette, une sur telephone.
+      La carte « Boutique en ligne » porte la meme mise en valeur que la
+      carte vedette, dans une variante distincte pour ne pas creer deux
+      « le plus demande ».
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -107,28 +109,29 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
   width:120px;
   height:120px;
   margin-bottom:.5rem;
-  transform-origin:50% 55%;
+  transform-origin:50% 50%;
   will-change:transform;
-  animation:stLogoEntree 3.4s cubic-bezier(.22,.68,.28,1) forwards;
+  backface-visibility:hidden;
+  animation:stLogoEntree 2.6s cubic-bezier(.3,.7,.35,1) forwards;
 }
 
 @keyframes stLogoEntree{
   0%{
-    transform:rotate(-8deg) scale(.88);
+    transform:rotate(-22deg) scale(.82);
     opacity:0;
   }
-  12%{
+  10%{
     opacity:1;
   }
-  62%{
+  55%{
     transform:rotate(0deg) scale(1);
     opacity:1;
   }
-  88%{
-    transform:rotate(0deg) scale(1.22);
+  82%{
+    transform:rotate(0deg) scale(1.20);
   }
   100%{
-    transform:rotate(0deg) scale(1.18);
+    transform:rotate(0deg) scale(1.12);
   }
 }
 
@@ -192,7 +195,6 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
    6. GRILLE DES TARIFS A CINQ CARTES
    ========================================================================== */
 
-/* Trois colonnes sur grand ecran : 3 + 2, jamais une carte seule. */
 .prices--cinq{
   display:grid;
   grid-template-columns:repeat(3, minmax(0,1fr));
@@ -200,7 +202,6 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
   align-items:stretch;
 }
 
-/* Deux colonnes sur tablette. */
 @media (max-width:1080px){
   .prices--cinq{
     grid-template-columns:repeat(2, minmax(0,1fr));
@@ -208,7 +209,6 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
   }
 }
 
-/* Une seule colonne sur telephone. */
 @media (max-width:620px){
   .prices--cinq{
     grid-template-columns:1fr;
@@ -216,8 +216,6 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
   }
 }
 
-/* Les cartes s'etirent sur toute la hauteur de leur rangee, pour que les
-   boutons « Commander » s'alignent en bas. */
 .prices--cinq > .price{
   display:flex;
   flex-direction:column;
@@ -227,18 +225,12 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
   margin-top:auto;
 }
 
-/* La carte boutique : mise en valeur, comme la carte vedette, mais dans
-   une variante distincte pour ne pas creer deux « le plus demande ». */
 .price--boutique{
   border-color:var(--accent);
   box-shadow:0 0 0 1px var(--accent) inset, 0 18px 44px -28px var(--accent);
 }
 
-/* Badge « Nouveau » : lisible sur fond sombre comme sur fond clair. */
 .price__badge--alt{
   background:var(--text);
   color:var(--bg);
 }
-
-/* Sur la page Tarifs, le premier bloc de grille reste inchange ; ces regles
-   ne s'appliquent qu'a la classe .prices--cinq. */
