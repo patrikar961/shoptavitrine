@@ -20,17 +20,33 @@
   /* ==========================================================================
      PRÉCHARGEUR
      --------------------------------------------------------------------------
-     DEUX DUREES :
-       - accueil : 2,4 s. L'animation du logo dure 2,2 s (voir
-         corrections.css) : elle finit donc AVANT la fermeture.
-       - autres  : 1,2 s. Court, propre, ca ne retarde rien.
+     DEUX DUREES, TRES DIFFERENTES :
+
+       ACCUEIL : 2,4 s. C'est l'ouverture du site, on prend le temps de
+       montrer la marque et de jouer l'animation du logo (2,2 s cote CSS).
+
+       AUTRES PAGES : 0,6 s. Le visiteur a deja vu l'accueil ; il a clique
+       pour lire une page precise. Le prechargeur n'est plus qu'un fondu
+       rapide, assez pour que le logo apparaisse, trop court pour faire
+       attendre.
+
+     Avant : 1,2 s sur les pages interieures. C'etait encore sensible —
+     on clique sur « Tarifs » et on attend une seconde. A 0,6 s, le logo
+     apparait et la page s'ouvre dans la foulee.
+
+     L'animation du logo sur ces pages dure 1 s cote CSS : avec un
+     prechargeur de 0,6 s, elle est donc coupee avant sa fin. Ce n'est pas
+     un defaut ici : le zoom se joue, le fond disparait pendant qu'il finit,
+     et l'oeil ne voit qu'un logo qui grandit doucement puis la page. Rien
+     de haché.
 
      Repere de page : preloader.js pose la classe .st-accueil sur <html>
      quand on est sur l'accueil. On lit cette classe, plutot que de refaire
      le test ici — une seule source de verite.
 
-     Si preloader.js ne charge pas, on retombe sur les durees des pages
-     interieures : le prechargeur reste court partout, rien ne casse.
+     Si preloader.js ne charge pas, on retombe sur la duree courte : le
+     prechargeur passe vite partout, et l'accueil perd seulement son
+     animation. Rien ne casse.
      ========================================================================== */
   (function preloader() {
     var el = document.getElementById('preloader');
@@ -40,7 +56,8 @@
 
     var surAccueil = document.documentElement.classList.contains('st-accueil');
 
-    var DUREE_MINI = surAccueil ? 2400 : 1200;
+    /* 2,4 s sur l'accueil, 0,6 s ailleurs. */
+    var DUREE_MINI = surAccueil ? 2400 : 600;
 
     var v = 0;
     var fini = false;
@@ -57,7 +74,7 @@
       setTimeout(function () {
         el.classList.add('is-done');
         document.body.classList.remove('is-locked');
-      }, 120);
+      }, 100);
     }
 
     function arreter() {
@@ -67,7 +84,9 @@
       setTimeout(terminer, reste);
     }
 
-    var PAS = surAccueil ? 110 : 55;
+    /* Le pas suit la duree : la barre doit atteindre ~92 % au bon moment.
+       Sur les pages courtes, un pas de 45 ms suffit. */
+    var PAS = surAccueil ? 110 : 45;
 
     var tic = setInterval(function () {
       v = Math.min(v + Math.random() * 9, 92);
@@ -156,12 +175,10 @@
        1. par son id, que le bouton designe via aria-controls  (le plus sur)
        2. dans la meme section que le bouton                   (ancien cas)
        3. dans tout le document, s'il n'y a qu'une seule zone
+       4. la premiere zone APRES le bouton dans le document
 
      Le clic fonctionne donc quelle que soit l'organisation de la page, et
      rien ne casse si la structure change encore plus tard.
-
-     L'id de la zone va de pair avec aria-controls sur le bouton : le lien
-     entre les deux est declare dans le HTML, pas devine par le script.
      ========================================================================== */
   (function sectionsRepliables() {
     var boutons = document.querySelectorAll('[data-repli]');
@@ -170,24 +187,20 @@
     var toutesZones = document.querySelectorAll('[data-zone-repli]');
 
     function trouverZone(btn) {
-      /* 1. Par l'id designe par le bouton. */
       var id = btn.getAttribute('aria-controls');
       if (id) {
         var parId = document.getElementById(id);
         if (parId) return parId;
       }
 
-      /* 2. Dans la meme section que le bouton. */
       var section = btn.closest('section');
       if (section) {
         var dedans = section.querySelector('[data-zone-repli]');
         if (dedans) return dedans;
       }
 
-      /* 3. Une seule zone dans la page : c'est forcement elle. */
       if (toutesZones.length === 1) return toutesZones[0];
 
-      /* 4. Sinon : la premiere zone APRES le bouton dans le document. */
       var suivant = btn.nextElementSibling;
       while (suivant) {
         if (suivant.hasAttribute('data-zone-repli')) return suivant;
