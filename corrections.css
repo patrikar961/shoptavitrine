@@ -3,12 +3,13 @@
    --------------------------------------------------------------------------
    1. NUMEROS D'ACCROCHE (01 a 05) — en Inter
    2. SYMBOLES EURO — le signe reste colle a son nombre
-   3. LOGO DU PRECHARGEUR — icone-512.png
+   3. LOGO DU PRECHARGEUR
    4. LE NOM EN DEGRADE blanc -> var(--accent)
    5. LOGO : TAILLE ET PLACE (l'animation est en JavaScript)
    6. GRILLE DES TARIFS A CINQ CARTES
    7. BANDEAU DEFILANT — ORANGE FRANC
    8. LISTE DE PARCOURS — mise en page soignee
+   9. PLEIN ECRAN — application installee sur l'ecran d'accueil
 
    ==========================================================================
    5. ANIMATION DU LOGO — DÉPLACÉE EN JAVASCRIPT
@@ -29,7 +30,7 @@
    requestAnimationFrame. La première image est posée dès le premier appel,
    donc avant tout calcul de mise en page. Le mouvement démarre toujours.
 
-   ICI, on ne garde que la TAILLE et la PLACE du logo — l'aspect statique,
+   ICI, on ne garde que la TAILLE et LA PLACE du logo — l'aspect statique,
    que le CSS fait très bien. Aucune animation n'est déclarée : si le
    JavaScript ne charge pas, le logo s'affiche simplement immobile.
 
@@ -73,7 +74,7 @@
   white-space:nowrap;
 }
 
-/* ---- 3. Logo du prechargeur : taille de base, sur les cinq pages ----
+/* ---- 3. Logo du prechargeur : taille de base ----
    Aucune animation ici : elle est faite en JavaScript. */
 .preloader__logo-img{
   display:block;
@@ -244,25 +245,12 @@
    c) LE NUMERO COLLE AU TEXTE. « 1Je pose mon identite ».
       -> flex + gap.
 
-   d) LES NUMEROS ECRASES. La pastille etait un carre compresse, avec un
-      chiffre pousse contre les bords.
-      -> vrai cercle, cale par line-height:1 sur un conteneur flex centre.
+   d) LES NUMEROS ECRASES. La pastille etait un carre compresse.
+      -> vrai cercle de 36 px, chiffre cale par line-height:1.
 
-   e) C'ETAIT FADE. Une liste a plat, sans rythme, sur fond noir.
-      -> chaque ligne devient une carte : fond legerement plus clair que
-         la page, liseré discret, pastille degradee.
-
-   LA PASTILLE, EN DETAIL
-     Taille 36 px de diametre (32 px sur petit ecran).
-     Le chiffre est cale optiquement : line-height:1 sur un flex centre,
-     ce qui evite l'ecart que produit la hauteur de ligne de la police.
-     Le degrade va du ton clair au ton principal, ce qui donne du relief
-     sans ajouter d'ombre lourde.
-
-   LE SURVOL, SUR ORDINATEUR UNIQUEMENT
-     La carte se decale de 3 px vers la droite et la bordure s'allume.
-     Le bloc @media (hover:hover) evite que ce deplacement reste colle
-     apres un appui sur telephone.
+   e) C'ETAIT FADE. Une liste a plat, sans rythme.
+      -> chaque ligne devient une carte : fond plus clair que la page,
+         liseré discret, pastille degradee.
    ========================================================================== */
 
 .parcours{
@@ -348,4 +336,55 @@
 .etape__num{
   font-family:'Syne',sans-serif;
   font-weight:800;
+}
+
+/* ==========================================================================
+   9. PLEIN ECRAN — quand le site est installe sur l'ecran d'accueil
+   --------------------------------------------------------------------------
+   CE QUE FAIT CE BLOC, ET POURQUOI.
+
+   Le manifeste declare display:fullscreen avec un repli sur standalone.
+   Le comportement differe selon le systeme :
+     — Android respecte display_override et passe en plein ecran vrai.
+     — iOS ne connait pas fullscreen : il garde standalone, donc la barre
+       de statut reste visible au-dessus de la page.
+
+   Sur iPhone, pour que la page commence bien sous la barre de statut et
+   non derriere elle, les marges de securite doivent etre respectees.
+   viewport-fit=cover est deja dans le <head> ; ici on ajoute les marges.
+
+   env(safe-area-inset-*) vaut 0 sur un appareil sans encoche, donc ce bloc
+   ne change rien sur ordinateur et sur les telephones anciens.
+   ========================================================================== */
+
+html, body{
+  min-height:100%;
+}
+
+body{
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+}
+
+/* L'en-tete colle ne doit pas passer sous l'encoche une fois installe. */
+@media (display-mode:standalone), (display-mode:fullscreen){
+  .header{
+    top:0;
+  }
+  .progress{
+    top:0;
+  }
+}
+
+/* Le prechargeur couvre tout l'ecran, encoche comprise, en plein ecran. */
+.preloader{
+  padding:0;
+}
+
+/* Les sections collantes gardent une marge interieure correcte. */
+.hero,
+.pageHead{
+  scroll-margin-top:0;
 }
