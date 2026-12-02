@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="sombre" data-accent="orange">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ShopTavitrine — Logo, montage vidéo, sites vitrine</title>
 <meta name="description" content="Logo et identité à partir de 120 €, montage vidéo vertical à partir de 29,90 €, sites vitrine à partir de 300 €. 100 % en ligne.">
 <link rel="stylesheet" href="fonts.css">
@@ -14,6 +14,16 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a0a0d">
+
+<!-- Application installee : balises qui font disparaitre la barre du navigateur.
+     Sur iPhone et iPad, iOS n'utilise PAS le manifeste pour cela : il exige ces
+     trois meta. Sans elles, le site s'ouvre dans Safari avec ses barres. -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ShopTavitrine">
+<meta name="application-name" content="ShopTavitrine">
+<meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ShopTavitrine">
 <meta property="og:title" content="ShopTavitrine — Logo, vidéo, site vitrine">
