@@ -16,11 +16,11 @@
 
    SEULE DIFFÉRENCE ENTRE LES PAGES : LA DURÉE.
 
-   DUREES — accueil raccourci d'une seconde sur demande
+   DUREES — pages intérieures raccourcies sur demande
      accueil : préchargeur 2,2 s  · animation 2,0 s
-     autres  : préchargeur 1,2 s  · animation 0,95 s
+     autres  : préchargeur 0,7 s  · animation 0,5 s
 
-   Le préchargeur dure toujours 0,2 s de plus que l'animation, pour que le
+   Le préchargeur dure toujours un peu plus que l'animation, pour que le
    mouvement se termine avant que le fond disparaisse.
 
    Le mouvement : rotation de -32 degres vers 0, puis zoom jusqu'a 1,18,
@@ -28,7 +28,7 @@
 
    NOTE SUR LES VALEURS PRECEDENTES
      accueil : 3,4 s puis 3,2 s, puis 2,2 s
-     autres  : 1,4 s puis 1,1 s, puis 1,2 s
+     autres  : 1,4 s puis 1,1 s, puis 1,2 s, puis 0,7 s
    ========================================================================== */
 
 (function () {
@@ -115,7 +115,7 @@
      --------------------------------------------------------------------------
      DUREES :
        accueil : 2,2 s  (animation 2,0 s)
-       autres  : 1,2 s  (animation 0,95 s)
+       autres  : 0,7 s  (animation 0,5 s)
 
      Comment on reconnait l'accueil : le préchargeur calcule lui-meme cette
      information, au moment où il s'exécute — donc après la construction de
@@ -139,8 +139,8 @@
 
     var accueil = estAccueil();
 
-    var DUREE_MINI = accueil ? 2200 : 1200;
-    var DUREE_ANIM = accueil ? 2000 : 950;
+    var DUREE_MINI = accueil ? 2200 : 700;
+    var DUREE_ANIM = accueil ? 2000 : 500;
 
     /* L'animation ne depend PAS de accueil : elle se joue toujours.
        Seule sa duree change. */
@@ -161,7 +161,7 @@
       setTimeout(function () {
         el.classList.add('is-done');
         document.body.classList.remove('is-locked');
-      }, 140);
+      }, 120);
     }
 
     function arreter() {
@@ -170,12 +170,13 @@
       setTimeout(terminer, Math.max(0, DUREE_MINI - ecoule));
     }
 
-    /* La barre monte plus lentement sur l'accueil : elle doit rester
-       credible pendant deux secondes, sans atteindre 100 % trop tot. */
-    var PAS = accueil ? 110 : 60;
+    /* Sur l'accueil la barre monte lentement : elle doit rester credible
+       pendant deux secondes, sans atteindre 100 % trop tot. Sur les autres
+       pages elle n'a que 0,7 s : elle doit monter plus vite encore. */
+    var PAS = accueil ? 110 : 40;
 
     var tic = setInterval(function () {
-      v = Math.min(v + Math.random() * (accueil ? 8 : 10), 92);
+      v = Math.min(v + Math.random() * (accueil ? 8 : 14), 92);
       if (bar) bar.style.width = v + '%';
       if (pct) pct.textContent = Math.round(v) + '%';
     }, PAS);
