@@ -3,52 +3,45 @@
    --------------------------------------------------------------------------
    1. NUMEROS D'ACCROCHE (01 a 05) — en Inter
    2. SYMBOLES EURO — le signe reste colle a son nombre
-   3. LOGO DU PRECHARGEUR — icone-512.png, 120 px sur l'accueil
+   3. LOGO DU PRECHARGEUR — icone-512.png
    4. LE NOM EN DEGRADE blanc -> var(--accent)
-   5. ANIMATION DU LOGO : rotation puis zoom — ACCUEIL UNIQUEMENT
+   5. ANIMATION DU LOGO DU PRECHARGEUR
    6. GRILLE DES TARIFS A CINQ CARTES
 
    ==========================================================================
-   5. ANIMATION DU LOGO — CE QUI A ÉTÉ CORRIGÉ
+   5. ANIMATION DU LOGO — DEUX COMPORTEMENTS
    --------------------------------------------------------------------------
-   AVANT, le sélecteur était :
+   ACCUEIL : rotation puis zoom.
+     Le logo arrive incline a -30 deg, se redresse, puis zoome en fin de
+     course. C'est l'ouverture du site : on prend le temps de montrer la
+     marque.
 
-       body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img
+   AUTRES PAGES : zoom seul.
+     Pas de rotation. Le logo apparait en douceur en grandissant legerement.
+     Le visiteur connait deja la marque : un mouvement court suffit, il ne
+     doit pas retarder la lecture de la page.
 
-   Sur tout navigateur ne connaissant pas :has(), la règle était ignorée
-   EN BLOC. Résultat : ni rotation, ni zoom, ni agrandissement — le logo
-   restait à 96 px, immobile. C'est exactement le symptôme constaté.
+   COMMENT ON DISTINGUE LES DEUX CAS, SANS :has()
+     preloader.js lit le lien courant du menu. Sur index.html, ce lien
+     pointe vers index.html : il pose alors la classe .st-accueil sur
+     <html>.
 
-   MAINTENANT, le sélecteur est :
+     On a donc deux selecteurs simples, reconnus partout :
+       .st-accueil .preloader__logo-img   -> rotation + zoom
+       .preloader__logo-img               -> zoom seul (cas par defaut)
 
-       .st-accueil .preloader__logo-img
+   CE QUI A ETE CORRIGE AVANT
+     La regle etait conditionnee par un selecteur `:has()`. Sur tout
+     navigateur ne le connaissant pas (Safari avant 15.4, Firefox avant 121,
+     et plusieurs navigateurs integres d'applications), la regle etait
+     ignoree EN BLOC : aucune animation du tout, logo immobile a 96 px.
+     C'est ce qui se produisait.
 
-   La classe .st-accueil est posée sur <html> par preloader.js, qui teste
-   simplement si le lien courant du menu pointe vers index.html. Une classe
-   CSS est reconnue par tous les navigateurs, sans exception.
-
-   Si preloader.js ne charge pas : aucune classe, donc pas d'animation,
-   mais le logo s'affiche normalement et le préchargeur fonctionne.
-   Rien ne casse.
-
-   DURÉE : 2,2 s. Le préchargeur de l'accueil dure 2,4 s côté site.js
-   (ramené de 2,9 s). L'animation finit donc AVANT la fermeture : on voit
-   le mouvement en entier, y compris le zoom final.
-
-   ROTATION BIEN VISIBLE : départ à -30 degrés, redressement sur les 55
-   premiers pour cent. À -8 ou même -22 degrés sur une animation courte,
-   l'œil ne perçoit presque rien. À -30, le redressement se lit nettement,
-   même en deux secondes.
-
-   Le mouvement, en 2,2 s :
-     0 a 10 %  : apparition, rotation -30 deg, echelle 0,80, opacite 0
-     10 a 55 % : la rotation revient a 0, l'echelle remonte a 1
-     55 a 80 % : zoom jusqu'a 1,22
-     80 a 100 % : retour a 1,14, ou le logo reste (fill-mode forwards)
-
-   transform-origin au centre exact (50 % 50 %) : avec un point decale vers
-   le bas, le redressement donne l'impression que le logo glisse au lieu
-   de tourner.
+   DUREES
+     Accueil : animation 2,2 s, prechargeur 2,4 s.
+     Autres  : animation 1,0 s, prechargeur 1,2 s.
+     Dans les deux cas, l'animation finit AVANT la fermeture : on voit le
+     mouvement en entier, zoom compris.
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -89,6 +82,30 @@
   height:96px;
   margin:0 auto .4rem;
   border-radius:0;
+  transform-origin:50% 50%;
+  backface-visibility:hidden;
+
+  /* CAS PAR DEFAUT — autres pages : zoom seul, en 1 s.
+     Pas de rotation : le visiteur connait deja la marque. */
+  will-change:transform;
+  animation:stLogoZoom 1s cubic-bezier(.3,.7,.35,1) forwards;
+}
+
+@keyframes stLogoZoom{
+  0%{
+    transform:scale(.86);
+    opacity:0;
+  }
+  22%{
+    opacity:1;
+  }
+  70%{
+    transform:scale(1.10);
+    opacity:1;
+  }
+  100%{
+    transform:scale(1.04);
+  }
 }
 
 @media (max-width:520px){
@@ -99,16 +116,13 @@
   }
 }
 
-/* ---- 5. Animation rotation + zoom, ACCUEIL SEULEMENT ----
+/* ---- 5. ACCUEIL : rotation puis zoom ----
    Le selecteur ne depend plus de :has(). La classe .st-accueil est posee
    sur <html> par preloader.js quand on est sur l'accueil. */
 .st-accueil .preloader__logo-img{
   width:120px;
   height:120px;
   margin-bottom:.5rem;
-  transform-origin:50% 50%;
-  will-change:transform;
-  backface-visibility:hidden;
   animation:stLogoEntree 2.2s cubic-bezier(.3,.7,.35,1) forwards;
 }
 
@@ -141,6 +155,7 @@
 }
 
 @media (prefers-reduced-motion:reduce){
+  .preloader__logo-img,
   .st-accueil .preloader__logo-img{
     animation:none;
     transform:none;
