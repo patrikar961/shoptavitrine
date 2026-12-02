@@ -1,28 +1,27 @@
 /* ==========================================================================
-   ShopTavitrine — petites corrections typographiques et logo du prechargeur
+   ShopTavitrine — corrections typographiques et logos
    --------------------------------------------------------------------------
 
-   1. LES NUMEROS D'ACCROCHE (01, 02, 03, 04)
-      Sur la page d'accueil, ces numeros utilisent la classe .apex__num, qui
-      n'avait pas ete traitee lors de la correction des pastilles de services.
-      En Syne, a graisse 800, les chiffres se collent et se coupent en deux :
-      le 03 etait illisible sur iPhone. On passe donc ces numeros en Inter.
+   1. NUMEROS D'ACCROCHE (01, 02, 03, 04)
+      En Syne, a graisse 800, les chiffres se collent et se coupent en deux.
+      On les passe en Inter.
 
-   2. LES SYMBOLES EURO DETACHES DE LEUR NOMBRE
-      Depuis que le signe euro est affiche dans Inter (et non plus dans Syne,
-      qui le dessinait mal), le navigateur le traite comme un mot a part et
-      peut le renvoyer seul a la ligne suivante. Resultat : « 190 » en fin de
-      ligne, et « € » tout seul en dessous. Les regles ci-dessous empechent
-      cette coupure.
+   2. SYMBOLES EURO
+      Le signe euro, affiche dans Inter, se detachait de son nombre. Les
+      regles ci-dessous le gardent colle.
 
-   3. LE LOGO DANS LE PRECHARGEUR
-      Il utilise logo-512.png, le logo detoure SANS fond : le fond du
-      prechargeur est deja noir, donc le dessin orange se pose directement
-      dessus, sans carre sombre autour.
-      Version precedente : la vignette icone-180.png, qui portait un carre
-      arrondi sombre et une marge interne. Double reduction, donc un logo
-      minuscule dans un bloc visible.
-      Dimension : 96 px sur grand ecran, 76 px sur telephone.
+   3. LOGO DU PRECHARGEUR
+      Fichier : icone-512.png, present a la racine du depot.
+      (Une version precedente pointait vers logo-512.png, qui n'existait pas :
+      l'image s'affichait en carre vide.)
+
+   4. LE NOM EN DEGRADE BLANC -> ORANGE
+      Le nom sous le logo n'est plus du texte mais une seconde image :
+      logo-partage.png recadre sur le mot, teinte par un degrade CSS.
+      Pourquoi une image : le fichier du logo contient le mot deja dessine,
+      et je ne peux pas reteinter une image. Le degrade CSS, lui, s'applique
+      a toute l'image. On utilise donc la partie du visuel qui porte le nom,
+      et on la teinte.
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -61,7 +60,7 @@
   display:block;
   width:96px;
   height:96px;
-  margin:0 auto .9rem;
+  margin:0 auto .4rem;
   border-radius:0;
   animation:stLogoPouls 2.6s ease-in-out infinite;
 }
@@ -76,5 +75,45 @@
 }
 
 @media (max-width:520px){
-  .preloader__logo-img{width:76px;height:76px;margin-bottom:.75rem;}
+  .preloader__logo-img{width:76px;height:76px;margin-bottom:.35rem;}
+}
+
+/* ---- 4. Le nom sous le logo, en degrade blanc -> orange ---- */
+.preloader__nom{
+  position:relative;
+  display:block;
+  width:180px;
+  max-width:72vw;
+  height:34px;
+  margin:0 auto 1.1rem;
+  overflow:hidden;
+}
+
+/* La bande de texte, teintee par le degrade. */
+.preloader__nom span{
+  position:absolute;
+  left:0;
+  top:0;
+  display:block;
+  width:100%;
+  height:100%;
+  background:linear-gradient(100deg,
+              #ffffff 0%, #ffffff 34%,
+              #ffd9a0 62%, #ffb347 82%, #ff6b35 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:28px;
+  line-height:34px;
+  letter-spacing:-.01em;
+  text-align:center;
+  white-space:nowrap;
+}
+
+@media (max-width:520px){
+  .preloader__nom{width:158px;height:30px;margin-bottom:.9rem;}
+  .preloader__nom span{font-size:24px;line-height:30px;}
 }
