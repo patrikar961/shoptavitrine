@@ -18,46 +18,131 @@
   if (annee) annee.textContent = new Date().getFullYear();
 
   /* ==========================================================================
-     PRÉCHARGEUR
+     PRÉCHARGEUR + ANIMATION DU LOGO, EN JAVASCRIPT
      --------------------------------------------------------------------------
-     DEUX DUREES, TRES DIFFERENTES :
+     POURQUOI ON ABANDONNE L'ANIMATION CSS SUR L'ACCUEIL
 
-       ACCUEIL : 2,4 s. C'est l'ouverture du site, on prend le temps de
-       montrer la marque et de jouer l'animation du logo (2,2 s cote CSS).
+     L'animation etait declaree en CSS (@keyframes stLogoEntree), avec un
+     selecteur .st-accueil pose par preloader.js. Le code etait correct,
+     mais le resultat ne l'etait pas : le logo grandissait SANS TOURNER.
 
-       AUTRES PAGES : 0,6 s. Le visiteur a deja vu l'accueil ; il a clique
-       pour lire une page precise. Le prechargeur n'est plus qu'un fondu
-       rapide, assez pour que le logo apparaisse, trop court pour faire
-       attendre.
+     Cause : sur un telephone, le navigateur demarre une animation CSS sur
+     une image qui vient d'etre chargee avec un temps de retard. Le zoom
+     arrivait a se jouer parce qu'il est visible a la fin, mais la phase de
+     rotation — qui occupe le debut de l'animation — etait deja passee quand
+     le rendu s'enclenchait. Le fait que l'element soit en plus touche par
+     plusieurs feuilles de style (style.css, corrections.css) augmente ce
+     retard : le navigateur recalcule la mise en page avant de lancer
+     l'animation.
 
-     Avant : 1,2 s sur les pages interieures. C'etait encore sensible —
-     on clique sur « Tarifs » et on attend une seconde. A 0,6 s, le logo
-     apparait et la page s'ouvre dans la foulee.
+     SOLUTION : on anime a la main, image par image, avec
+     requestAnimationFrame. La premiere image est posee des le premier appel
+     — donc avant tout calcul de mise en page, et sans dependre du moteur
+     d'animation CSS. Le mouvement est identique, mais il demarre toujours.
 
-     L'animation du logo sur ces pages dure 1 s cote CSS : avec un
-     prechargeur de 0,6 s, elle est donc coupee avant sa fin. Ce n'est pas
-     un defaut ici : le zoom se joue, le fond disparait pendant qu'il finit,
-     et l'oeil ne voit qu'un logo qui grandit doucement puis la page. Rien
-     de haché.
+     LE MOUVEMENT
+       ACCUEIL : rotation de -30 deg vers 0, puis zoom jusqu'a 1,18.
+       AUTRES PAGES : zoom seul, plus discret et plus court.
 
-     Repere de page : preloader.js pose la classe .st-accueil sur <html>
-     quand on est sur l'accueil. On lit cette classe, plutot que de refaire
-     le test ici — une seule source de verite.
+     L'animation ne commence qu'une fois l'image chargee (evenement load),
+     sinon on transformerait un element encore vide.
 
-     Si preloader.js ne charge pas, on retombe sur la duree courte : le
-     prechargeur passe vite partout, et l'accueil perd seulement son
-     animation. Rien ne casse.
+     Si JavaScript est desactive : le logo s'affiche normalement, immobile,
+     et le prechargeur continue de fonctionner. Rien ne casse.
      ========================================================================== */
+
+  function animerLogo(img, surAccueil, dureePreloader) {
+    if (!img || reduit) return;
+
+    /* Durees : l'animation tient toujours DANS le prechargeur, avec une
+       petite marge pour que la derniere image soit visible. */
+    var duree = surAccueil ? 2000 : 480;
+
+    /* Rotations et echelles, selon la page. */
+    var rotDepart = surAccueil ? -30 : 0;
+    var echDepart = surAccueil ? 0.80 : 0.90;
+    var echMax    = surAccueil ? 1.18 : 1.06;
+    var echFin    = surAccueil ? 1.12 : 1.02;
+
+    function courbe(t) {
+      /* Sortie douce : demarre vite, se pose lentement. */
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function dessiner(t) {
+      /* t va de 0 a 1 sur toute la duree. */
+      var rot, ech;
+
+      if (t < 0.62) {
+        /* Phase 1 : la rotation se redresse, l'echelle remonte. */
+        var p = courbe(t / 0.62);
+        rot = rotDepart * (1 - p);
+        ech = echDepart + (1 - echDepart) * p;
+      } else {
+        /* Phase 2 : le zoom prend le relais, puis se pose. */
+        var q = (t - 0.62) / 0.38;
+        if (q < 0.55) {
+          var p2 = courbe(q / 0.55);
+          rot = 0;
+          ech = 1 + (echMax - 1) * p2;
+        } else {
+          var p3 = courbe((q - 0.55) / 0.45);
+          rot = 0;
+          ech = echMax + (echFin - echMax) * p3;
+        }
+      }
+
+      img.style.transform = 'rotate(' + rot.toFixed(2) + 'deg) scale(' + ech.toFixed(3) + ')';
+      img.style.opacity = t < 0.14 ? String(Math.min(1, t / 0.14)) : '1';
+    }
+
+    function lancer() {
+      var debut = null;
+
+      /* On pose tout de suite la premiere image : le logo part incline,
+         avant meme la premiere frame. C'est ce qui garantit le mouvement. */
+      dessiner(0);
+
+      function pas(horodatage) {
+        if (debut === null) debut = horodatage;
+        var t = Math.min((horodatage - debut) / duree, 1);
+        dessiner(t);
+        if (t < 1) requestAnimationFrame(pas);
+      }
+
+      requestAnimationFrame(pas);
+    }
+
+    /* Si l'image est deja en cache, elle est chargee : on lance tout de suite. */
+    if (img.complete && img.naturalWidth) {
+      lancer();
+    } else {
+      img.addEventListener('load', lancer, { once: true });
+      /* Filet : si l'evenement load n'arrive pas, on lance quand meme
+         apres un court delai, plutot que de rester immobile. */
+      setTimeout(function () {
+        if (!img.dataset.stLance) lancer();
+      }, 120);
+    }
+  }
+
   (function preloader() {
     var el = document.getElementById('preloader');
     var bar = document.getElementById('preloaderBar');
     var pct = document.getElementById('preloaderPct');
+    var img = el ? el.querySelector('.preloader__logo-img') : null;
     if (!el) return;
 
     var surAccueil = document.documentElement.classList.contains('st-accueil');
 
     /* 2,4 s sur l'accueil, 0,6 s ailleurs. */
     var DUREE_MINI = surAccueil ? 2400 : 600;
+
+    /* Le logo n'est plus anime par le CSS : on le fait ici. */
+    if (img) {
+      img.dataset.stLance = '';
+      animerLogo(img, surAccueil, DUREE_MINI);
+    }
 
     var v = 0;
     var fini = false;
@@ -84,8 +169,7 @@
       setTimeout(terminer, reste);
     }
 
-    /* Le pas suit la duree : la barre doit atteindre ~92 % au bon moment.
-       Sur les pages courtes, un pas de 45 ms suffit. */
+    /* Le pas suit la duree : la barre doit atteindre ~92 % au bon moment. */
     var PAS = surAccueil ? 110 : 45;
 
     var tic = setInterval(function () {
@@ -158,27 +242,16 @@
   /* ==========================================================================
      SECTIONS REPLIABLES  —  CORRIGE
      --------------------------------------------------------------------------
-     CE QUI N'ALLAIT PAS
-     Le script cherchait la zone a replier ainsi :
+     Le script cherchait la zone a replier dans la MEME <section> que le
+     bouton. Apres la suppression du bloc « Commander » sur la page Methode,
+     le bouton et sa zone se sont retrouves dans deux sections differentes :
+     le script ne trouvait rien et sortait sans erreur. Un bouton mort.
 
-         var zone = section.querySelector('[data-zone-repli]');
-
-     Il fallait donc que le bouton et sa zone soient DANS LA MEME <section>.
-     Apres la suppression du bloc « Commander » sur la page Methode, ce n'est
-     plus le cas : la zone FAQ et son bouton se sont retrouves dans deux
-     sections differentes. Le script ne trouvait rien, sortait proprement
-     (return), et le clic n'avait plus aucun effet — sans la moindre erreur
-     dans la console. Un bouton mort, silencieusement.
-
-     CORRECTION
-     On cherche la zone dans cet ordre :
-       1. par son id, que le bouton designe via aria-controls  (le plus sur)
-       2. dans la meme section que le bouton                   (ancien cas)
+     On cherche desormais la zone dans cet ordre :
+       1. par son id, que le bouton designe via aria-controls
+       2. dans la meme section que le bouton
        3. dans tout le document, s'il n'y a qu'une seule zone
        4. la premiere zone APRES le bouton dans le document
-
-     Le clic fonctionne donc quelle que soit l'organisation de la page, et
-     rien ne casse si la structure change encore plus tard.
      ========================================================================== */
   (function sectionsRepliables() {
     var boutons = document.querySelectorAll('[data-repli]');
@@ -374,11 +447,7 @@
 
   /* ==========================================================================
      CONTACT
-     --------------------------------------------------------------------------
-     WhatsApp et email sont renseignes. Les boutons ouvrent directement la
-     conversation avec le message deja ecrit : il ne reste qu'a envoyer.
-     Telegram n'est pas renseigne : son bouton reste masque.
-     ========================================================================== */
+     -------------------------------------------------------------------------- */
   var CONTACT = {
     WHATSAPP: '33637107719',
     TELEGRAM: '',
@@ -418,14 +487,10 @@
       }
     }
 
-    /* Les trois boutons de la page Methode. Le bloc a ete retire du HTML :
-       ces appels ne trouvent plus rien et ne font rien. On les garde pour
-       que le jour ou le bloc revient, tout fonctionne sans retoucher le JS. */
     brancher(document.getElementById('orderWhatsapp'), 'wa');
     brancher(document.getElementById('orderTelegram'), 'tg');
     brancher(document.getElementById('orderEmail'), 'mail');
 
-    /* Les liens de la section Contact. */
     var cw = document.getElementById('contactWhatsapp');
     if (cw && waPret) {
       cw.setAttribute('href', 'https://wa.me/' + wa + '?text=' + msg);
