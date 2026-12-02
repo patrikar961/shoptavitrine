@@ -8,7 +8,7 @@
    5. LOGO : TAILLE ET PLACE (l'animation est en JavaScript)
    6. GRILLE DES TARIFS A CINQ CARTES
    7. BANDEAU DEFILANT — ORANGE FRANC
-   8. LISTE DE PARCOURS — numeros et police du site
+   8. LISTE DE PARCOURS — mise en page soignee
 
    ==========================================================================
    5. ANIMATION DU LOGO — DÉPLACÉE EN JAVASCRIPT
@@ -231,44 +231,63 @@
 /* ==========================================================================
    8. LISTE DE PARCOURS — « 1 Je pose mon identite… »
    --------------------------------------------------------------------------
-   TROIS DEFAUTS CORRIGES, tous visibles sur telephone.
+   CE QUI N'ALLAIT PAS, ET QUI EST CORRIGE ICI.
 
    a) LA POLICE. La liste s'affichait dans la police par defaut du
       navigateur, alors que le site charge Syne (titres) et Inter (texte).
-      D'ou une liste qui ne ressemblait a rien d'autre sur la page.
-      -> Inter pour le texte, Syne pour les numeros.
+      -> Inter pour les libelles, Syne pour les numeros.
 
    b) LA PUCE NATIVE. Les <li> gardaient leur puce ronde de navigateur, en
-      plus de la pastille numerotee. Les deux marqueurs se marchaient
-      dessus et decalaient tout le bloc vers la droite.
+      plus de la pastille numerotee.
       -> list-style:none.
 
-   c) LE NUMERO COLLE AU TEXTE. « 1Je pose mon identite », faute d'espace
-      entre la pastille et le libelle.
+   c) LE NUMERO COLLE AU TEXTE. « 1Je pose mon identite ».
       -> flex + gap.
 
-   MISE EN PAGE
-     flex plutot que inline-block : le libelle peut passer sur deux lignes
-     sans que la pastille descende avec lui. La pastille est calee en haut
-     (align-items:flex-start) pour rester au niveau de la premiere ligne.
+   d) LES NUMEROS ECRASES. La pastille etait un carre compresse, avec un
+      chiffre pousse contre les bords.
+      -> vrai cercle, cale par line-height:1 sur un conteneur flex centre.
+
+   e) C'ETAIT FADE. Une liste a plat, sans rythme, sur fond noir.
+      -> chaque ligne devient une carte : fond legerement plus clair que
+         la page, liseré discret, pastille degradee.
+
+   LA PASTILLE, EN DETAIL
+     Taille 36 px de diametre (32 px sur petit ecran).
+     Le chiffre est cale optiquement : line-height:1 sur un flex centre,
+     ce qui evite l'ecart que produit la hauteur de ligne de la police.
+     Le degrade va du ton clair au ton principal, ce qui donne du relief
+     sans ajouter d'ombre lourde.
+
+   LE SURVOL, SUR ORDINATEUR UNIQUEMENT
+     La carte se decale de 3 px vers la droite et la bordure s'allume.
+     Le bloc @media (hover:hover) evite que ce deplacement reste colle
+     apres un appui sur telephone.
    ========================================================================== */
 
 .parcours{
   list-style:none;
-  margin:1.6rem 0 0;
+  margin:1.8rem 0 0;
   padding:0;
   display:grid;
-  gap:.7rem;
+  gap:.75rem;
 }
 
 .parcours li{
+  position:relative;
   display:flex;
-  align-items:flex-start;
-  gap:.85rem;
+  align-items:center;
+  gap:1rem;
+  padding:.85rem 1.1rem;
+  border-radius:14px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.07);
   font-family:'Inter',system-ui,-apple-system,sans-serif;
   font-size:1rem;
-  line-height:1.45;
+  font-weight:500;
+  line-height:1.3;
   color:var(--text);
+  transition:border-color .22s ease, background .22s ease, transform .22s ease;
 }
 
 .parcours li > span{
@@ -276,31 +295,47 @@
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-width:1.7rem;
-  height:1.7rem;
+  width:2.25rem;
+  height:2.25rem;
+  padding-top:.06em;
   border-radius:50%;
-  background:var(--accent);
+  background:linear-gradient(145deg,var(--accent-2) 0%,var(--accent) 100%);
   color:var(--on-accent);
   font-family:'Syne',sans-serif;
   font-weight:800;
-  font-size:.86rem;
+  font-size:.95rem;
   line-height:1;
-  letter-spacing:0;
+  letter-spacing:-.02em;
+  box-shadow:0 6px 16px -8px var(--accent);
+}
+
+@media (hover:hover){
+  .parcours li:hover{
+    border-color:rgba(255,140,60,.45);
+    background:rgba(255,255,255,.055);
+    transform:translateX(3px);
+  }
 }
 
 @media (max-width:520px){
+  .parcours{
+    gap:.6rem;
+    margin-top:1.4rem;
+  }
   .parcours li{
-    gap:.7rem;
-    font-size:.96rem;
+    gap:.8rem;
+    padding:.7rem .85rem;
+    border-radius:12px;
+    font-size:.95rem;
   }
   .parcours li > span{
-    min-width:1.55rem;
-    height:1.55rem;
-    font-size:.8rem;
+    width:2rem;
+    height:2rem;
+    font-size:.88rem;
   }
 }
 
-/* ---- La liste des etapes de la page Methode : meme police ---- */
+/* ---- Etapes de la page Methode : meme famille de polices ---- */
 .etape__corps h3{
   font-family:'Syne',sans-serif;
 }
