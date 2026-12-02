@@ -20,23 +20,20 @@
   /* ==========================================================================
      PRÉCHARGEUR
      --------------------------------------------------------------------------
-     DEUX DURÉES, SELON LA PAGE :
-       - accueil  : 2,9 s — c'est l'ouverture du site, on prend le temps de
-                    montrer la marque et de jouer l'animation du logo
-       - autres   : 1,5 s — le visiteur a déjà vu l'accueil, on ne l'attarde
-                    pas. C'est court, propre, et ça ne retarde rien.
+     DUREES :
+       - accueil : 2,4 s. L'animation du logo dure 2,2 s (voir
+         corrections.css) : elle finit donc AVANT la fermeture, et on voit
+         le mouvement en entier, zoom compris.
+       - autres  : 1,2 s. Court, propre, ca ne retarde rien.
 
-     Comment on sait sur quelle page on est, sans toucher au HTML : sur
-     index.html, le lien « Accueil » de la barre de navigation porte la
-     classe .is-current — et lui seul, sur les cinq pages. On teste donc
-     deux choses : le lien courant pointe-t-il vers index.html ?
+     Repere de page : preloader.js pose la classe .st-accueil sur <html>
+     quand on est sur l'accueil. On lit cette classe, plutot que de refaire
+     le test ici — une seule source de verite.
 
-     Détail qui compte : les liens du menu et du pied de page sont filtrés
-     par navigation principale (.nav), sinon les cinq pages contiendraient
-     un lien « Accueil » non courant.
+     Si preloader.js ne charge pas, on retombe sur les durees des pages
+     interieures : le prechargeur reste court partout, rien ne casse.
 
-     Avant : 3,4 s partout. C'était trop long sur les pages intérieures,
-     où le visiteur arrive déjà décidé.
+     Avant : 3,4 s partout. Puis 2,9 s. C'etait encore trop long.
      ========================================================================== */
   (function preloader() {
     var el = document.getElementById('preloader');
@@ -44,14 +41,10 @@
     var pct = document.getElementById('preloaderPct');
     if (!el) return;
 
-    /* Sommes-nous sur l'accueil ? Un lien .is-current vers index.html
-       n'existe que là. */
-    var lienCourant = document.querySelector('.nav a.is-current');
-    var surAccueil = !!lienCourant &&
-      /(^|\/)index\.html$/.test(lienCourant.getAttribute('href') || '');
+    var surAccueil = document.documentElement.classList.contains('st-accueil');
 
-    /* 2,9 s sur l'accueil, 1,5 s ailleurs. */
-    var DUREE_MINI = surAccueil ? 2900 : 1500;
+    /* 2,4 s sur l'accueil, 1,2 s ailleurs. */
+    var DUREE_MINI = surAccueil ? 2400 : 1200;
 
     var v = 0;
     var fini = false;
@@ -65,15 +58,14 @@
       fini = true;
       if (bar) bar.style.width = '100%';
       if (pct) pct.textContent = '100%';
-      /* Sortie ramenée de 320 à 180 ms : la demi-seconde en trop venait
-         surtout d'ici, ajoutée au temps d'attente. */
+      /* Sortie courte : 120 ms. La demi-seconde en trop venait d'ici,
+         ajoutee au temps d'attente. */
       setTimeout(function () {
         el.classList.add('is-done');
         document.body.classList.remove('is-locked');
-      }, 180);
+      }, 120);
     }
 
-    /* Fermeture : on respecte le délai minimum, puis on ferme. */
     function arreter() {
       var ecoule = Date.now() - debut;
       var reste = Math.max(0, DUREE_MINI - ecoule);
@@ -81,9 +73,8 @@
       setTimeout(terminer, reste);
     }
 
-    /* Le pas de progression suit la durée : plus la page est courte,
-       plus la barre monte vite, pour atteindre ~92 % au bon moment. */
-    var PAS = surAccueil ? 130 : 70;
+    /* Le pas suit la duree : la barre doit atteindre ~92 % au bon moment. */
+    var PAS = surAccueil ? 110 : 55;
 
     var tic = setInterval(function () {
       v = Math.min(v + Math.random() * 9, 92);
@@ -96,10 +87,9 @@
       arreter();
     });
 
-    /* Filet de sécurité : si le chargement traîne, on ferme quand même. */
     setTimeout(function () {
       if (!charge) arreter();
-    }, DUREE_MINI + 1200);
+    }, DUREE_MINI + 1000);
   })();
 
   /* ----------------------------------------------------- EN-TÊTE/PROGRESS */
@@ -334,7 +324,7 @@
     WHATSAPP: '33637107719',
     TELEGRAM: '',
     EMAIL:    'contact@shoptavitrine.fr',
-    MESSAGE:  "Bonjour, je souhaite commander une prestation (montage vidéo ou site vitrine). Voici mon besoin : "
+    MESSAGE:  "Bonjour, je souhaite commander une prestation (montage vidéo, site vitrine ou boutique en ligne). Voici mon besoin : "
   };
 
   (function commander() {
