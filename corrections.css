@@ -5,34 +5,40 @@
    2. SYMBOLES EURO — le signe reste colle a son nombre
    3. LOGO DU PRECHARGEUR — icone-512.png
    4. LE NOM EN DEGRADE blanc -> var(--accent)
-   5. ANIMATION DU LOGO DU PRECHARGEUR
+   5. LOGO : TAILLE ET PLACE (l'animation est en JavaScript)
    6. GRILLE DES TARIFS A CINQ CARTES
-   7. BANDEAU DEFILANT — ORANGE FRANC RETABLI
+   7. BANDEAU DEFILANT — ORANGE FRANC
 
    ==========================================================================
-   5. ANIMATION DU LOGO — DEUX COMPORTEMENTS
+   5. ANIMATION DU LOGO — DÉPLACÉE EN JAVASCRIPT
    --------------------------------------------------------------------------
-   ACCUEIL : rotation puis zoom, 2,2 s. Le prechargeur dure 2,4 s.
-   AUTRES PAGES : zoom seul, 0,5 s. Le prechargeur dure 0,6 s.
-   Dans les deux cas l'animation finit AVANT la fermeture.
+   L'animation était déclarée ici, en CSS (@keyframes). Le code était
+   correct, mais le résultat ne l'était pas : le logo grandissait SANS
+   TOURNER.
 
-   ==========================================================================
-   7. BANDEAU DEFILANT — RETOUR A L'ORANGE FRANC
-   --------------------------------------------------------------------------
-   L'essai « adouci » est abandonne : le client prefere la version orange
-   pleine. On revient donc au degrade entre l'accent et l'accent secondaire,
-   en gardant UN element de la version adoucie : plus d'ombre portee sous
-   le bandeau. C'est elle qui « sautait » le plus aux yeux, pas la couleur.
+   Cause : sur un téléphone, un navigateur démarre une animation CSS sur une
+   image fraîchement chargée avec un temps de retard. Le zoom finissait par
+   se voir parce qu'il occupe la fin de l'animation ; la rotation, qui
+   occupe le début, était déjà passée. S'ajoute à cela le fait que l'élément
+   est touché par plusieurs feuilles de style (style.css puis
+   corrections.css) : le navigateur recalcule la mise en page avant de
+   lancer l'animation.
 
-   Le texte repasse en var(--on-accent) : sur un fond orange franc, c'est
-   le brun tres sombre prevu par la palette qui est le plus lisible.
-   Les etoiles repassent en blanc a 55 %.
+   L'animation se fait maintenant dans site.js, image par image, avec
+   requestAnimationFrame. La première image est posée dès le premier appel,
+   donc avant tout calcul de mise en page. Le mouvement démarre toujours.
 
-   Note sur le libelle : les elements du bandeau etaient separes par des
-   etoiles ; le client lit le premier segment « ...QUE EN LIGNE » suivi de
-   « 100 % EN LIGNE », c'est-a-dire « BOUTIQUE EN LIGNE ». Le segment
-   « Boutique en ligne » est donc bien present ; il a ete remplace par
-   « Boutiques en ligne » pour lever l'ambiguite de lecture a l'ecran.
+   ICI, on ne garde que la TAILLE et la PLACE du logo — l'aspect statique,
+   que le CSS fait très bien. Aucune animation n'est déclarée : si le
+   JavaScript ne charge pas, le logo s'affiche simplement immobile.
+
+   TAILLES
+     Accueil      : 120 px (104 px sur petit écran)
+     Autres pages : 96 px  (76 px sur petit écran)
+
+   DUREES, côté site.js
+     Accueil      : 2,0 s de mouvement dans un préchargeur de 2,4 s
+     Autres pages : 0,48 s de mouvement dans un préchargeur de 0,6 s
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -66,7 +72,8 @@
   white-space:nowrap;
 }
 
-/* ---- 3. Logo du prechargeur : taille de base, sur les cinq pages ---- */
+/* ---- 3. Logo du prechargeur : taille de base, sur les cinq pages ----
+   Aucune animation ici : elle est faite en JavaScript. */
 .preloader__logo-img{
   display:block;
   width:96px;
@@ -75,15 +82,7 @@
   border-radius:0;
   transform-origin:50% 50%;
   backface-visibility:hidden;
-  will-change:transform;
-  animation:stLogoZoom .5s cubic-bezier(.3,.7,.35,1) forwards;
-}
-
-@keyframes stLogoZoom{
-  0%{ transform:scale(.90); opacity:0; }
-  30%{ opacity:1; }
-  72%{ transform:scale(1.08); opacity:1; }
-  100%{ transform:scale(1.03); }
+  will-change:transform, opacity;
 }
 
 @media (max-width:520px){
@@ -94,20 +93,11 @@
   }
 }
 
-/* ---- 5. ACCUEIL : rotation puis zoom, 2,2 s ---- */
+/* ---- 5. ACCUEIL : logo plus grand ---- */
 .st-accueil .preloader__logo-img{
   width:120px;
   height:120px;
   margin-bottom:.5rem;
-  animation:stLogoEntree 2.2s cubic-bezier(.3,.7,.35,1) forwards;
-}
-
-@keyframes stLogoEntree{
-  0%{ transform:rotate(-30deg) scale(.80); opacity:0; }
-  10%{ opacity:1; }
-  55%{ transform:rotate(0deg) scale(1); opacity:1; }
-  80%{ transform:rotate(0deg) scale(1.22); }
-  100%{ transform:rotate(0deg) scale(1.14); }
 }
 
 @media (max-width:520px){
@@ -115,14 +105,6 @@
     width:104px;
     height:104px;
     margin-bottom:.4rem;
-  }
-}
-
-@media (prefers-reduced-motion:reduce){
-  .preloader__logo-img,
-  .st-accueil .preloader__logo-img{
-    animation:none;
-    transform:none;
   }
 }
 
