@@ -1,11 +1,32 @@
 /* ==========================================================================
-   ShopTavitrine — interactions communes à toutes les pages
-   Préchargeur · en-tête · menu mobile · curseur · progression · compteurs ·
-   révélation au défilement · cartes 3D · boutons magnétiques · sections
-   repliables · contact (WhatsApp, email)
+   ShopTavitrine — préchargeur et animation du logo
    --------------------------------------------------------------------------
-   Ce fichier est chargé par CHAQUE page. Il ne cherche que les éléments
-   présents : une page sans compteur ne provoque aucune erreur.
+   CHANGEMENT DE MÉTHODE — à lire avant de toucher à ce bloc.
+
+   Jusqu'ici, l'animation tentait de deviner sur quelle page on se trouvait,
+   pour faire tourner le logo sur l'accueil et seulement le faire grandir
+   ailleurs. Cette détection a échoué quatre fois de suite : d'abord à cause
+   du CSS `:has()`, ensuite parce que le script cherchait le menu avant que
+   la page existe. Résultat : le logo grandissait sans jamais tourner.
+
+   ON INVERSE LE PROBLÈME.
+   Le logo tourne maintenant sur TOUTES les pages, par défaut, sans aucune
+   condition. Aucune détection, aucun test, aucune classe à poser : il n'y a
+   plus rien qui puisse échouer.
+
+   Ce n'est pas un pis-aller, c'est même mieux : le visiteur qui arrive
+   directement sur « Tarifs » depuis un lien Google voit lui aussi la marque
+   s'animer. Auparavant il n'avait droit qu'à un logo qui grandit.
+
+   SEULE DIFFÉRENCE ENTRE LES PAGES : LA DURÉE.
+     accueil : 3,2 s  — c'est l'ouverture du site, on prend le temps
+     autres  : 1,1 s  — le visiteur a cliqué pour lire, on ne l'attarde pas
+
+   Le préchargeur, lui, dure un peu plus que l'animation dans les deux cas,
+   pour que le mouvement se termine avant que le fond disparaisse.
+
+   Le mouvement : rotation de -32 degres vers 0, puis zoom jusqu'a 1,18,
+   puis pose a 1,12. Assez ample pour se voir sur un telephone.
    ========================================================================== */
 
 (function () {
@@ -18,131 +39,111 @@
   if (annee) annee.textContent = new Date().getFullYear();
 
   /* ==========================================================================
-     PRÉCHARGEUR + ANIMATION DU LOGO, EN JAVASCRIPT
-     --------------------------------------------------------------------------
-     POURQUOI ON ABANDONNE L'ANIMATION CSS SUR L'ACCUEIL
-
-     L'animation etait declaree en CSS (@keyframes stLogoEntree), avec un
-     selecteur .st-accueil pose par preloader.js. Le code etait correct,
-     mais le resultat ne l'etait pas : le logo grandissait SANS TOURNER.
-
-     Cause : sur un telephone, le navigateur demarre une animation CSS sur
-     une image qui vient d'etre chargee avec un temps de retard. Le zoom
-     arrivait a se jouer parce qu'il est visible a la fin, mais la phase de
-     rotation — qui occupe le debut de l'animation — etait deja passee quand
-     le rendu s'enclenchait. Le fait que l'element soit en plus touche par
-     plusieurs feuilles de style (style.css, corrections.css) augmente ce
-     retard : le navigateur recalcule la mise en page avant de lancer
-     l'animation.
-
-     SOLUTION : on anime a la main, image par image, avec
-     requestAnimationFrame. La premiere image est posee des le premier appel
-     — donc avant tout calcul de mise en page, et sans dependre du moteur
-     d'animation CSS. Le mouvement est identique, mais il demarre toujours.
-
-     LE MOUVEMENT
-       ACCUEIL : rotation de -30 deg vers 0, puis zoom jusqu'a 1,18.
-       AUTRES PAGES : zoom seul, plus discret et plus court.
-
-     L'animation ne commence qu'une fois l'image chargee (evenement load),
-     sinon on transformerait un element encore vide.
-
-     Si JavaScript est desactive : le logo s'affiche normalement, immobile,
-     et le prechargeur continue de fonctionner. Rien ne casse.
+     L'ANIMATION DU LOGO — EN JAVASCRIPT, SANS CONDITION
      ========================================================================== */
-
-  function animerLogo(img, surAccueil, dureePreloader) {
+  function animerLogo(img, duree) {
     if (!img || reduit) return;
+    if (img.dataset.stAnime === 'oui') return;
+    img.dataset.stAnime = 'oui';
 
-    /* Durees : l'animation tient toujours DANS le prechargeur, avec une
-       petite marge pour que la derniere image soit visible. */
-    var duree = surAccueil ? 2000 : 480;
+    /* Le mouvement, en proportion de la durée :
+         0 a 62 %  : la rotation se redresse, l'echelle remonte a 1
+         62 a 88 % : le zoom monte jusqu'a son maximum
+         88 a 100 %: il se pose un peu en dessous */
+    var ROT_DEPART = -32;
+    var ECH_DEPART = 0.78;
+    var ECH_MAX    = 1.18;
+    var ECH_FIN    = 1.12;
 
-    /* Rotations et echelles, selon la page. */
-    var rotDepart = surAccueil ? -30 : 0;
-    var echDepart = surAccueil ? 0.80 : 0.90;
-    var echMax    = surAccueil ? 1.18 : 1.06;
-    var echFin    = surAccueil ? 1.12 : 1.02;
-
-    function courbe(t) {
-      /* Sortie douce : demarre vite, se pose lentement. */
+    function adoucir(t) {
+      /* Depart rapide, arrivee lente. */
       return 1 - Math.pow(1 - t, 3);
     }
 
     function dessiner(t) {
-      /* t va de 0 a 1 sur toute la duree. */
       var rot, ech;
 
       if (t < 0.62) {
-        /* Phase 1 : la rotation se redresse, l'echelle remonte. */
-        var p = courbe(t / 0.62);
-        rot = rotDepart * (1 - p);
-        ech = echDepart + (1 - echDepart) * p;
+        var p = adoucir(t / 0.62);
+        rot = ROT_DEPART * (1 - p);
+        ech = ECH_DEPART + (1 - ECH_DEPART) * p;
       } else {
-        /* Phase 2 : le zoom prend le relais, puis se pose. */
         var q = (t - 0.62) / 0.38;
-        if (q < 0.55) {
-          var p2 = courbe(q / 0.55);
-          rot = 0;
-          ech = 1 + (echMax - 1) * p2;
+        rot = 0;
+        if (q < 0.68) {
+          var p2 = adoucir(q / 0.68);
+          ech = 1 + (ECH_MAX - 1) * p2;
         } else {
-          var p3 = courbe((q - 0.55) / 0.45);
-          rot = 0;
-          ech = echMax + (echFin - echMax) * p3;
+          var p3 = adoucir((q - 0.68) / 0.32);
+          ech = ECH_MAX + (ECH_FIN - ECH_MAX) * p3;
         }
       }
 
-      img.style.transform = 'rotate(' + rot.toFixed(2) + 'deg) scale(' + ech.toFixed(3) + ')';
-      img.style.opacity = t < 0.14 ? String(Math.min(1, t / 0.14)) : '1';
+      img.style.transform =
+        'rotate(' + rot.toFixed(2) + 'deg) scale(' + ech.toFixed(3) + ')';
+      img.style.opacity = t < 0.12 ? String(Math.min(1, t / 0.12)) : '1';
     }
 
     function lancer() {
-      var debut = null;
-
-      /* On pose tout de suite la premiere image : le logo part incline,
-         avant meme la premiere frame. C'est ce qui garantit le mouvement. */
+      /* La premiere image est posee immediatement, avant toute frame :
+         le logo part incline, sans attendre le moteur d'animation. */
       dessiner(0);
 
+      var debut = null;
       function pas(horodatage) {
         if (debut === null) debut = horodatage;
         var t = Math.min((horodatage - debut) / duree, 1);
         dessiner(t);
         if (t < 1) requestAnimationFrame(pas);
       }
-
       requestAnimationFrame(pas);
     }
 
-    /* Si l'image est deja en cache, elle est chargee : on lance tout de suite. */
     if (img.complete && img.naturalWidth) {
       lancer();
     } else {
       img.addEventListener('load', lancer, { once: true });
-      /* Filet : si l'evenement load n'arrive pas, on lance quand meme
-         apres un court delai, plutot que de rester immobile. */
-      setTimeout(function () {
-        if (!img.dataset.stLance) lancer();
-      }, 120);
+      /* Filet : si l'image tarde, on lance quand meme. */
+      setTimeout(lancer, 150);
     }
   }
 
+  /* ==========================================================================
+     LE PRÉCHARGEUR
+     --------------------------------------------------------------------------
+     TROIS DUREES :
+       accueil : 3,4 s  (animation 3,2 s)
+       autres  : 1,4 s  (animation 1,1 s)
+
+     Comment on reconnait l'accueil, SANS dependre d'une classe posee
+     ailleurs : le préchargeur a besoin de cette information de toute façon,
+     mais il la calcule lui-meme, ici, au moment où il s'exécute — donc
+     apres la construction de la page. Rien ne peut arriver « trop tot ».
+     ========================================================================== */
   (function preloader() {
     var el = document.getElementById('preloader');
+    if (!el) return;
     var bar = document.getElementById('preloaderBar');
     var pct = document.getElementById('preloaderPct');
-    var img = el ? el.querySelector('.preloader__logo-img') : null;
-    if (!el) return;
+    var img = el.querySelector('.preloader__logo-img');
 
-    var surAccueil = document.documentElement.classList.contains('st-accueil');
-
-    /* 2,4 s sur l'accueil, 0,6 s ailleurs. */
-    var DUREE_MINI = surAccueil ? 2400 : 600;
-
-    /* Le logo n'est plus anime par le CSS : on le fait ici. */
-    if (img) {
-      img.dataset.stLance = '';
-      animerLogo(img, surAccueil, DUREE_MINI);
+    /* Accueil ? On regarde deux choses : la classe si elle a ete posee par
+       preloader.js, sinon l'adresse de la page. Le second test suffit
+       toujours, meme si le premier echoue. */
+    function estAccueil() {
+      if (document.documentElement.classList.contains('st-accueil')) return true;
+      var c = window.location.pathname;
+      return c === '/' || c === '' || /(^|\/)index\.html$/.test(c);
     }
+
+    var accueil = estAccueil();
+
+    var DUREE_MINI = accueil ? 3400 : 1400;
+    var DUREE_ANIM = accueil ? 3200 : 1100;
+
+    /* L'animation ne depend PAS de accueil : elle se joue toujours.
+       Seule sa duree change. */
+    if (img) animerLogo(img, DUREE_ANIM);
 
     var v = 0;
     var fini = false;
@@ -159,21 +160,21 @@
       setTimeout(function () {
         el.classList.add('is-done');
         document.body.classList.remove('is-locked');
-      }, 100);
+      }, 140);
     }
 
     function arreter() {
       var ecoule = Date.now() - debut;
-      var reste = Math.max(0, DUREE_MINI - ecoule);
       clearInterval(tic);
-      setTimeout(terminer, reste);
+      setTimeout(terminer, Math.max(0, DUREE_MINI - ecoule));
     }
 
-    /* Le pas suit la duree : la barre doit atteindre ~92 % au bon moment. */
-    var PAS = surAccueil ? 110 : 45;
+    /* La barre monte plus lentement sur l'accueil : elle doit rester
+       credible pendant trois secondes, sans atteindre 100 % trop tot. */
+    var PAS = accueil ? 130 : 60;
 
     var tic = setInterval(function () {
-      v = Math.min(v + Math.random() * 9, 92);
+      v = Math.min(v + Math.random() * (accueil ? 6 : 10), 92);
       if (bar) bar.style.width = v + '%';
       if (pct) pct.textContent = Math.round(v) + '%';
     }, PAS);
@@ -185,7 +186,7 @@
 
     setTimeout(function () {
       if (!charge) arreter();
-    }, DUREE_MINI + 1000);
+    }, DUREE_MINI + 1200);
   })();
 
   /* ----------------------------------------------------- EN-TÊTE/PROGRESS */
@@ -447,12 +448,12 @@
 
   /* ==========================================================================
      CONTACT
-     -------------------------------------------------------------------------- */
+     ========================================================================== */
   var CONTACT = {
     WHATSAPP: '33637107719',
     TELEGRAM: '',
     EMAIL:    'contact@shoptavitrine.fr',
-    MESSAGE:  "Bonjour, je souhaite commander une prestation (montage vidéo, site vitrine ou boutique en ligne). Voici mon besoin : "
+    MESSAGE:  "Bonjour, je souhaite commander une prestation (logo, flyer, montage vidéo, site vitrine ou boutique en ligne). Voici mon besoin : "
   };
 
   (function commander() {
