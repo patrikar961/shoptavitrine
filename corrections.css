@@ -1,22 +1,27 @@
 /* ==========================================================================
-   ShopTavitrine — petites corrections typographiques
+   ShopTavitrine — petites corrections typographiques et logo du prechargeur
    --------------------------------------------------------------------------
-   Deux defauts corriges ici, tous les deux sur les pages Accueil et Services.
 
    1. LES NUMEROS D'ACCROCHE (01, 02, 03, 04)
       Sur la page d'accueil, ces numeros utilisent la classe .apex__num, qui
       n'avait pas ete traitee lors de la correction des pastilles de services.
       En Syne, a graisse 800, les chiffres se collent et se coupent en deux :
-      le 03 etait illisible sur iPhone. On passe donc ces numeros en Inter,
-      comme les autres, sans changer leur apparence generale.
+      le 03 etait illisible sur iPhone. On passe donc ces numeros en Inter.
 
    2. LES SYMBOLES EURO DETACHES DE LEUR NOMBRE
       Depuis que le signe euro est affiche dans Inter (et non plus dans Syne,
       qui le dessinait mal), le navigateur le traite comme un mot a part et
       peut le renvoyer seul a la ligne suivante. Resultat : « 190 » en fin de
-      ligne, et « € » tout seul en dessous.
-      La regle ci-dessous empeche cette coupure : le nombre et son symbole
-      restent toujours ensemble.
+      ligne, et « € » tout seul en dessous. Les regles ci-dessous empechent
+      cette coupure.
+
+   3. LE LOGO DANS LE PRECHARGEUR
+      Le prechargeur affiche maintenant le logo au-dessus du nom. Il utilise
+      icone-180.png, le logo carre sur fond sombre arrondi : le carre se fond
+      dans le prechargeur, dont le fond est deja sombre, et seul le dessin
+      orange ressort.
+      Dimension : 72 px, reduit a 60 px sur telephone pour ne pas ecraser
+      le nom.
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -28,8 +33,6 @@
 }
 
 /* ---- 2. Le prix ne se coupe plus avant son symbole ---- */
-/* On lie le nombre et le symbole euro par un espace insecable, via la mise
-   en forme : le navigateur ne peut plus les separer. */
 .price__amount,
 .fiche__prix-montant,
 .tbl td:last-child,
@@ -42,9 +45,6 @@
   word-break:normal;
   overflow-wrap:break-word;
 }
-
-/* Sur les listes de la page d'accueil et des cartes de prix, on garde le
-   nombre et le symbole colles en traitant l'ensemble comme un bloc. */
 .apex__body small{
   text-wrap:pretty;
 }
@@ -53,4 +53,27 @@
 .price__euro,
 .fiche__prix-euro{
   white-space:nowrap;
+}
+
+/* ---- 3. Logo du prechargeur ---- */
+.preloader__logo-img{
+  display:block;
+  width:72px;
+  height:72px;
+  margin:0 auto 1rem;
+  border-radius:18px;
+  animation:stLogoPouls 2.2s ease-in-out infinite;
+}
+
+@keyframes stLogoPouls{
+  0%,100%{transform:scale(1);   opacity:1;}
+  50%    {transform:scale(1.04); opacity:.88;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .preloader__logo-img{animation:none;}
+}
+
+@media (max-width:520px){
+  .preloader__logo-img{width:60px;height:60px;margin-bottom:.85rem;border-radius:15px;}
 }
