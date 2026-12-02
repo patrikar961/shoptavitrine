@@ -1,159 +1,151 @@
 /* ==========================================================================
    ShopTavitrine — feuille de style de la page Méthode
    --------------------------------------------------------------------------
-   Cette page avait deux problèmes :
+   1. LES ÉTAPES EN GRILLE
+      L'ancienne présentation était une liste verticale : les gros chiffres
+      restaient orphelins à gauche, détachés du texte, et la lecture était
+      longue sur grand écran.
 
-   1. LE BOUTON « AFFICHER / MASQUER LES QUESTIONS » NE MARCHAIT PAS
-      La cause etait dans site.js, pas ici. Le script cherchait la zone a
-      replier avec section.querySelector('[data-zone-repli]') : il fallait
-      donc que le bouton et sa zone soient DANS LA MEME <section>.
+      Maintenant c'est une GRILLE : deux colonnes à partir de 900 px, une
+      seule en dessous. Chaque étape est une carte autonome avec son numéro
+      dans une pastille, un titre et un texte.
 
-      Apres la suppression du bloc « Commander », la structure de la page a
-      change et la zone n'etait plus dans la meme section que le bouton.
-      Le script ne trouvait rien, sortait proprement (return), et le clic
-      n'avait aucun effet. Aucune erreur en console : juste un bouton mort.
+      Sur grand écran : 3 colonnes, ce qui place les six étapes sur deux
+      rangées régulières, sans carte orpheline.
+      Sur tablette    : 2 colonnes.
+      Sur téléphone   : 1 colonne.
 
-      Correction dans site.js : le script cherche maintenant la zone par son
-      id (le bouton la designe via aria-controls), et se rabat sur la
-      section seulement si cet id manque. Le clic fonctionne desormais
-      quelle que soit l'organisation de la page.
+   2. LE BOUTON DE REPLI DE LA FAQ
+      Il ne marchait pas. La cause était dans site.js, pas ici : le script
+      cherchait la zone à replier dans la MÊME <section> que le bouton.
+      Après la suppression du bloc « Commander », le bouton et sa zone se
+      sont retrouvés dans deux sections différentes — le script ne trouvait
+      rien et sortait sans erreur.
 
-   2. LE STYLE DES ETAPES
-      L'ancienne liste numerotee laissait les gros chiffres orphelins a
-      gauche, detaches du texte, et chaque etape etait separee par un simple
-      filet gris. Sur telephone, le chiffre se retrouvait au-dessus du titre
-      sans lien visuel avec lui.
+      Corrigé dans site.js : la zone est maintenant trouvée par son id,
+      désigné par le bouton via aria-controls.
 
-      La nouvelle presentation :
-        - le numero est pose dans une pastille ronde, alignee sur le titre
-        - chaque etape est une carte, avec un fond legerement plus clair
-        - une ligne verticale relie les pastilles, pour lire le deroule comme
-          une progression et non comme une liste
-        - la mention (duree, delai) est posee dans une petite pastille
-          discrete, plutot qu'en majuscules isolees
-
-      Sur telephone, la pastille reste a gauche et le texte prend la place
-      restante : rien ne se chevauche, aucune marge perdue.
+      Ici, on habille simplement le bouton : pastille arrondie, état ouvert
+      et fermé lisible, flèche qui pivote.
    ========================================================================== */
 
-/* ---------------------------------------------------------- LES ÉTAPES */
+/* ======================================================== LES ÉTAPES */
 .etapes{
   list-style:none;
   margin:0;
   padding:0;
-  position:relative;
-  max-width:820px;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:1.2rem;
+  counter-reset:etape;
 }
 
-/* Ligne verticale continue, derriere les pastilles. */
-.etapes::before{
-  content:"";
-  position:absolute;
-  left:17px;
-  top:18px;
-  bottom:18px;
-  width:2px;
-  background:linear-gradient(
-    to bottom,
-    var(--accent) 0%,
-    color-mix(in srgb, var(--accent) 35%, transparent) 100%
-  );
-  border-radius:2px;
-  opacity:.45;
-}
-
+/* La carte d'une étape. */
 .etape{
   position:relative;
-  display:grid;
-  grid-template-columns:36px 1fr;
-  gap:1.1rem;
-  padding:1.35rem 1.5rem 1.35rem 0;
-  border-bottom:1px solid var(--line);
-}
-
-.etape:last-child{
-  border-bottom:0;
-  padding-bottom:.4rem;
-}
-
-/* Pastille du numero. */
-.etape__num{
-  position:relative;
-  z-index:1;
   display:flex;
+  flex-direction:column;
+  gap:.75rem;
+  padding:1.4rem 1.4rem 1.5rem;
+  background:var(--tint);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  height:100%;
+  transition:border-color .25s ease, transform .25s ease;
+}
+
+.etape:hover{
+  border-color:var(--accent);
+  transform:translateY(-3px);
+}
+
+/* Pastille du numéro, en haut de la carte. */
+.etape__num{
+  display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:36px;
-  height:36px;
+  width:38px;
+  height:38px;
   border-radius:50%;
   background:var(--bg);
   border:1.5px solid var(--accent);
   color:var(--accent);
   font-family:'Inter',system-ui,sans-serif;
   font-weight:700;
-  font-size:.95rem;
+  font-size:1rem;
   line-height:1;
+  flex-shrink:0;
+}
+
+.etape__corps{
+  display:flex;
+  flex-direction:column;
+  gap:.55rem;
+  flex:1;
 }
 
 .etape__corps h3{
-  margin:.15rem 0 .5rem;
-  font-size:1.12rem;
+  margin:0;
+  font-size:1.08rem;
   line-height:1.3;
 }
 
 .etape__corps p{
-  margin:0 0 .7rem;
+  margin:0;
   color:var(--muted);
-  font-size:.96rem;
-  line-height:1.65;
+  font-size:.94rem;
+  line-height:1.62;
 }
 
-/* La mention (duree, delai) : petite, discrete, mais lisible. */
+/* La mention (durée, délai) : posée en bas de carte, alignée. */
 .etape__meta{
-  display:inline-block;
-  padding:.28rem .7rem;
+  align-self:flex-start;
+  margin-top:auto;
+  padding:.3rem .75rem;
   border-radius:999px;
-  background:var(--tint);
+  background:var(--bg);
+  border:1px solid var(--line);
   color:var(--accent);
   font-family:'Inter',system-ui,sans-serif;
-  font-size:.78rem;
+  font-size:.76rem;
   font-weight:600;
-  letter-spacing:.01em;
 }
 
-/* ---------------------------------------------------------- SUR MOBILE */
-@media (max-width:520px){
-  .etapes::before{
-    left:14px;
-    top:14px;
-    bottom:14px;
+/* ------------------------------------------------ ADAPTATION ÉCRANS */
+
+/* Deux colonnes sur tablette : six étapes font trois rangées pleines. */
+@media (max-width:1100px){
+  .etapes{
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:1rem;
+  }
+}
+
+/* Une seule colonne sur téléphone. */
+@media (max-width:620px){
+  .etapes{
+    grid-template-columns:1fr;
+    gap:.85rem;
   }
   .etape{
-    grid-template-columns:30px 1fr;
-    gap:.9rem;
-    padding:1.1rem 0 1.1rem 0;
+    padding:1.15rem 1.15rem 1.25rem;
   }
   .etape__num{
-    width:30px;
-    height:30px;
-    font-size:.85rem;
+    width:32px;
+    height:32px;
+    font-size:.9rem;
   }
-  .etape__corps h3{
-    font-size:1.04rem;
-  }
-  .etape__corps p{
-    font-size:.92rem;
-  }
+  .etape__corps h3{font-size:1.02rem;}
+  .etape__corps p{font-size:.91rem;}
 }
 
-/* -------------------------------------------- BOUTON DE REPLI (FAQ) */
-/* Le bouton gagne un etat visuel clair, ouvert ou ferme. */
+/* ============================================ BOUTON DE REPLI (FAQ) */
 .repli{
   display:inline-flex;
   align-items:center;
   gap:.6rem;
   margin:0 0 1.4rem;
-  padding:.7rem 1.2rem;
+  padding:.7rem 1.25rem;
   border:1px solid var(--accent);
   border-radius:999px;
   background:transparent;
@@ -162,10 +154,11 @@
   font-size:.9rem;
   font-weight:600;
   cursor:pointer;
-  transition:background .2s ease, color .2s ease;
+  transition:background .2s ease;
 }
 
-.repli:hover{
+.repli:hover,
+.repli:focus-visible{
   background:var(--tint);
 }
 
@@ -174,17 +167,16 @@
   transition:transform .25s ease;
 }
 
-/* Fleche retournee quand la section est repliee. */
+/* Flèche retournée quand la section est repliée. */
 .repli.is-ferme .repli__chev{
   transform:rotate(-90deg);
 }
 
-/* Zone repliee. */
+/* La zone repliée disparaît. */
 [data-zone-repli].is-ferme{
   display:none;
 }
 
-/* La zone garde un rythme propre quand elle est ouverte. */
 .faq{
   display:grid;
   gap:.85rem;
@@ -197,9 +189,7 @@
   }
 }
 
-/* --------------------------------- CORRECTION D'UN DETAIL SUR LES CARTES */
-/* Sur les cartes de contact, l'icone etait posee en bloc au-dessus du titre
-   sur certains telephones. On force l'alignement en ligne. */
+/* ============================== AJUSTEMENT DES CARTES DE CONTACT */
 .contact__icon{
   display:inline-block;
   margin-right:.5rem;
