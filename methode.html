@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="services.css">
 <link rel="stylesheet" href="corrections.css">
+<link rel="stylesheet" href="methode.css">
 <link rel="icon" type="image/png" sizes="32x32" href="icone-32.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icone-180.png">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -106,56 +107,59 @@
 <section class="section">
   <div class="section__head reveal">
     <span class="eyebrow">Déroulé</span>
-    <h2>Les étapes, <em>sans surprise</em></h2>
+    <h2>Six étapes, <em>sans surprise</em></h2>
+    <p class="section__lead">
+      De votre premier message à la livraison finale. Rien d'implicite, rien de caché.
+    </p>
   </div>
 
-  <ol class="timeline">
-    <li class="timeline__step reveal">
-      <span class="timeline__num">1</span>
-      <div>
+  <ol class="etapes">
+    <li class="etape reveal">
+      <span class="etape__num">1</span>
+      <div class="etape__corps">
         <h3>Vous décrivez le besoin</h3>
         <p>Un message, un appel ou une visio de cinq minutes. Vous expliquez l'objectif : qui vous ciblez, ce que vous voulez montrer, ce que vous avez déjà sous la main.</p>
-        <p class="timeline__meta">Durée : 5 à 15 minutes</p>
+        <span class="etape__meta">5 à 15 minutes</span>
       </div>
     </li>
-    <li class="timeline__step reveal">
-      <span class="timeline__num">2</span>
-      <div>
+    <li class="etape reveal">
+      <span class="etape__num">2</span>
+      <div class="etape__corps">
         <h3>Le tarif et la date sont fixés</h3>
-        <p>Un prix ferme et une date de livraison ferme, sous 24 h. Si votre besoin est plus simple que prévu, nous vous proposons la formule la moins chère.</p>
-        <p class="timeline__meta">Réponse : sous 24 h</p>
+        <p>Un prix ferme et une date de livraison ferme, sous 24 h. Si votre besoin est plus simple que prévu, nous vous proposons la formule la moins chère — même si elle nous rapporte moins.</p>
+        <span class="etape__meta">Réponse sous 24 h</span>
       </div>
     </li>
-    <li class="timeline__step reveal">
-      <span class="timeline__num">3</span>
-      <div>
+    <li class="etape reveal">
+      <span class="etape__num">3</span>
+      <div class="etape__corps">
         <h3>Vous réglez la moitié</h3>
         <p>50 % à la commande pour lancer le travail, 50 % à la livraison quand vous êtes satisfait. Rien ne démarre avant votre accord.</p>
-        <p class="timeline__meta">Virement ou solution au choix</p>
+        <span class="etape__meta">Virement ou solution au choix</span>
       </div>
     </li>
-    <li class="timeline__step reveal">
-      <span class="timeline__num">4</span>
-      <div>
+    <li class="etape reveal">
+      <span class="etape__num">4</span>
+      <div class="etape__corps">
         <h3>Vous envoyez vos fichiers</h3>
-        <p>Vidéos brutes, photos, textes, logo. Par WhatsApp, Telegram, Drive ou WeTransfer. Aucune compétence technique requise.</p>
-        <p class="timeline__meta">Formats : MP4, MOV, JPG, PNG, PDF</p>
+        <p>Vidéos brutes, photos, textes, logo. Par WhatsApp, Telegram, Drive ou WeTransfer. Aucune compétence technique requise : si vous savez envoyer une photo, vous savez faire ça.</p>
+        <span class="etape__meta">MP4, MOV, JPG, PNG, PDF</span>
       </div>
     </li>
-    <li class="timeline__step reveal">
-      <span class="timeline__num">5</span>
-      <div>
+    <li class="etape reveal">
+      <span class="etape__num">5</span>
+      <div class="etape__corps">
         <h3>Nous produisons et nous livrons</h3>
-        <p>Vous recevez la première version par lien de téléchargement. 48 h pour une vidéo, 3 à 5 jours pour un site.</p>
-        <p class="timeline__meta">Livraison : lien privé, fichiers prêts à publier</p>
+        <p>Vous recevez la première version par lien privé. 48 h pour une vidéo, 3 à 5 jours pour un site, 3 à 6 semaines pour une boutique.</p>
+        <span class="etape__meta">Fichiers prêts à publier</span>
       </div>
     </li>
-    <li class="timeline__step reveal">
-      <span class="timeline__num">6</span>
-      <div>
+    <li class="etape reveal">
+      <span class="etape__num">6</span>
+      <div class="etape__corps">
         <h3>Un aller-retour de corrections</h3>
         <p>Vous listez ce qui doit changer. Le premier tour est inclus, sans supplément.</p>
-        <p class="timeline__meta">Inclus dans le prix</p>
+        <span class="etape__meta">Inclus dans le prix</span>
       </div>
     </li>
   </ol>
@@ -176,7 +180,7 @@
       <span class="contact__icon" aria-hidden="true">◉</span>
       <strong>WhatsApp</strong>
       <span class="contact__val">Le plus rapide</span>
-      <small>Réponse en général dans l'heure, entre 9 h et 21 h. Idéal pour envoyer vos fichiers directement depuis le téléphone. C'est aussi par là que vous passez commande : on convient du besoin, du tarif et de la date.</small>
+      <small>Réponse en général dans l'heure, entre 9 h et 21 h. Idéal pour envoyer vos fichiers directement depuis le téléphone. C'est aussi par là que vous passez commande : on convient ensemble du besoin, du tarif et de la date.</small>
       <a href="#" class="contact__link" id="contactWhatsapp">Écrire sur WhatsApp</a>
     </li>
 
@@ -199,23 +203,22 @@
   <p class="contact__note reveal">
     Aucun paiement en ligne : on convient du besoin et du tarif, ensuite vous recevez
     les instructions de règlement. Aucune donnée n'est enregistrée par ce site — vos
-    coordonnées ne servent qu'à vous répondre. Détail dans les
-    <a href="mentions.html">mentions légales</a>.
+    coordonnées ne servent qu'à vous répondre.
   </p>
 </section>
 
-<section class="section">
+<section class="section" id="faq">
   <div class="section__head reveal">
     <span class="eyebrow">Questions fréquentes</span>
     <h2>Ce qu'on nous demande <em>le plus souvent</em></h2>
   </div>
 
-  <button class="repli" type="button" data-repli>
-    <span class="repli__txt">Masquer les questions fréquentes</span>
+  <button class="repli" type="button" data-repli aria-expanded="true" aria-controls="faqZone">
+    <span class="repli__txt">Masquer les questions</span>
     <span class="repli__chev" aria-hidden="true">⌄</span>
   </button>
 
-  <div class="faq" data-zone-repli>
+  <div class="faq" id="faqZone" data-zone-repli>
     <details class="faq__item reveal">
       <summary>Je ne sais pas filmer. C'est un problème ?</summary>
       <p>Non. Nous travaillons régulièrement avec des clients qui filment au téléphone, à la main, sans matériel. Nous vous donnons deux ou trois consignes simples, et le montage rattrape le reste.</p>
@@ -229,12 +232,12 @@
       <p>L'aller-retour de corrections sert exactement à ça. On ajuste sur la première version, pas après. Le solde n'est réglé qu'à la livraison finale, quand vous validez.</p>
     </details>
     <details class="faq__item reveal">
-      <summary>Vous travaillez partout ?</summary>
-      <p>Oui, et uniquement en ligne. Aucun déplacement n'est nécessaire, ni pour vous ni pour nous. Toute la relation se fait par message, mail ou visio.</p>
-    </details>
-    <details class="faq__item reveal">
       <summary>Je peux changer les textes de mon site plus tard ?</summary>
       <p>Oui. Les sites que nous produisons sont des fichiers simples que vous possédez. Soit vous nous demandez la modification, soit vous la faites vous-même — nous fournissons une note d'explication. Aucun abonnement nécessaire.</p>
+    </details>
+    <details class="faq__item reveal">
+      <summary>Vous travaillez partout ?</summary>
+      <p>Oui, et uniquement en ligne. Aucun déplacement n'est nécessaire, ni pour vous ni pour nous. Toute la relation se fait par message, mail ou visio.</p>
     </details>
     <details class="faq__item reveal">
       <summary>Mes vidéos restent confidentielles ?</summary>
