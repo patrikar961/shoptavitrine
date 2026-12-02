@@ -7,39 +7,32 @@
    4. LE NOM EN DEGRADE blanc -> var(--accent)
    5. ANIMATION DU LOGO DU PRECHARGEUR
    6. GRILLE DES TARIFS A CINQ CARTES
-   7. BANDEAU DEFILANT ADOUCI
+   7. BANDEAU DEFILANT — ORANGE FRANC RETABLI
 
    ==========================================================================
    5. ANIMATION DU LOGO — DEUX COMPORTEMENTS
    --------------------------------------------------------------------------
-   ACCUEIL : rotation puis zoom, 2,2 s. Le prechargeur dure 2,4 s :
-     l'animation finit donc 0,2 s AVANT la fermeture. On la voit en entier.
-
-   AUTRES PAGES : zoom seul, 0,5 s. Le prechargeur dure 0,6 s :
-     l'animation finit la aussi avant la fermeture.
-
-     Elle durait 1 s pour un prechargeur de 0,6 s : elle etait coupee aux
-     trois quarts, le zoom final ne se voyait jamais. A 0,5 s, tout le
-     mouvement tient dans le temps disponible — c'est le but : un fondu
-     court mais COMPLET, pas un mouvement tronque.
-
-     Les proportions du mouvement sont conservees, simplement compressees :
-     apparition a l'echelle 0,90, montee jusqu'a 1,08, puis pose a 1,03.
-     Une amplitude plus faible que sur l'accueil, parce qu'en une demi-
-     seconde un gros zoom devient un sursaut desagreable.
-
-   COMMENT ON DISTINGUE LES DEUX CAS, SANS :has()
-     preloader.js pose la classe .st-accueil sur <html> quand on est sur
-     l'accueil. Deux selecteurs simples, reconnus partout :
-       .st-accueil .preloader__logo-img -> rotation + zoom
-       .preloader__logo-img             -> zoom seul (defaut)
+   ACCUEIL : rotation puis zoom, 2,2 s. Le prechargeur dure 2,4 s.
+   AUTRES PAGES : zoom seul, 0,5 s. Le prechargeur dure 0,6 s.
+   Dans les deux cas l'animation finit AVANT la fermeture.
 
    ==========================================================================
-   7. BANDEAU DEFILANT ADOUCI
+   7. BANDEAU DEFILANT — RETOUR A L'ORANGE FRANC
    --------------------------------------------------------------------------
-   Le degrade melange chaque extremite avec la couleur de fond : la teinte
-   reste, la luminosite baisse. Le texte repasse en clair, les etoiles
-   prennent var(--accent-2). Le tout suit la couleur d'accent choisie.
+   L'essai « adouci » est abandonne : le client prefere la version orange
+   pleine. On revient donc au degrade entre l'accent et l'accent secondaire,
+   en gardant UN element de la version adoucie : plus d'ombre portee sous
+   le bandeau. C'est elle qui « sautait » le plus aux yeux, pas la couleur.
+
+   Le texte repasse en var(--on-accent) : sur un fond orange franc, c'est
+   le brun tres sombre prevu par la palette qui est le plus lisible.
+   Les etoiles repassent en blanc a 55 %.
+
+   Note sur le libelle : les elements du bandeau etaient separes par des
+   etoiles ; le client lit le premier segment « ...QUE EN LIGNE » suivi de
+   « 100 % EN LIGNE », c'est-a-dire « BOUTIQUE EN LIGNE ». Le segment
+   « Boutique en ligne » est donc bien present ; il a ete remplace par
+   « Boutiques en ligne » pour lever l'ambiguite de lecture a l'ecran.
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -83,7 +76,6 @@
   transform-origin:50% 50%;
   backface-visibility:hidden;
   will-change:transform;
-  /* 0,5 s : tient entierement dans le prechargeur de 0,6 s. */
   animation:stLogoZoom .5s cubic-bezier(.3,.7,.35,1) forwards;
 }
 
@@ -217,19 +209,14 @@
 }
 
 /* ==========================================================================
-   7. BANDEAU DEFILANT — VERSION ADOUCIE
+   7. BANDEAU DEFILANT — ORANGE FRANC
    ========================================================================== */
 .marquee{
   border-top:0;
   border-bottom:0;
-  background:linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--accent) 60%, var(--bg)) 0%,
-    color-mix(in srgb, var(--accent) 76%, var(--bg)) 48%,
-    color-mix(in srgb, var(--accent-2) 70%, var(--bg)) 100%
-  );
+  background:linear-gradient(100deg,var(--accent) 0%,var(--accent-2) 100%);
   overflow:hidden;
-  padding:1.1rem 0;
+  padding:1.15rem 0;
   box-shadow:none;
 }
 
@@ -246,12 +233,12 @@
   font-size:.95rem;
   letter-spacing:.06em;
   text-transform:uppercase;
-  color:var(--text);
+  color:var(--on-accent);
   white-space:nowrap;
 }
 
 .marquee__track span:nth-child(even){
-  color:var(--accent-2);
+  color:rgba(255,255,255,.55);
 }
 
 @keyframes marquee{
