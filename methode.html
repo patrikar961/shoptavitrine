@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="sombre" data-accent="orange">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Méthode &amp; commande — Comment ça se passe | ShopTavitrine</title>
 <meta name="description" content="Du premier message à la livraison : déroulé d'une commande, délais, paiement et corrections. Contact par WhatsApp ou email.">
 <link rel="stylesheet" href="fonts.css">
@@ -14,6 +14,16 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0a0a0d">
+
+<!-- Application installee : balises qui font disparaitre la barre du navigateur.
+     Sur iPhone et iPad, iOS n'utilise PAS le manifeste pour cela : il exige ces
+     trois meta. Sans elles, le site s'ouvre dans Safari avec ses barres. -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ShopTavitrine">
+<meta name="application-name" content="ShopTavitrine">
+<meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ShopTavitrine">
 <meta property="og:title" content="Méthode &amp; commande | ShopTavitrine">
@@ -33,8 +43,8 @@
 
 <div class="preloader" id="preloader">
   <div class="preloader__inner">
-    <img class="preloader__logo-img" src="logo-512.png" alt="" width="96" height="96">
-    <span class="preloader__logo">ShopTavitrine</span>
+    <img class="preloader__logo-img" src="icone-512.png" alt="" width="96" height="96">
+    <span class="preloader__nom"><span>ShopTavitrine</span></span>
     <div class="preloader__bar"><span id="preloaderBar"></span></div>
     <span class="preloader__pct" id="preloaderPct">0%</span>
   </div>
