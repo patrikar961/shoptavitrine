@@ -1,10 +1,13 @@
 /* ==========================================================================
    ShopTavitrine — préchargeur : détection de l'accueil
    --------------------------------------------------------------------------
-   CE QUE FAIT CE FICHIER
-   Il pose la classe `st-accueil` sur <html> quand on est sur l'accueil.
-   Le CSS et le JavaScript d'animation s'en servent pour savoir s'ils doivent
-   faire tourner le logo (accueil) ou seulement le faire grandir (autres pages).
+   CE FICHIER NE SERT PLUS QU'À UNE CHOSE : poser la classe `st-accueil`
+   sur <html> quand on est sur l'accueil.
+
+   Il est devenu presque inutile : la rotation du logo ne dépend plus de
+   cette classe (voir site.js, où l'animation est décidée autrement, avec
+   un filet de sécurité qui ne peut pas échouer). On le garde parce que
+   d'autres règles CSS s'en servent encore — la taille du logo, notamment.
 
    --------------------------------------------------------------------------
    LE BUG QUI A EMPÊCHÉ LA ROTATION PENDANT TOUT CE TEMPS
@@ -17,34 +20,16 @@
    renvoyait donc `null` à chaque fois. Le script sortait par le `return`
    de la ligne suivante, et la classe n'était JAMAIS posée.
 
-   Conséquence exacte sur le site :
-     · pages intérieures -> le CSS applique son animation par défaut,
-       le logo grandit. Ça marchait, mais par accident.
-     · accueil -> sans la classe, le JavaScript ne savait pas qu'il était
-       sur l'accueil et appliquait le mouvement des pages intérieures :
-       zoom seul, AUCUNE rotation.
-
-   C'est précisément le symptôme constaté : « il grossit sans tourner ».
+   C'est précisément ce qui faisait que le logo grandissait sans tourner.
 
    --------------------------------------------------------------------------
    LA CORRECTION
-   On n'exécute plus la recherche immédiatement : on attend que le document
-   soit construit (DOMContentLoaded).
+   On attend que le document soit construit (DOMContentLoaded) avant de
+   chercher le menu. Si le script est servi depuis le cache, le document est
+   déjà prêt : on exécute tout de suite.
 
-   Si le script est chargé après coup (ce qui arrive quand le navigateur le
-   prend dans son cache), le document est déjà prêt : on exécute tout de
-   suite plutôt que d'attendre un événement qui ne viendra jamais.
-
-   --------------------------------------------------------------------------
-   FILET DE SÉCURITÉ
-   Si le lien courant n'est pas trouvé, on regarde le nom du fichier dans
-   l'adresse. C'est moins élégant, mais ça ne peut pas échouer :
-     · shoptavitrine.fr/            -> accueil
-     · shoptavitrine.fr/index.html  -> accueil
-     · shoptavitrine.fr/tarifs.html -> pas l'accueil
-
-   Et si ni l'un ni l'autre ne donne de réponse, on ne pose rien : le logo
-   grandit sans tourner, ce qui reste correct et ne casse rien.
+   FILET DE SÉCURITÉ : si le menu reste introuvable, on regarde le nom du
+   fichier dans l'adresse. C'est moins élégant, mais ça ne peut pas échouer.
    ========================================================================== */
 
 (function () {
@@ -61,8 +46,6 @@
       if (/(^|\/)index\.html$/.test(href) || href === '/' || href === './') {
         return true;
       }
-      /* Le lien existe et pointe ailleurs : on est sûr de ne pas être
-         sur l'accueil. Inutile de tester le filet de sécurité. */
       return false;
     }
 
@@ -79,9 +62,6 @@
     }
   }
 
-  /* Le document est-il déjà construit ? Si oui (script servi depuis le
-     cache, ou chargé en fin de page), on exécute tout de suite.
-     Sinon, on attend. */
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', appliquer);
   } else {
