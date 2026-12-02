@@ -1,7 +1,7 @@
 /* ==========================================================================
    ShopTavitrine — corrections typographiques, logos et prechargeur
    --------------------------------------------------------------------------
-   1. NUMEROS D'ACCROCHE (01, 02, 03, 04)
+   1. NUMEROS D'ACCROCHE (01, 02, 03, 04, 05)
       En Syne, a graisse 800, les chiffres se collent et se coupent en deux.
       On les passe en Inter.
 
@@ -10,8 +10,7 @@
 
    3. LOGO DU PRECHARGEUR
       Fichier : icone-512.png, present a la racine du depot.
-      Taille passee de 96 a 120 px sur l'accueil (104 px sur petit ecran),
-      afin que le symbole gagne en presence au centre de l'ecran noir.
+      Taille passee de 96 a 120 px sur l'accueil (104 px sur petit ecran).
 
    4. LE NOM EN DEGRADE BLANC -> COULEUR D'ACCENT
       Le degrade ne contient AUCUNE couleur ecrite en dur : il part du blanc
@@ -27,51 +26,32 @@
         accent rose    -> blanc vers rose
         accent rouge   -> blanc vers rouge
 
-      Aucun JavaScript a ajouter, aucun fichier a modifier d'autre.
-      Voici les 6 couleurs d'accent definies dans theme.js :
-        orange #ff6b35   bleu #2f7dff    violet #8b5cf6
-        vert   #10b981   rose #ec4899    rouge  #ef4444
-
       Le degrade se pose sur du TEXTE et non sur une image : je ne peux pas
       reteinter les lettres d'un PNG. On affiche donc le nom en Syne, avec
       un background-clip:text qui fait apparaitre le degrade dans les lettres.
 
    5. ANIMATION DU LOGO : ROTATION PUIS ZOOM — ACCUEIL UNIQUEMENT
-      Ce fichier est charge par LES CINQ pages (index, services, tarifs,
-      methode, mentions). Une animation ecrite sans condition se jouerait
-      donc partout, alors qu'elle n'est voulue que sur l'accueil, a
-      l'ouverture du site.
+      Ce fichier est charge par LES CINQ pages. Une animation ecrite sans
+      condition se jouerait donc partout, alors qu'elle n'est voulue que sur
+      l'accueil. On s'appuie sur la classe .is-current que le menu pose deja
+      sur le lien « Accueil », et sur le seul present sur index.html.
 
-      Comment on cible l'accueil sans toucher au HTML : sur index.html, le
-      lien « Accueil » de la barre de navigation porte la classe
-      .is-current — et lui seul, sur les cinq pages. Aucune autre marque
-      fiable et commune n'existe. On s'appuie donc sur cette classe, deja
-      presente.
+      Repli si :has() n'est pas reconnu (Safari < 15.4, Firefox < 121) : la
+      regle est ignoree en bloc, le logo reste immobile a 96 px. Aucune page
+      cassee.
 
-      Le selecteur :
-        body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img
+   6. GRILLE DES TARIFS A CINQ CARTES
+      La page Tarifs passe de quatre a cinq offres (ajout de la boutique en
+      ligne a 1 499 EUR). La grille d'origine etait prevue pour quatre.
+      Regles ajoutees :
+        - .prices--cinq : trois colonnes sur grand ecran, deux sur tablette
+        - .price--boutique : la meme mise en valeur que la carte vedette,
+          pour que la prestation la plus chere ne soit pas la moins visible
+        - .price__badge--alt : le badge « Nouveau » en couleur secondaire,
+          pour ne pas confondre avec « Le plus demande »
 
-      Lecture : « le corps de page qui contient, dans sa barre de nav, un
-      lien marque courant ET pointant vers index.html ». Sur services.html,
-      tarifs.html, methode.html et mentions.html, le lien .is-current pointe
-      vers une AUTRE page : la condition est fausse, aucune animation. Ces
-      quatre pages gardent simplement le logo a 96 px, immobile.
-
-      Repli si :has() n'est pas reconnu (Safari < 15.4, Firefox < 121) :
-      la regle est ignoree en bloc. Le logo reste a 96 px et immobile, mais
-      le prechargeur fonctionne normalement — la barre de chargement et le
-      pourcentage continuent. Aucune page cassee, juste pas d'animation.
-
-      Le mouvement, en 3,4 s (la duree du prechargeur) :
-        - 0 a 12 %  : apparition, en rotation a -8 deg, echelle 0,88
-        - 12 a 62 % : la rotation revient a 0, l'echelle remonte a 1
-        - 62 a 88 % : zoom franc jusqu'a 1,22
-        - 88 a 100 %: retour a 1,18, ou le logo reste (fill-mode forwards)
-
-      Rotation a -8 deg et non -360 : un tour complet sur un symbole de
-      120 px donne une image floue en mouvement, le navigateur redessinant
-      chaque etape. Un depart legerement incline qui se redresse se lit
-      mieux et coute moins cher au telephone.
+      A verifier apres deploiement : que les cinq cartes s'alignent sans
+      laisser une carte orpheline seule sur la derniere ligne.
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -152,8 +132,6 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
   }
 }
 
-/* Sur petit ecran, l'accueil garde l'animation mais avec un logo un peu
-   moins large : 120 px sur un telephone etroit mangent trop de hauteur. */
 @media (max-width:520px){
   body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
     width:104px;
@@ -162,7 +140,6 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
   }
 }
 
-/* Respect du reglage systeme « reduire les animations ». */
 @media (prefers-reduced-motion:reduce){
   body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
     animation:none;
@@ -186,22 +163,18 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
   letter-spacing:-.01em;
   white-space:nowrap;
 
-  /* Le degrade : du blanc vers la couleur d'accent du site. */
   background-image:linear-gradient(100deg,
                      #ffffff 0%,
                      #ffffff 30%,
                      #ffd9a0 62%,
                      var(--accent) 100%);
 
-  /* On decoupe le degrade sur la forme des lettres. */
   -webkit-background-clip:text;
           background-clip:text;
   -webkit-text-fill-color:transparent;
           color:transparent;
 }
 
-/* Repli : si le navigateur ne sait pas decouper un degrade sur du texte,
-   on affiche le nom dans la couleur d'accent, bien lisible. */
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){
   .preloader__nom span{
     background-image:none;
@@ -214,3 +187,58 @@ body:has(.nav a.is-current[href="index.html"]) .preloader__logo-img{
   .preloader__nom{margin-bottom:.9rem;}
   .preloader__nom span{font-size:24px;}
 }
+
+/* ==========================================================================
+   6. GRILLE DES TARIFS A CINQ CARTES
+   ========================================================================== */
+
+/* Trois colonnes sur grand ecran : 3 + 2, jamais une carte seule. */
+.prices--cinq{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:1.6rem;
+  align-items:stretch;
+}
+
+/* Deux colonnes sur tablette. */
+@media (max-width:1080px){
+  .prices--cinq{
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:1.2rem;
+  }
+}
+
+/* Une seule colonne sur telephone. */
+@media (max-width:620px){
+  .prices--cinq{
+    grid-template-columns:1fr;
+    gap:1rem;
+  }
+}
+
+/* Les cartes s'etirent sur toute la hauteur de leur rangee, pour que les
+   boutons « Commander » s'alignent en bas. */
+.prices--cinq > .price{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+.prices--cinq > .price > .btn{
+  margin-top:auto;
+}
+
+/* La carte boutique : mise en valeur, comme la carte vedette, mais dans
+   une variante distincte pour ne pas creer deux « le plus demande ». */
+.price--boutique{
+  border-color:var(--accent);
+  box-shadow:0 0 0 1px var(--accent) inset, 0 18px 44px -28px var(--accent);
+}
+
+/* Badge « Nouveau » : lisible sur fond sombre comme sur fond clair. */
+.price__badge--alt{
+  background:var(--text);
+  color:var(--bg);
+}
+
+/* Sur la page Tarifs, le premier bloc de grille reste inchange ; ces regles
+   ne s'appliquent qu'a la classe .prices--cinq. */
