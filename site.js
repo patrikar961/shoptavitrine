@@ -19,14 +19,20 @@
    s'animer. Auparavant il n'avait droit qu'à un logo qui grandit.
 
    SEULE DIFFÉRENCE ENTRE LES PAGES : LA DURÉE.
-     accueil : 3,2 s  — c'est l'ouverture du site, on prend le temps
-     autres  : 1,1 s  — le visiteur a cliqué pour lire, on ne l'attarde pas
 
-   Le préchargeur, lui, dure un peu plus que l'animation dans les deux cas,
-   pour que le mouvement se termine avant que le fond disparaisse.
+   DUREES — raccourcies de 0,2 s sur demande
+     accueil : préchargeur 3,2 s  · animation 3,0 s
+     autres  : préchargeur 1,2 s  · animation 0,95 s
+
+   Le préchargeur dure toujours 0,2 s de plus que l'animation, pour que le
+   mouvement se termine avant que le fond disparaisse.
 
    Le mouvement : rotation de -32 degres vers 0, puis zoom jusqu'a 1,18,
    puis pose a 1,12. Assez ample pour se voir sur un telephone.
+
+   NOTE SUR LES VALEURS PRECEDENTES
+     accueil : 3,4 s puis 3,2 s
+     autres  : 1,4 s puis 1,1 s
    ========================================================================== */
 
 (function () {
@@ -111,14 +117,13 @@
   /* ==========================================================================
      LE PRÉCHARGEUR
      --------------------------------------------------------------------------
-     TROIS DUREES :
-       accueil : 3,4 s  (animation 3,2 s)
-       autres  : 1,4 s  (animation 1,1 s)
+     DUREES (raccourcies de 0,2 s) :
+       accueil : 3,2 s  (animation 3,0 s)
+       autres  : 1,2 s  (animation 0,95 s)
 
-     Comment on reconnait l'accueil, SANS dependre d'une classe posee
-     ailleurs : le préchargeur a besoin de cette information de toute façon,
-     mais il la calcule lui-meme, ici, au moment où il s'exécute — donc
-     apres la construction de la page. Rien ne peut arriver « trop tot ».
+     Comment on reconnait l'accueil : le préchargeur calcule lui-meme cette
+     information, au moment où il s'exécute — donc après la construction de
+     la page. Rien ne peut arriver « trop tard ».
      ========================================================================== */
   (function preloader() {
     var el = document.getElementById('preloader');
@@ -138,8 +143,8 @@
 
     var accueil = estAccueil();
 
-    var DUREE_MINI = accueil ? 3400 : 1400;
-    var DUREE_ANIM = accueil ? 3200 : 1100;
+    var DUREE_MINI = accueil ? 3200 : 1200;
+    var DUREE_ANIM = accueil ? 3000 : 950;
 
     /* L'animation ne depend PAS de accueil : elle se joue toujours.
        Seule sa duree change. */
