@@ -20,23 +20,42 @@
   /* ==========================================================================
      PRÉCHARGEUR
      --------------------------------------------------------------------------
-     Durée : 3,4 secondes minimum, contre 2,6 avant. Le logo avait à peine le
-     temps d'apparaître. La barre monte maintenant plus lentement, pour que
-     la progression reste lisible jusqu'au bout.
+     DEUX DURÉES, SELON LA PAGE :
+       - accueil  : 2,9 s — c'est l'ouverture du site, on prend le temps de
+                    montrer la marque et de jouer l'animation du logo
+       - autres   : 1,5 s — le visiteur a déjà vu l'accueil, on ne l'attarde
+                    pas. C'est court, propre, et ça ne retarde rien.
 
-     Le préchargeur se ferme à la fin du chargement réel OU au bout du délai,
-     selon ce qui arrive en dernier : on ne fait jamais attendre plus que
-     nécessaire, et jamais moins que le temps de voir la marque.
+     Comment on sait sur quelle page on est, sans toucher au HTML : sur
+     index.html, le lien « Accueil » de la barre de navigation porte la
+     classe .is-current — et lui seul, sur les cinq pages. On teste donc
+     deux choses : le lien courant pointe-t-il vers index.html ?
+
+     Détail qui compte : les liens du menu et du pied de page sont filtrés
+     par navigation principale (.nav), sinon les cinq pages contiendraient
+     un lien « Accueil » non courant.
+
+     Avant : 3,4 s partout. C'était trop long sur les pages intérieures,
+     où le visiteur arrive déjà décidé.
      ========================================================================== */
   (function preloader() {
     var el = document.getElementById('preloader');
     var bar = document.getElementById('preloaderBar');
     var pct = document.getElementById('preloaderPct');
     if (!el) return;
+
+    /* Sommes-nous sur l'accueil ? Un lien .is-current vers index.html
+       n'existe que là. */
+    var lienCourant = document.querySelector('.nav a.is-current');
+    var surAccueil = !!lienCourant &&
+      /(^|\/)index\.html$/.test(lienCourant.getAttribute('href') || '');
+
+    /* 2,9 s sur l'accueil, 1,5 s ailleurs. */
+    var DUREE_MINI = surAccueil ? 2900 : 1500;
+
     var v = 0;
     var fini = false;
     var charge = false;
-    var DUREE_MINI = 3400;
     var debut = Date.now();
 
     document.body.classList.add('is-locked');
@@ -46,10 +65,12 @@
       fini = true;
       if (bar) bar.style.width = '100%';
       if (pct) pct.textContent = '100%';
+      /* Sortie ramenée de 320 à 180 ms : la demi-seconde en trop venait
+         surtout d'ici, ajoutée au temps d'attente. */
       setTimeout(function () {
         el.classList.add('is-done');
         document.body.classList.remove('is-locked');
-      }, 320);
+      }, 180);
     }
 
     /* Fermeture : on respecte le délai minimum, puis on ferme. */
@@ -60,12 +81,15 @@
       setTimeout(terminer, reste);
     }
 
+    /* Le pas de progression suit la durée : plus la page est courte,
+       plus la barre monte vite, pour atteindre ~92 % au bon moment. */
+    var PAS = surAccueil ? 130 : 70;
+
     var tic = setInterval(function () {
-      /* Progression plus douce : on s'approche de 92 % sans jamais l'atteindre. */
       v = Math.min(v + Math.random() * 9, 92);
       if (bar) bar.style.width = v + '%';
       if (pct) pct.textContent = Math.round(v) + '%';
-    }, 150);
+    }, PAS);
 
     window.addEventListener('load', function () {
       charge = true;
@@ -75,7 +99,7 @@
     /* Filet de sécurité : si le chargement traîne, on ferme quand même. */
     setTimeout(function () {
       if (!charge) arreter();
-    }, DUREE_MINI + 1600);
+    }, DUREE_MINI + 1200);
   })();
 
   /* ----------------------------------------------------- EN-TÊTE/PROGRESS */
@@ -131,10 +155,6 @@
 
   /* ==========================================================================
      SECTIONS REPLIABLES
-     --------------------------------------------------------------------------
-     Chaque bouton [data-repli] replie le contenu marqué [data-zone-repli] de
-     sa propre section. L'état est gardé en mémoire, donc une section repliée
-     le reste quand on revient sur la page. Aucun serveur, aucun compte.
      ========================================================================== */
   (function sectionsRepliables() {
     var boutons = document.querySelectorAll('[data-repli]');
@@ -325,7 +345,6 @@
     var waPret = /^[0-9]{8,15}$/.test(wa);
     var mailPret = vm.indexOf('@') > -1 && vm.indexOf('VOTRE_') === -1;
 
-    /* -------- Les trois boutons « Commander » de la page Methode -------- */
     function brancher(el, type) {
       if (!el) return;
 
@@ -354,7 +373,6 @@
     brancher(document.getElementById('orderTelegram'), 'tg');
     brancher(document.getElementById('orderEmail'), 'mail');
 
-    /* -------- Les liens de la section Contact -------- */
     var cw = document.getElementById('contactWhatsapp');
     if (cw && waPret) {
       cw.setAttribute('href', 'https://wa.me/' + wa + '?text=' + msg);
@@ -378,7 +396,7 @@
       v.style.opacity = '1';
     });
     v.addEventListener('error', function () {
-      f.style.display = '';
+      f.style.display = 'flex';
       v.style.display = 'none';
     });
   })();
