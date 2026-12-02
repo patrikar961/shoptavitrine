@@ -20,10 +20,9 @@
   /* ==========================================================================
      PRÉCHARGEUR
      --------------------------------------------------------------------------
-     DUREES :
+     DEUX DUREES :
        - accueil : 2,4 s. L'animation du logo dure 2,2 s (voir
-         corrections.css) : elle finit donc AVANT la fermeture, et on voit
-         le mouvement en entier, zoom compris.
+         corrections.css) : elle finit donc AVANT la fermeture.
        - autres  : 1,2 s. Court, propre, ca ne retarde rien.
 
      Repere de page : preloader.js pose la classe .st-accueil sur <html>
@@ -32,8 +31,6 @@
 
      Si preloader.js ne charge pas, on retombe sur les durees des pages
      interieures : le prechargeur reste court partout, rien ne casse.
-
-     Avant : 3,4 s partout. Puis 2,9 s. C'etait encore trop long.
      ========================================================================== */
   (function preloader() {
     var el = document.getElementById('preloader');
@@ -43,7 +40,6 @@
 
     var surAccueil = document.documentElement.classList.contains('st-accueil');
 
-    /* 2,4 s sur l'accueil, 1,2 s ailleurs. */
     var DUREE_MINI = surAccueil ? 2400 : 1200;
 
     var v = 0;
@@ -58,8 +54,6 @@
       fini = true;
       if (bar) bar.style.width = '100%';
       if (pct) pct.textContent = '100%';
-      /* Sortie courte : 120 ms. La demi-seconde en trop venait d'ici,
-         ajoutee au temps d'attente. */
       setTimeout(function () {
         el.classList.add('is-done');
         document.body.classList.remove('is-locked');
@@ -73,7 +67,6 @@
       setTimeout(terminer, reste);
     }
 
-    /* Le pas suit la duree : la barre doit atteindre ~92 % au bon moment. */
     var PAS = surAccueil ? 110 : 55;
 
     var tic = setInterval(function () {
@@ -144,17 +137,70 @@
   })();
 
   /* ==========================================================================
-     SECTIONS REPLIABLES
+     SECTIONS REPLIABLES  —  CORRIGE
+     --------------------------------------------------------------------------
+     CE QUI N'ALLAIT PAS
+     Le script cherchait la zone a replier ainsi :
+
+         var zone = section.querySelector('[data-zone-repli]');
+
+     Il fallait donc que le bouton et sa zone soient DANS LA MEME <section>.
+     Apres la suppression du bloc « Commander » sur la page Methode, ce n'est
+     plus le cas : la zone FAQ et son bouton se sont retrouves dans deux
+     sections differentes. Le script ne trouvait rien, sortait proprement
+     (return), et le clic n'avait plus aucun effet — sans la moindre erreur
+     dans la console. Un bouton mort, silencieusement.
+
+     CORRECTION
+     On cherche la zone dans cet ordre :
+       1. par son id, que le bouton designe via aria-controls  (le plus sur)
+       2. dans la meme section que le bouton                   (ancien cas)
+       3. dans tout le document, s'il n'y a qu'une seule zone
+
+     Le clic fonctionne donc quelle que soit l'organisation de la page, et
+     rien ne casse si la structure change encore plus tard.
+
+     L'id de la zone va de pair avec aria-controls sur le bouton : le lien
+     entre les deux est declare dans le HTML, pas devine par le script.
      ========================================================================== */
   (function sectionsRepliables() {
     var boutons = document.querySelectorAll('[data-repli]');
     if (!boutons.length) return;
 
-    boutons.forEach(function (btn, index) {
-      var section = btn.closest('section');
-      if (!section) return;
+    var toutesZones = document.querySelectorAll('[data-zone-repli]');
 
-      var zone = section.querySelector('[data-zone-repli]');
+    function trouverZone(btn) {
+      /* 1. Par l'id designe par le bouton. */
+      var id = btn.getAttribute('aria-controls');
+      if (id) {
+        var parId = document.getElementById(id);
+        if (parId) return parId;
+      }
+
+      /* 2. Dans la meme section que le bouton. */
+      var section = btn.closest('section');
+      if (section) {
+        var dedans = section.querySelector('[data-zone-repli]');
+        if (dedans) return dedans;
+      }
+
+      /* 3. Une seule zone dans la page : c'est forcement elle. */
+      if (toutesZones.length === 1) return toutesZones[0];
+
+      /* 4. Sinon : la premiere zone APRES le bouton dans le document. */
+      var suivant = btn.nextElementSibling;
+      while (suivant) {
+        if (suivant.hasAttribute('data-zone-repli')) return suivant;
+        var trouve = suivant.querySelector && suivant.querySelector('[data-zone-repli]');
+        if (trouve) return trouve;
+        suivant = suivant.nextElementSibling;
+      }
+
+      return null;
+    }
+
+    boutons.forEach(function (btn, index) {
+      var zone = trouverZone(btn);
       if (!zone) return;
 
       var txt = btn.querySelector('.repli__txt');
@@ -359,10 +405,14 @@
       }
     }
 
+    /* Les trois boutons de la page Methode. Le bloc a ete retire du HTML :
+       ces appels ne trouvent plus rien et ne font rien. On les garde pour
+       que le jour ou le bloc revient, tout fonctionne sans retoucher le JS. */
     brancher(document.getElementById('orderWhatsapp'), 'wa');
     brancher(document.getElementById('orderTelegram'), 'tg');
     brancher(document.getElementById('orderEmail'), 'mail');
 
+    /* Les liens de la section Contact. */
     var cw = document.getElementById('contactWhatsapp');
     if (cw && waPret) {
       cw.setAttribute('href', 'https://wa.me/' + wa + '?text=' + msg);
