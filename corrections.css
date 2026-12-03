@@ -10,37 +10,9 @@
    7. BANDEAU DEFILANT — ORANGE FRANC
    8. LISTE DE PARCOURS — mise en page soignee
    9. PLEIN ECRAN — application installee sur l'ecran d'accueil
-
-   ==========================================================================
-   5. ANIMATION DU LOGO — DÉPLACÉE EN JAVASCRIPT
-   --------------------------------------------------------------------------
-   L'animation était déclarée ici, en CSS (@keyframes). Le code était
-   correct, mais le résultat ne l'était pas : le logo grandissait SANS
-   TOURNER.
-
-   Cause : sur un téléphone, un navigateur démarre une animation CSS sur une
-   image fraîchement chargée avec un temps de retard. Le zoom finissait par
-   se voir parce qu'il occupe la fin de l'animation ; la rotation, qui
-   occupe le début, était déjà passée. S'ajoute à cela le fait que l'élément
-   est touché par plusieurs feuilles de style (style.css puis
-   corrections.css) : le navigateur recalcule la mise en page avant de
-   lancer l'animation.
-
-   L'animation se fait maintenant dans site.js, image par image, avec
-   requestAnimationFrame. La première image est posée dès le premier appel,
-   donc avant tout calcul de mise en page. Le mouvement démarre toujours.
-
-   ICI, on ne garde que la TAILLE et LA PLACE du logo — l'aspect statique,
-   que le CSS fait très bien. Aucune animation n'est déclarée : si le
-   JavaScript ne charge pas, le logo s'affiche simplement immobile.
-
-   TAILLES
-     Accueil      : 120 px (104 px sur petit écran)
-     Autres pages : 96 px  (76 px sur petit écran)
-
-   DUREES, côté site.js
-     Accueil      : 2,0 s de mouvement dans un préchargeur de 2,2 s
-     Autres pages : 0,5 s de mouvement dans un préchargeur de 0,7 s
+  10. BLOC DU PACK — encadre, prix detache, lisible
+  11. BLOC DEMO — invitation a essayer
+  12. FICHES SERVICES — rythme et respiration
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -231,26 +203,6 @@
 
 /* ==========================================================================
    8. LISTE DE PARCOURS — « 1 Je pose mon identite… »
-   --------------------------------------------------------------------------
-   CE QUI N'ALLAIT PAS, ET QUI EST CORRIGE ICI.
-
-   a) LA POLICE. La liste s'affichait dans la police par defaut du
-      navigateur, alors que le site charge Syne (titres) et Inter (texte).
-      -> Inter pour les libelles, Syne pour les numeros.
-
-   b) LA PUCE NATIVE. Les <li> gardaient leur puce ronde de navigateur, en
-      plus de la pastille numerotee.
-      -> list-style:none.
-
-   c) LE NUMERO COLLE AU TEXTE. « 1Je pose mon identite ».
-      -> flex + gap.
-
-   d) LES NUMEROS ECRASES. La pastille etait un carre compresse.
-      -> vrai cercle de 36 px, chiffre cale par line-height:1.
-
-   e) C'ETAIT FADE. Une liste a plat, sans rythme.
-      -> chaque ligne devient une carte : fond plus clair que la page,
-         liseré discret, pastille degradee.
    ========================================================================== */
 
 .parcours{
@@ -340,21 +292,6 @@
 
 /* ==========================================================================
    9. PLEIN ECRAN — quand le site est installe sur l'ecran d'accueil
-   --------------------------------------------------------------------------
-   CE QUE FAIT CE BLOC, ET POURQUOI.
-
-   Le manifeste declare display:fullscreen avec un repli sur standalone.
-   Le comportement differe selon le systeme :
-     — Android respecte display_override et passe en plein ecran vrai.
-     — iOS ne connait pas fullscreen : il garde standalone, donc la barre
-       de statut reste visible au-dessus de la page.
-
-   Sur iPhone, pour que la page commence bien sous la barre de statut et
-   non derriere elle, les marges de securite doivent etre respectees.
-   viewport-fit=cover est deja dans le <head> ; ici on ajoute les marges.
-
-   env(safe-area-inset-*) vaut 0 sur un appareil sans encoche, donc ce bloc
-   ne change rien sur ordinateur et sur les telephones anciens.
    ========================================================================== */
 
 html, body{
@@ -387,4 +324,305 @@ body{
 .hero,
 .pageHead{
   scroll-margin-top:0;
+}
+
+/* ==========================================================================
+   10. BLOC DU PACK — encadre, prix detache, lisible
+   --------------------------------------------------------------------------
+   CE QUI N'ALLAIT PAS.
+
+   a) LE TITRE SE COUPAIT AU MILIEU DU PRIX.
+      « Le pack complet — 1 / 790 € » : le navigateur coupait la ou il
+      pouvait, pas la ou il fallait.
+      -> le prix quitte le titre et devient une pastille a part, en haut de
+         l'encadre. Le titre, lui, ne contient plus de nombre.
+
+   b) LE TEXTE DES PUCES ETAIT GRIS PALE SUR FOND SOMBRE.
+      -> couleur de texte normale, gras sur les mots qui portent le sens.
+
+   c) L'ENCADRE N'AVAIT AUCUN POIDS VISUEL.
+      -> bordure d'accent, fond legerement teinte, ombre portee. C'est
+         l'offre la plus chere du site : elle doit se voir.
+   ========================================================================== */
+
+.pack-bloc .section__head{
+  margin-bottom:1.6rem;
+}
+
+.notes--pack{
+  position:relative;
+  max-width:44rem;
+  margin:0 auto;
+  padding:2.2rem 1.9rem 2rem;
+  border-radius:22px;
+  border:1.5px solid var(--accent);
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--accent) 10%, transparent) 0%,
+      rgba(255,255,255,.02) 42%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent) inset,
+    0 30px 70px -40px var(--accent);
+}
+
+/* ---- La pastille de prix ---- */
+.notes__prix-tag{
+  display:inline-block;
+  margin:0 0 1.1rem;
+  padding:.5rem 1.05rem;
+  border-radius:999px;
+  background:var(--accent);
+  color:var(--on-accent);
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.12rem;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  box-shadow:0 12px 28px -14px var(--accent);
+}
+
+/* ---- Le texte de l'encadre ---- */
+.notes--pack .notes__text{
+  margin:0 0 1rem;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:1rem;
+  line-height:1.6;
+  color:var(--text);
+}
+
+.notes--pack .notes__text strong{
+  color:var(--text);
+  font-weight:700;
+}
+
+/* ---- Les puces ---- */
+.notes--pack .check{
+  margin:1.1rem 0 1.4rem;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:.7rem;
+}
+
+.notes--pack .check li{
+  position:relative;
+  padding-left:1.9rem;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:.98rem;
+  line-height:1.5;
+  color:var(--text);
+}
+
+.notes--pack .check li::before{
+  content:"\2713";
+  position:absolute;
+  left:0;
+  top:.05em;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:1.25rem;
+  height:1.25rem;
+  border-radius:50%;
+  background:color-mix(in srgb, var(--accent) 18%, transparent);
+  color:var(--accent);
+  font-size:.75rem;
+  font-weight:800;
+  line-height:1;
+}
+
+/* ---- L'economie mise en avant ---- */
+.notes--pack .notes__text:last-of-type{
+  margin-top:1.2rem;
+  margin-bottom:1.6rem;
+  padding-top:1.2rem;
+  border-top:1px solid rgba(255,255,255,.09);
+  color:var(--text);
+}
+
+.notes--pack .notes__text:last-of-type strong{
+  color:var(--accent);
+}
+
+/* ---- Le bouton ---- */
+.notes--pack .cta__actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.8rem;
+  margin:0;
+}
+
+@media (max-width:620px){
+  .notes--pack{
+    padding:1.7rem 1.15rem 1.6rem;
+    border-radius:18px;
+  }
+  .notes__prix-tag{
+    font-size:1rem;
+    padding:.45rem .9rem;
+    margin-bottom:.95rem;
+  }
+  .notes--pack .check li{
+    font-size:.94rem;
+  }
+}
+
+/* ---- Sur Tarifs : le meme encadre, sans la classe --pack ---- */
+.notes{
+  max-width:44rem;
+  margin:0 auto;
+  padding:1.9rem 1.6rem;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.028);
+}
+
+.notes__title{
+  margin:0 0 1rem;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.35rem;
+  line-height:1.25;
+  letter-spacing:-.01em;
+  color:var(--text);
+  /* Un titre qui porte un prix ne doit jamais se couper dedans. */
+  text-wrap:balance;
+}
+
+/* Le prix, s'il est dans le titre, reste d'un seul bloc. */
+.notes__title span,
+.notes__title b{
+  white-space:nowrap;
+}
+
+/* ==========================================================================
+   11. BLOC DEMO — invitation a essayer avant de commander
+   --------------------------------------------------------------------------
+   Place en bas de page, apres l'appel a l'action principal : il ne coupe
+   pas la lecture commerciale et tombe au moment ou le visiteur se demande
+   si tout cela est reel.
+   ========================================================================== */
+
+.demo-invite{
+  padding-top:0;
+}
+
+.demo-invite__boite{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:1.4rem;
+  max-width:56rem;
+  margin:0 auto;
+  padding:1.5rem 1.7rem;
+  border-radius:20px;
+  border:1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  background:color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.demo-invite__ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:3.2rem;
+  height:3.2rem;
+  border-radius:16px;
+  background:color-mix(in srgb, var(--accent) 15%, transparent);
+  font-size:1.5rem;
+  line-height:1;
+}
+
+.demo-invite__txt strong{
+  display:block;
+  margin-bottom:.35rem;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.12rem;
+  line-height:1.25;
+  color:var(--text);
+}
+
+.demo-invite__txt p{
+  margin:0;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:.94rem;
+  line-height:1.55;
+  color:var(--text);
+  opacity:.82;
+  max-width:38rem;
+}
+
+.demo-invite__btn{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+
+@media (max-width:820px){
+  .demo-invite__boite{
+    grid-template-columns:auto 1fr;
+    gap:1.1rem;
+    padding:1.35rem 1.25rem;
+  }
+  .demo-invite__btn{
+    grid-column:1 / -1;
+    width:100%;
+    text-align:center;
+  }
+}
+
+@media (max-width:520px){
+  .demo-invite__boite{
+    gap:.9rem;
+    padding:1.2rem 1.05rem;
+    border-radius:16px;
+  }
+  .demo-invite__ico{
+    width:2.7rem;
+    height:2.7rem;
+    font-size:1.25rem;
+    border-radius:13px;
+  }
+  .demo-invite__txt strong{
+    font-size:1.02rem;
+  }
+  .demo-invite__txt p{
+    font-size:.9rem;
+  }
+}
+
+/* ==========================================================================
+   12. FICHES SERVICES — rythme et respiration
+   --------------------------------------------------------------------------
+   Six fiches longues a la suite : sans un peu d'air entre elles, la page
+   devient un mur de texte et l'oeil ne sait plus ou il en est.
+   ========================================================================== */
+
+.fiche{
+  scroll-margin-top:5rem;
+}
+
+.fiche__foot{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.8rem;
+  margin-top:1.8rem;
+  padding-top:1.4rem;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+
+/* La fiche du bot : meme traitement que la boutique, un ton en dessous
+   pour ne pas concurrencer le pack. */
+#bot .fiche__encart{
+  border-left:2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Le renvoi vers le pack, en bas de la fiche bot. */
+#bot .fiche__encart p strong{
+  color:var(--accent);
+}
+
+/* La fiche boutique porte l'accent : c'est la plus grosse piece. */
+#boutique .fiche__encart{
+  border-left:2px solid var(--accent);
 }
