@@ -11,9 +11,9 @@
    8. LISTE DE PARCOURS — mise en page soignee
    9. PLEIN ECRAN — application installee sur l'ecran d'accueil
   10. BLOC DU PACK — encadre, prix en grand, gain en pastille
-  11. BLOC DEMO — invitation a essayer
+  11. BLOC DEMO — dans le pack, icone et texte alignes
   12. FICHES SERVICES — rythme et respiration
-  13. LE TABLEAU COMPARATIF — la ligne du pack se distingue
+  13. TABLEAU COMPARATIF — lisible sur telephone
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -203,7 +203,7 @@
 }
 
 /* ==========================================================================
-   8. LISTE DE PARCOURS — « 1 Je pose mon identite… »
+   8. LISTE DE PARCOURS
    ========================================================================== */
 
 .parcours{
@@ -276,7 +276,7 @@
   }
 }
 
-/* ---- Etapes de la page Methode : meme famille de polices ---- */
+/* ---- Etapes de la page Methode ---- */
 .etape__corps h3{
   font-family:'Syne',sans-serif;
 }
@@ -292,7 +292,7 @@
 }
 
 /* ==========================================================================
-   9. PLEIN ECRAN — quand le site est installe sur l'ecran d'accueil
+   9. PLEIN ECRAN
    ========================================================================== */
 
 html, body{
@@ -306,7 +306,6 @@ body{
   padding-right:env(safe-area-inset-right);
 }
 
-/* L'en-tete colle ne doit pas passer sous l'encoche une fois installe. */
 @media (display-mode:standalone), (display-mode:fullscreen){
   .header{
     top:0;
@@ -316,43 +315,23 @@ body{
   }
 }
 
-/* Le prechargeur couvre tout l'ecran, encoche comprise, en plein ecran. */
 .preloader{
   padding:0;
 }
 
-/* Les sections collantes gardent une marge interieure correcte. */
 .hero,
 .pageHead{
   scroll-margin-top:0;
 }
 
 /* ==========================================================================
-   10. BLOC DU PACK — encadre, prix en grand, gain en pastille
+   10. BLOC DU PACK
    --------------------------------------------------------------------------
-   CE QUI N'ALLAIT PAS, ET CE QUI CHANGE.
-
-   a) LE TITRE SE COUPAIT AU MILIEU DU PRIX.
-      « Le pack complet — 1 / 790 € » : le navigateur coupait au pif.
-      -> le prix quitte le titre. Le titre ne porte plus aucun nombre.
-
-   b) LA PASTILLE DEBORDAIT, PUIS SE COUPAIT EN DEUX.
-      Premier essai : inline-block + nowrap, elle sortait du cadre.
-      Deuxieme essai : block + overflow-wrap:anywhere, elle coupait
-      « 1 » et « 790 € » sur deux lignes. Pire qu'avant.
-      -> le prix n'est plus une pastille : c'est un GRAND NOMBRE, en
-         nowrap, avec le prix barre a cote. Rien ne peut plus le couper,
-         il n'y a plus de bord arrondi a faire tenir dans la largeur.
-
-   c) LE GAIN ETAIT UNE NOTE DE BAS DE PAGE.
-      « 290 € d'economie » etait un simple paragraphe, en fin de bloc,
-      a la meme taille que le reste : le meilleur argument du site se
-      lisait comme une mention legale.
-      -> il devient une pastille, place a cote du prix, en gras.
-
-   d) LE SUIVI MENSUEL N'ETAIT PAS ANNONCE.
-      Un client qui achete le pack decouvrait les 39 €/mois apres.
-      -> la ligne est dans l'encadre, avant les boutons.
+   a) LE TITRE SE COUPAIT AU MILIEU DU PRIX.  -> le prix quitte le titre.
+   b) LA PASTILLE DEBORDAIT, PUIS SE COUPAIT. -> plus de pastille du tout :
+      un grand nombre en nowrap, avec le prix barre a cote.
+   c) LE GAIN ETAIT UNE NOTE DE BAS.          -> pastille a cote du prix.
+   d) LE SUIVI MENSUEL N'ETAIT PAS ANNONCE.   -> ligne dans l'encadre.
    ========================================================================== */
 
 .pack-bloc .section__head{
@@ -391,7 +370,6 @@ body{
   border-bottom:1px solid rgba(255,255,255,.09);
 }
 
-/* Le montant : grand, gras, d'un seul tenant. */
 .pack-prix__montant{
   flex:0 0 auto;
   font-family:'Syne',sans-serif;
@@ -409,7 +387,6 @@ body{
   font-weight:700;
 }
 
-/* Le prix de reference, barre. */
 .pack-prix__barre{
   flex:0 0 auto;
   font-family:'Inter',system-ui,-apple-system,sans-serif;
@@ -422,7 +399,6 @@ body{
   white-space:nowrap;
 }
 
-/* Le gain : une pastille, en gras, impossible a manquer. */
 .pack-prix__gain{
   flex:0 0 auto;
   padding:.45rem 1rem;
@@ -438,7 +414,6 @@ body{
   box-shadow:0 10px 26px -14px var(--accent);
 }
 
-/* ---- Le texte de l'encadre ---- */
 .notes--pack .notes__text{
   margin:0 0 1rem;
   font-family:'Inter',system-ui,-apple-system,sans-serif;
@@ -452,7 +427,6 @@ body{
   font-weight:700;
 }
 
-/* ---- Les puces ---- */
 .notes--pack .check{
   margin:1.1rem 0 1.4rem;
   padding:0;
@@ -488,7 +462,6 @@ body{
   line-height:1;
 }
 
-/* ---- La ligne de suivi mensuel ---- */
 .notes--pack .pack-suivi{
   margin-top:1.2rem;
   margin-bottom:1.6rem;
@@ -503,7 +476,6 @@ body{
   color:var(--accent);
 }
 
-/* ---- Les boutons ---- */
 .notes--pack .cta__actions{
   display:flex;
   flex-wrap:wrap;
@@ -557,7 +529,6 @@ body{
   line-height:1.25;
   letter-spacing:-.01em;
   color:var(--text);
-  /* Un titre qui porte un prix ne doit jamais se couper dedans. */
   text-wrap:balance;
 }
 
@@ -567,14 +538,116 @@ body{
 }
 
 /* ==========================================================================
-   11. BLOC DEMO — invitation a essayer avant de commander
+   11. BLOC DEMO — dans le pack, icone et texte correctement alignes
    --------------------------------------------------------------------------
-   Place en bas de page, apres l'appel a l'action principal.
+   CE QUI N'ALLAIT PAS.
 
-   DEUX BOUTONS : « Ouvrir la demonstration » et « Essayer le bot ».
-   Le visiteur qui veut juger trouve les deux actions au meme endroit.
+   a) L'ICONE FLOTTAIT DANS LE VIDE.
+      La grille etait en « auto 1fr » : l'icone tenait une colonne
+      entiere, le texte une autre, et l'espace entre les deux restait
+      vide. L'oeil voyait deux blocs qui ne se parlaient pas.
+      -> icone posee en haut a gauche du bloc, texte en face, actions
+         sous le texte. Plus de colonne vide.
+
+   b) LE TITRE PARTAIT SUR TROIS LIGNES.
+      « Vous voulez voir avant de commander ? » sur 3 lignes, a cote
+      d'une icone de 50 px : desequilibre.
+      -> titre sur une ou deux lignes, taille reduite, et largeur de
+         texte limitee pour qu'il ne s'etire pas.
+
+   c) LES BOUTONS ETAIENT PLEINE LARGEUR ET CENTRES.
+      Ils prenaient tout l'ecran, separes du texte qui les annonce.
+      -> ils sont a gauche, sous le texte, a la taille de leur contenu.
+
+   d) LE BLOC N'ETAIT PAS RATTACHE AU PACK.
+      Il flottait en bas de page, tout seul.
+      -> il vit maintenant DANS l'encadre du pack, separe par un filet.
    ========================================================================== */
 
+/* Le bloc demo vit dans l'encadre du pack : on annule la marge
+   de section et on pose un filet de separation. */
+.notes--pack .demo-invite__boite{
+  display:block;
+  max-width:none;
+  margin:1.8rem 0 0;
+  padding:1.6rem 0 0;
+  border:0;
+  border-top:1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius:0;
+  background:none;
+}
+
+/* Le titre du bloc demo */
+.notes--pack .demo-invite__txt strong{
+  display:block;
+  margin:0 0 .5rem;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.05rem;
+  line-height:1.3;
+  color:var(--text);
+  text-wrap:balance;
+}
+
+/* Le texte */
+.notes--pack .demo-invite__txt p{
+  margin:0 0 1.1rem;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:.93rem;
+  line-height:1.55;
+  color:var(--text);
+  opacity:.85;
+  max-width:34rem;
+}
+
+/* L'icone : petite, posee devant le titre, sur la meme ligne. */
+.notes--pack .demo-invite__ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:2.4rem;
+  height:2.4rem;
+  margin:0 0 .7rem;
+  border-radius:12px;
+  background:color-mix(in srgb, var(--accent) 15%, transparent);
+  font-size:1.15rem;
+  line-height:1;
+  vertical-align:middle;
+}
+
+/* Les deux boutons : a gauche, sous le texte, a la taille du contenu. */
+.notes--pack .demo-invite__actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.7rem;
+  margin:0;
+}
+
+.notes--pack .demo-invite__actions .btn{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+
+/* Sur telephone : les boutons prennent la largeur, mais restent
+   groupes et colles au texte. */
+@media (max-width:560px){
+  .notes--pack .demo-invite__boite{
+    margin-top:1.5rem;
+    padding-top:1.4rem;
+  }
+  .notes--pack .demo-invite__txt strong{
+    font-size:1rem;
+  }
+  .notes--pack .demo-invite__txt p{
+    font-size:.9rem;
+  }
+  .notes--pack .demo-invite__actions .btn{
+    flex:1 1 100%;
+    text-align:center;
+  }
+}
+
+/* ---- Le bloc demo quand il est seul, hors du pack (page Services) ---- */
 .demo-invite{
   padding-top:0;
 }
@@ -583,7 +656,7 @@ body{
   display:grid;
   grid-template-columns:auto 1fr;
   align-items:start;
-  gap:1.4rem;
+  gap:1.2rem;
   max-width:56rem;
   margin:0 auto;
   padding:1.6rem 1.7rem;
@@ -596,54 +669,50 @@ body{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:3.2rem;
-  height:3.2rem;
-  border-radius:16px;
+  width:3rem;
+  height:3rem;
+  border-radius:15px;
   background:color-mix(in srgb, var(--accent) 15%, transparent);
-  font-size:1.5rem;
+  font-size:1.4rem;
   line-height:1;
 }
 
 .demo-invite__txt strong{
   display:block;
-  margin-bottom:.35rem;
+  margin-bottom:.4rem;
   font-family:'Syne',sans-serif;
   font-weight:800;
-  font-size:1.12rem;
-  line-height:1.25;
+  font-size:1.1rem;
+  line-height:1.3;
   color:var(--text);
 }
 
 .demo-invite__txt p{
-  margin:0;
+  margin:0 0 1.1rem;
   font-family:'Inter',system-ui,-apple-system,sans-serif;
   font-size:.94rem;
   line-height:1.55;
   color:var(--text);
-  opacity:.82;
-  max-width:38rem;
+  opacity:.85;
+  max-width:36rem;
 }
 
 .demo-invite__actions{
-  grid-column:2;
   display:flex;
   flex-wrap:wrap;
-  gap:.75rem;
-  margin-top:1.15rem;
+  gap:.7rem;
 }
 
 .demo-invite__actions .btn{
+  flex:0 0 auto;
   white-space:nowrap;
 }
 
 @media (max-width:700px){
   .demo-invite__boite{
-    gap:1.1rem;
+    grid-template-columns:1fr;
+    gap:.9rem;
     padding:1.35rem 1.25rem;
-  }
-  .demo-invite__actions{
-    grid-column:1 / -1;
-    margin-top:1rem;
   }
   .demo-invite__actions .btn{
     flex:1 1 100%;
@@ -651,28 +720,8 @@ body{
   }
 }
 
-@media (max-width:520px){
-  .demo-invite__boite{
-    gap:.9rem;
-    padding:1.2rem 1.05rem;
-    border-radius:16px;
-  }
-  .demo-invite__ico{
-    width:2.7rem;
-    height:2.7rem;
-    font-size:1.25rem;
-    border-radius:13px;
-  }
-  .demo-invite__txt strong{
-    font-size:1.02rem;
-  }
-  .demo-invite__txt p{
-    font-size:.9rem;
-  }
-}
-
 /* ==========================================================================
-   12. FICHES SERVICES — rythme et respiration
+   12. FICHES SERVICES
    ========================================================================== */
 
 .fiche{
@@ -688,7 +737,6 @@ body{
   border-top:1px solid rgba(255,255,255,.07);
 }
 
-/* La fiche du bot : un ton en dessous pour ne pas concurrencer le pack. */
 #bot .fiche__encart{
   border-left:2px solid color-mix(in srgb, var(--accent) 55%, transparent);
 }
@@ -697,24 +745,99 @@ body{
   color:var(--accent);
 }
 
-/* La fiche boutique porte l'accent : c'est la plus grosse piece. */
 #boutique .fiche__encart{
   border-left:2px solid var(--accent);
 }
 
 /* ==========================================================================
-   13. LE TABLEAU COMPARATIF — la ligne du pack se distingue
+   13. TABLEAU COMPARATIF — lisible sur telephone
+   --------------------------------------------------------------------------
+   CE QUI N'ALLAIT PAS.
+
+   Sur telephone, un tableau a trois colonnes devient illisible : le
+   navigateur ecrase chaque colonne jusqu'a ce que les cellules se
+   cassent en bandes empilees — le titre sur une bande, la description
+   sur une autre, le prix sur une troisieme. On ne lit plus un tableau,
+   on lit des morceaux.
+
+   -> Sous 720 px, chaque ligne devient une CARTE : le nom en haut,
+      la description au milieu, le prix en bas, en grand. Le tableau
+      garde ses colonnes sur ordinateur.
    ========================================================================== */
 
-.tbl tbody tr:first-child td{
-  background:color-mix(in srgb, var(--accent) 9%, transparent);
-  border-bottom:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-}
+@media (max-width:720px){
 
-.tbl tbody tr:first-child td:first-child{
-  border-left:3px solid var(--accent);
-}
+  /* Le conteneur : plus de debordement horizontal. */
+  .tableWrap{
+    overflow:visible;
+  }
 
-.tbl tbody tr:first-child strong{
-  color:var(--accent);
+  /* La table redevient un empilement de blocs. */
+  .tbl,
+  .tbl thead,
+  .tbl tbody,
+  .tbl tr,
+  .tbl td{
+    display:block;
+    width:100%;
+  }
+
+  /* L'en-tete du tableau n'a plus de sens en cartes. */
+  .tbl thead{
+    display:none;
+  }
+
+  /* Chaque ligne devient une carte. */
+  .tbl tr{
+    margin-bottom:.9rem;
+    padding:1.1rem 1.15rem;
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:16px;
+    background:rgba(255,255,255,.028);
+  }
+
+  .tbl tr:last-child{
+    margin-bottom:0;
+  }
+
+  /* Les cellules : plus de bordure, plus de padding de tableau. */
+  .tbl td{
+    padding:0;
+    border:0;
+    background:none;
+  }
+
+  /* La premiere cellule : le nom de la prestation. */
+  .tbl td:first-child{
+    margin-bottom:.5rem;
+    font-family:'Syne',sans-serif;
+    font-size:1.02rem;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--text);
+  }
+
+  /* La deuxieme : la description. */
+  .tbl td:nth-child(2){
+    margin-bottom:.85rem;
+    font-size:.9rem;
+    line-height:1.5;
+    color:var(--doux);
+  }
+
+  /* La troisieme : le prix, en grand, avec un filet au-dessus. */
+  .tbl td:nth-child(3){
+    padding-top:.8rem;
+    border-top:1px solid rgba(255,255,255,.08);
+    font-family:'Syne',sans-serif;
+    font-size:1.15rem;
+    font-weight:800;
+    color:var(--accent);
+  }
+
+  /* La ligne du pack : elle garde son accent, en carte aussi. */
+  .tbl tbody tr.pack-ligne{
+    border-color:color-mix(in srgb, var(--accent) 55%, transparent);
+    background:color-mix(in srgb, var(--accent) 8%, transparent);
+  }
 }
