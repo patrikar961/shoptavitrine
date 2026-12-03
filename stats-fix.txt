@@ -1,0 +1,3 @@
+Modifications effectuees dans index.html :
+- 12x -> 10x (videos par mois et par client)
+- "Delai moyen de livraison" -> "Video livree en 48 h"
