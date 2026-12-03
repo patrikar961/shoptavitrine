@@ -10,9 +10,10 @@
    7. BANDEAU DEFILANT — ORANGE FRANC
    8. LISTE DE PARCOURS — mise en page soignee
    9. PLEIN ECRAN — application installee sur l'ecran d'accueil
-  10. BLOC DU PACK — encadre, prix detache, lisible
+  10. BLOC DU PACK — encadre, prix en grand, gain en pastille
   11. BLOC DEMO — invitation a essayer
   12. FICHES SERVICES — rythme et respiration
+  13. LE TABLEAU COMPARATIF — la ligne du pack se distingue
    ========================================================================== */
 
 /* ---- 1. Numeros d'accroche en Inter ---- */
@@ -327,26 +328,31 @@ body{
 }
 
 /* ==========================================================================
-   10. BLOC DU PACK — encadre, prix detache, lisible
+   10. BLOC DU PACK — encadre, prix en grand, gain en pastille
    --------------------------------------------------------------------------
-   CE QUI N'ALLAIT PAS, ET QUI EST CORRIGE ICI.
+   CE QUI N'ALLAIT PAS, ET CE QUI CHANGE.
 
    a) LE TITRE SE COUPAIT AU MILIEU DU PRIX.
-      « Le pack complet — 1 / 790 € » : le navigateur coupait la ou il
-      pouvait, pas la ou il fallait.
-      -> le prix quitte le titre et devient une pastille a part.
+      « Le pack complet — 1 / 790 € » : le navigateur coupait au pif.
+      -> le prix quitte le titre. Le titre ne porte plus aucun nombre.
 
-   b) LA PASTILLE DEBORDAIT DU CADRE.
-      En inline-block avec un nowrap, elle etait plus large que l'encadre
-      sur un telephone : elle sortait a gauche et a droite.
-      -> display:block, largeur automatique, centrage, et retour a la
-         ligne autorise. Elle ne peut plus depasser.
+   b) LA PASTILLE DEBORDAIT, PUIS SE COUPAIT EN DEUX.
+      Premier essai : inline-block + nowrap, elle sortait du cadre.
+      Deuxieme essai : block + overflow-wrap:anywhere, elle coupait
+      « 1 » et « 790 € » sur deux lignes. Pire qu'avant.
+      -> le prix n'est plus une pastille : c'est un GRAND NOMBRE, en
+         nowrap, avec le prix barre a cote. Rien ne peut plus le couper,
+         il n'y a plus de bord arrondi a faire tenir dans la largeur.
 
-   c) LE TEXTE DES PUCES ETAIT GRIS PALE SUR FOND SOMBRE.
-      -> couleur de texte normale.
+   c) LE GAIN ETAIT UNE NOTE DE BAS DE PAGE.
+      « 290 € d'economie » etait un simple paragraphe, en fin de bloc,
+      a la meme taille que le reste : le meilleur argument du site se
+      lisait comme une mention legale.
+      -> il devient une pastille, place a cote du prix, en gras.
 
-   d) L'ENCADRE N'AVAIT AUCUN POIDS VISUEL.
-      -> bordure d'accent, fond teinte, ombre portee.
+   d) LE SUIVI MENSUEL N'ETAIT PAS ANNONCE.
+      Un client qui achete le pack decouvrait les 39 €/mois apres.
+      -> la ligne est dans l'encadre, avant les boutons.
    ========================================================================== */
 
 .pack-bloc .section__head{
@@ -367,32 +373,69 @@ body{
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent) inset,
     0 30px 70px -40px var(--accent);
-  /* La pastille ne doit jamais sortir du cadre. */
   overflow:hidden;
 }
 
-/* ---- La pastille de prix ----
-   Bloc, centre, largeur automatique : elle s'adapte a son texte et
-   se replie proprement si l'ecran est etroit. */
-.notes__prix-tag{
-  display:block;
-  width:fit-content;
-  max-width:100%;
-  margin:0 auto 1.3rem;
-  padding:.55rem 1.2rem;
+/* ----------------------------------------------------------
+   LE BLOC DE PRIX — le montant d'abord, le gain a cote
+   ---------------------------------------------------------- */
+.pack-prix{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.85rem 1.1rem;
+  margin:0 0 1.5rem;
+  padding:0 0 1.4rem;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+
+/* Le montant : grand, gras, d'un seul tenant. */
+.pack-prix__montant{
+  flex:0 0 auto;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:clamp(2.4rem, 11vw, 3.6rem);
+  line-height:1;
+  letter-spacing:-.03em;
+  color:var(--accent);
+  white-space:nowrap;
+}
+
+.pack-prix__montant i{
+  font-style:normal;
+  font-size:.58em;
+  font-weight:700;
+}
+
+/* Le prix de reference, barre. */
+.pack-prix__barre{
+  flex:0 0 auto;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:1.05rem;
+  font-weight:600;
+  color:var(--doux);
+  text-decoration:line-through;
+  text-decoration-thickness:2px;
+  text-decoration-color:color-mix(in srgb, var(--doux) 70%, transparent);
+  white-space:nowrap;
+}
+
+/* Le gain : une pastille, en gras, impossible a manquer. */
+.pack-prix__gain{
+  flex:0 0 auto;
+  padding:.45rem 1rem;
   border-radius:999px;
   background:var(--accent);
   color:var(--on-accent);
-  font-family:'Syne',sans-serif;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:.92rem;
   font-weight:800;
-  font-size:1.12rem;
-  line-height:1.25;
-  letter-spacing:-.01em;
-  text-align:center;
-  white-space:normal;
-  overflow-wrap:anywhere;
-  box-sizing:border-box;
-  box-shadow:0 12px 28px -14px var(--accent);
+  letter-spacing:.01em;
+  line-height:1.2;
+  white-space:nowrap;
+  box-shadow:0 10px 26px -14px var(--accent);
 }
 
 /* ---- Le texte de l'encadre ---- */
@@ -445,16 +488,18 @@ body{
   line-height:1;
 }
 
-/* ---- L'economie mise en avant ---- */
-.notes--pack .notes__text:last-of-type{
+/* ---- La ligne de suivi mensuel ---- */
+.notes--pack .pack-suivi{
   margin-top:1.2rem;
   margin-bottom:1.6rem;
   padding-top:1.2rem;
+  padding-left:1rem;
   border-top:1px solid rgba(255,255,255,.09);
-  color:var(--text);
+  border-left:2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  font-size:.94rem;
 }
 
-.notes--pack .notes__text:last-of-type strong{
+.notes--pack .pack-suivi strong{
   color:var(--accent);
 }
 
@@ -471,13 +516,26 @@ body{
     padding:1.7rem 1.15rem 1.6rem;
     border-radius:18px;
   }
-  .notes__prix-tag{
-    font-size:1rem;
-    padding:.5rem 1rem;
-    margin-bottom:1.1rem;
+  .pack-prix{
+    gap:.6rem .8rem;
+    margin-bottom:1.25rem;
+    padding-bottom:1.15rem;
+  }
+  .pack-prix__montant{
+    font-size:clamp(2rem, 13vw, 3rem);
+  }
+  .pack-prix__barre{
+    font-size:.95rem;
+  }
+  .pack-prix__gain{
+    padding:.4rem .85rem;
+    font-size:.85rem;
   }
   .notes--pack .check li{
     font-size:.94rem;
+  }
+  .notes--pack .pack-suivi{
+    font-size:.9rem;
   }
 }
 
@@ -499,6 +557,7 @@ body{
   line-height:1.25;
   letter-spacing:-.01em;
   color:var(--text);
+  /* Un titre qui porte un prix ne doit jamais se couper dedans. */
   text-wrap:balance;
 }
 
@@ -512,9 +571,8 @@ body{
    --------------------------------------------------------------------------
    Place en bas de page, apres l'appel a l'action principal.
 
-   DEUX BOUTONS, PAS UN, et cote a cote sous le texte : « Ouvrir la
-   demonstration » et « Essayer le bot ». Le visiteur qui veut juger
-   trouve les deux actions qui font essayer au meme endroit.
+   DEUX BOUTONS : « Ouvrir la demonstration » et « Essayer le bot ».
+   Le visiteur qui veut juger trouve les deux actions au meme endroit.
    ========================================================================== */
 
 .demo-invite{
@@ -566,7 +624,6 @@ body{
   max-width:38rem;
 }
 
-/* ---- Les deux boutons, sous le texte ---- */
 .demo-invite__actions{
   grid-column:2;
   display:flex;
@@ -616,9 +673,6 @@ body{
 
 /* ==========================================================================
    12. FICHES SERVICES — rythme et respiration
-   --------------------------------------------------------------------------
-   Six fiches longues a la suite : sans un peu d'air entre elles, la page
-   devient un mur de texte et l'oeil ne sait plus ou il en est.
    ========================================================================== */
 
 .fiche{
@@ -639,7 +693,6 @@ body{
   border-left:2px solid color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
-/* Le renvoi vers le pack, dans la fiche bot. */
 #bot .fiche__encart p strong{
   color:var(--accent);
 }
@@ -651,9 +704,6 @@ body{
 
 /* ==========================================================================
    13. LE TABLEAU COMPARATIF — la ligne du pack se distingue
-   --------------------------------------------------------------------------
-   Le pack est en premiere ligne du tableau : il doit se voir comme
-   l'offre principale, pas comme une ligne parmi sept.
    ========================================================================== */
 
 .tbl tbody tr:first-child td{
